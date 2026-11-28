@@ -13,7 +13,9 @@ Les artisans tunisiens n'ont pas de vitrine en ligne simple pour vendre leurs pr
 
 ## Équipe
 
-**À compléter** : nom du projet et noms des membres.
+**TuniCraft**, groupe *Digital Innovators*, encadré par M. Bilel May. Membres : Tasnim Tlili, Houssem Kanzari, Moetez Ben Attia, Firas Ncibii, Salim Ben Chaabeen, Dhia Arfaoui.
+
+**À compléter** : le responsable de chaque microservice.
 
 | Microservice | Responsable | Base |
 |---|---|---|
@@ -54,10 +56,11 @@ Backend/                      un projet par microservice
   catalogue-service/
 Frontend/                     application Web
 Documentation/
-  Diagrams/                   schémas : architecture, API REST (endpoints/), interactions (interactions/)
-  Presentation/               supports de présentation
-  catalogue/                  fiches de conception (Catalogue, service commun)
+  Diagrams/                   architecture, cas d'utilisation, API REST (endpoints/), interactions (interactions/)
+  Presentation/               support de présentation
   equipe/                     documents d'équipe E1 à E4
+  catalogue/                  fiches de conception (Catalogue, service commun)
+  fiches-microservices/       fiches de conception (Commandes, Paiement, Livraison, Notifications, Avis)
 README.md
 ```
 
@@ -65,7 +68,7 @@ README.md
 
 ### Catalogue (seul service créé pour l'instant)
 
-Prérequis : Java 17 ou plus. Maven n'est pas à installer, le wrapper `mvnw` est fourni.
+Prérequis : Java 17 ou plus, et un serveur MySQL sur `localhost:8889` (port par défaut de MAMP ; utilisateur `root`, mot de passe `root` ; la base `cataloguedb` est créée au démarrage). Maven n'est pas à installer, le wrapper `mvnw` est fourni. Autre serveur (par exemple MySQL sur 3306) : variables `DB_URL`, `DB_USER`, `DB_PASSWORD`.
 
 ```bash
 cd Backend/catalogue-service
@@ -80,13 +83,18 @@ Vérifier : `http://localhost:8081/actuator/health` répond `{"status":"UP"}`. D
 
 ## Documentation
 
-- Catalogue : [fiche de conception](Documentation/catalogue/Catalogue-fiche-conception.docx)
-- Service commun : [fiche de conception](Documentation/catalogue/Microservice-commun-fiche-conception.docx)
-- API REST et interactions de chaque service : [endpoints](Documentation/Diagrams/endpoints), [interactions](Documentation/Diagrams/interactions)
 - Équipe :
   - [E1 : sujet et analyse fonctionnelle](Documentation/equipe/E1-sujet-et-analyse-fonctionnelle.docx)
   - [E2 : découpage en microservices](Documentation/equipe/E2-decoupage-en-microservices.docx)
   - [E3 et E4 : données, communication et architecture](Documentation/equipe/E3-E4-donnees-communication-architecture.docx)
+- Diagrammes : [architecture](Documentation/Diagrams/architecture-globale-horizontale.png), [cas d'utilisation](Documentation/Diagrams/diagramme-cas-utilisation.png)
+- Fiches de conception (données, API REST, interactions) :
+  - [Catalogue](Documentation/catalogue/Catalogue-fiche-conception.docx)
+  - [Service commun](Documentation/catalogue/Microservice-commun-fiche-conception.docx)
+  - [Commandes](Documentation/fiches-microservices/Commandes-fiche.pdf), [Paiement](Documentation/fiches-microservices/Paiement-fiche.pdf), [Livraison](Documentation/fiches-microservices/Livraison-fiche.pdf), [Notifications](Documentation/fiches-microservices/Notifications-fiche.pdf), [Avis](Documentation/fiches-microservices/Avis-fiche.pdf)
+- API REST et interactions de chaque service : [endpoints](Documentation/Diagrams/endpoints), [interactions](Documentation/Diagrams/interactions)
+- [Présentation](Documentation/Presentation/Presentation-TuniCraft.pdf)
+
 ## Suivi des tâches
 
 **À compléter** : lien vers l'outil de gestion de projet de l'équipe (Trello, Jira, GitHub Projects…).
