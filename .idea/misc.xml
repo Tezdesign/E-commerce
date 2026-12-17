@@ -5,6 +5,9 @@
     <option name="originalFiles">
       <list>
         <option value="$PROJECT_DIR$/Backend/catalogue-service/pom.xml" />
+        <option value="$PROJECT_DIR$/Backend/eureka-server/pom.xml" />
+        <option value="$PROJECT_DIR$/Backend/api-gateway/pom.xml" />
+        <option value="$PROJECT_DIR$/Backend/notification-service/pom.xml" />
       </list>
     </option>
   </component>
