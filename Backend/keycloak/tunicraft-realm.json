@@ -1,0 +1,119 @@
+{
+  "realm": "tunicraft",
+  "enabled": true,
+  "sslRequired": "none",
+  "roles": {
+    "realm": [
+      {
+        "name": "CLIENT",
+        "description": "Client : lit les produits et categories"
+      },
+      {
+        "name": "ARTISAN",
+        "description": "Artisan : gere ses produits et son stock"
+      },
+      {
+        "name": "ADMIN",
+        "description": "Administrateur : gere les categories"
+      },
+      {
+        "name": "SERVICE_COMMANDES",
+        "description": "Compte de service Commandes : reserve du stock (I-1)"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "gateway",
+      "name": "API Gateway TuniCraft",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "tunicraft-dev-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "rootUrl": "http://localhost:8085",
+      "baseUrl": "http://localhost:8085",
+      "redirectUris": [
+        "http://localhost:8085/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8085"
+      ]
+    },
+    {
+      "clientId": "commande-service",
+      "name": "Compte de service Commandes",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "commande-dev-secret",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Admin",
+      "lastName": "TuniCraft",
+      "email": "admin@tunicraft.tn",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "username": "artisan",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Artisan",
+      "lastName": "Nabeul",
+      "email": "artisan@tunicraft.tn",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "artisan123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ARTISAN"
+      ]
+    },
+    {
+      "username": "client",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Client",
+      "lastName": "Tunis",
+      "email": "client@tunicraft.tn",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "client123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CLIENT"
+      ]
+    },
+    {
+      "username": "service-account-commande-service",
+      "enabled": true,
+      "serviceAccountClientId": "commande-service",
+      "realmRoles": [
+        "SERVICE_COMMANDES"
+      ]
+    }
+  ]
+}

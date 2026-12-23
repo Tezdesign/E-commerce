@@ -98,3 +98,21 @@ Vérifier : `http://localhost:8081/actuator/health` répond `{"status":"UP"}`. D
 ## Suivi des tâches
 
 **À compléter** : lien vers l'outil de gestion de projet de l'équipe (Trello, Jira, GitHub Projects…).
+
+## Communication synchrone (atelier 3, interaction I-1)
+
+`commande-service` (port 8082, démonstration) appelle `catalogue-service` avec OpenFeign, par son nom Eureka :
+`GET /produits/{id}` puis `PATCH /produits/{id}/stock` (`RESERVER`), avec le jeton de son compte de service Keycloak.
+
+| Situation | Réponse de `commande-service` |
+|---|---|
+| Commande valide | 201 |
+| Stock insuffisant | 409 |
+| Produit inexistant ou retiré | 404 |
+| Réponse du Catalogue illisible | 502 |
+| Catalogue arrêté ou absent d'Eureka | 503 |
+
+Démarrage : MySQL, Keycloak, Eureka, `catalogue-service`, puis `commande-service`.
+Tests : importer `Documentation/Postman/Atelier-OpenFeign.postman_collection.json` et lancer la collection dans l'ordre.
+
+Relations avec les autres services (REST et événements) : `Documentation/catalogue/Contrat-integration-Catalogue.md`.

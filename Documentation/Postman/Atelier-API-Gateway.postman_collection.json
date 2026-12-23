@@ -1,17 +1,33 @@
 {
   "info": {
-    "name": "Atelier API Gateway",
+    "name": "Atelier API Gateway + Keycloak",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
       "key": "gateway",
       "value": "http://localhost:8085"
+    },
+    {
+      "key": "keycloak",
+      "value": "http://localhost:8089"
+    },
+    {
+      "key": "client_secret",
+      "value": "tunicraft-dev-secret"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "token_client",
+      "value": ""
     }
   ],
   "item": [
     {
-      "name": "1. Catalogue - santé",
+      "name": "1. Catalogue - santé (public)",
       "request": {
         "method": "GET",
         "header": [],
@@ -25,6 +41,9 @@
             "actuator",
             "health"
           ]
+        },
+        "auth": {
+          "type": "noauth"
         }
       },
       "event": [
@@ -41,7 +60,64 @@
       ]
     },
     {
-      "name": "2. Catalogue - créer une catégorie",
+      "name": "2. Keycloak - jeton ADMIN (admin)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{keycloak}}/realms/tunicraft/protocol/openid-connect/token",
+          "host": [
+            "{{keycloak}}"
+          ],
+          "path": [
+            "realms",
+            "tunicraft",
+            "protocol",
+            "openid-connect",
+            "token"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "password"
+            },
+            {
+              "key": "client_id",
+              "value": "gateway"
+            },
+            {
+              "key": "client_secret",
+              "value": "{{client_secret}}"
+            },
+            {
+              "key": "username",
+              "value": "admin"
+            },
+            {
+              "key": "password",
+              "value": "admin123"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200\", () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"token\", pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Créer une catégorie sans jeton -> 401",
       "request": {
         "method": "POST",
         "header": [
@@ -58,6 +134,170 @@
           "path": [
             "catalogue",
             "categories"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Poterie\",\n  \"description\": \"Poterie artisanale de Nabeul\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Keycloak - jeton CLIENT (client)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{keycloak}}/realms/tunicraft/protocol/openid-connect/token",
+          "host": [
+            "{{keycloak}}"
+          ],
+          "path": [
+            "realms",
+            "tunicraft",
+            "protocol",
+            "openid-connect",
+            "token"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "password"
+            },
+            {
+              "key": "client_id",
+              "value": "gateway"
+            },
+            {
+              "key": "client_secret",
+              "value": "{{client_secret}}"
+            },
+            {
+              "key": "username",
+              "value": "client"
+            },
+            {
+              "key": "password",
+              "value": "client123"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200\", () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"token_client\", pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Créer une catégorie avec le rôle CLIENT -> 403",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{gateway}}/catalogue/categories",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "catalogue",
+            "categories"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token_client}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Poterie\",\n  \"description\": \"Poterie artisanale de Nabeul\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"403\", () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Créer une catégorie avec le jeton ADMIN -> 201 ou 409",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{gateway}}/catalogue/categories",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "catalogue",
+            "categories"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
           ]
         },
         "body": {
@@ -83,7 +323,7 @@
       ]
     },
     {
-      "name": "3. Catalogue - lister les catégories",
+      "name": "7. Catalogue - lister les catégories (public)",
       "request": {
         "method": "GET",
         "header": [],
@@ -96,6 +336,9 @@
             "catalogue",
             "categories"
           ]
+        },
+        "auth": {
+          "type": "noauth"
         }
       },
       "event": [
