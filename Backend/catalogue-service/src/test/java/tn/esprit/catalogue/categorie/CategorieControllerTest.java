@@ -10,8 +10,10 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -33,6 +35,21 @@ class CategorieControllerTest {
 		mvc.perform(get("/categories")).andExpect(status().isOk()).andExpect(jsonPath("$[0].nom").value("Poterie"));
 		creer("{\"nom\":\"Poterie\"}").andExpect(status().isConflict());
 		creer("{\"nom\":\"\"}").andExpect(status().isBadRequest());
+	}
+
+	@Test
+	void modificationEtSuppression() throws Exception {
+		var admin = jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"));
+		String url = creer("{\"nom\":\"Bois\"}").andReturn().getResponse().getHeader("Location");
+		mvc.perform(put(url).with(admin).contentType(MediaType.APPLICATION_JSON).content("{\"nom\":\"Olivier\"}"))
+				.andExpect(status().isOk());
+		mvc.perform(get(url)).andExpect(status().isOk()).andExpect(jsonPath("$.nom").value("Olivier"));
+		mvc.perform(delete(url)).andExpect(status().isUnauthorized());
+		mvc.perform(delete(url).with(jwt().authorities(new SimpleGrantedAuthority("ROLE_ARTISAN"))))
+				.andExpect(status().isForbidden());
+		mvc.perform(delete(url).with(admin)).andExpect(status().isNoContent());
+		mvc.perform(get(url)).andExpect(status().isNotFound());
+		mvc.perform(delete(url).with(admin)).andExpect(status().isNotFound());
 	}
 
 	@Test

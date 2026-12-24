@@ -81,7 +81,13 @@
       ],
       "realmRoles": [
         "ADMIN"
-      ]
+      ],
+      "clientRoles": {
+        "account": [
+          "view-profile",
+          "manage-account"
+        ]
+      }
     },
     {
       "username": "artisan",
@@ -99,7 +105,13 @@
       ],
       "realmRoles": [
         "ARTISAN"
-      ]
+      ],
+      "clientRoles": {
+        "account": [
+          "view-profile",
+          "manage-account"
+        ]
+      }
     },
     {
       "username": "client",
@@ -117,7 +129,13 @@
       ],
       "realmRoles": [
         "CLIENT"
-      ]
+      ],
+      "clientRoles": {
+        "account": [
+          "view-profile",
+          "manage-account"
+        ]
+      }
     },
     {
       "username": "service-account-commande-service",

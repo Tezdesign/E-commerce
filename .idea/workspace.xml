@@ -5,16 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7174d1cd-c07f-401e-b83d-92511acfe3d3" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Backend/catalogue-service/Dockerfile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/Stock.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/Stock.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/StockRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/StockRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/test/java/tn/esprit/catalogue/ProduitControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/test/java/tn/esprit/catalogue/ProduitControllerTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/keycloak/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/keycloak/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/keycloak/tunicraft-realm.json" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/keycloak/tunicraft-realm.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -148,7 +139,7 @@
       <workItem from="1797601033771" duration="735000" />
       <workItem from="1798032075408" duration="2027000" />
       <workItem from="1798051540590" duration="2072000" />
-      <workItem from="1798064951646" duration="4194000" />
+      <workItem from="1798064951646" duration="4727000" />
     </task>
     <servers />
   </component>

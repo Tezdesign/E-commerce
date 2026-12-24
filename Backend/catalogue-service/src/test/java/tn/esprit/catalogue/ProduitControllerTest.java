@@ -67,6 +67,7 @@ class ProduitControllerTest {
 		String url = java.net.URI.create(location).getPath();
 		Long produitId = Long.valueOf(url.substring(url.lastIndexOf('/') + 1));
 		publie("produit.cree");
+		mvc.perform(delete("/categories/" + categorieId).with(avec("a", "ADMIN"))).andExpect(status().isConflict());
 
 		mvc.perform(get(url)).andExpect(status().isOk()).andExpect(jsonPath("$.quantiteDisponible").value(5));
 

@@ -50,4 +50,53 @@ public class CategorieController {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, "Une catégorie porte déjà ce nom");
 		}
 	}
+
+	@Operation(summary = "Détail d'une catégorie")
+	@ApiResponse(responseCode = "200", description = "Catégorie")
+	@ApiResponse(responseCode = "404", description = "Catégorie introuvable")
+	@GetMapping("/{id}")
+	public Categorie detail(@PathVariable Long id) {
+		return repository.findById(id)
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Catégorie introuvable"));
+	}
+
+	@Operation(summary = "Modifier une catégorie")
+	@ApiResponse(responseCode = "200", description = "Catégorie modifiée")
+	@ApiResponse(responseCode = "400", description = "Données invalides")
+	@ApiResponse(responseCode = "401", description = "Jeton absent ou invalide")
+	@ApiResponse(responseCode = "403", description = "Réservé au rôle ADMIN")
+	@ApiResponse(responseCode = "404", description = "Catégorie introuvable")
+	@ApiResponse(responseCode = "409", description = "Une catégorie porte déjà ce nom")
+	@SecurityRequirement(name = "bearer")
+	@PreAuthorize("hasRole('ADMIN')")
+	@PutMapping("/{id}")
+	public Categorie modifier(@PathVariable Long id, @Valid @RequestBody Categorie demande) {
+		Categorie categorie = detail(id);
+		categorie.setNom(demande.getNom());
+		categorie.setDescription(demande.getDescription());
+		try {
+			return repository.saveAndFlush(categorie);
+		} catch (DataIntegrityViolationException e) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT, "Une catégorie porte déjà ce nom");
+		}
+	}
+
+	@Operation(summary = "Supprimer une catégorie vide")
+	@ApiResponse(responseCode = "204", description = "Catégorie supprimée")
+	@ApiResponse(responseCode = "401", description = "Jeton absent ou invalide")
+	@ApiResponse(responseCode = "403", description = "Réservé au rôle ADMIN")
+	@ApiResponse(responseCode = "404", description = "Catégorie introuvable")
+	@ApiResponse(responseCode = "409", description = "Des produits utilisent cette catégorie")
+	@SecurityRequirement(name = "bearer")
+	@PreAuthorize("hasRole('ADMIN')")
+	@DeleteMapping("/{id}")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void supprimer(@PathVariable Long id) {
+		Categorie categorie = detail(id);
+		try {
+			repository.delete(categorie); // la cle etrangere refuse si des produits l'utilisent, meme masques
+		} catch (DataIntegrityViolationException e) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT, "Des produits utilisent cette catégorie");
+		}
+	}
 }
