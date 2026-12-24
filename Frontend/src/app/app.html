@@ -1,2 +1,17 @@
-<h1>Produits</h1>
-<pre>{{ produits() | json }}</pre>
+<header>
+  <strong class="marque">TuniCraft</strong>
+  <nav>
+    <a routerLink="/boutique" routerLinkActive="actif">Boutique</a>
+    @if (keycloak.hasRealmRole('ARTISAN')) { <a routerLink="/mes-produits" routerLinkActive="actif">Mes produits</a> }
+    @if (keycloak.hasRealmRole('ADMIN')) { <a routerLink="/categories" routerLinkActive="actif">Catégories</a> }
+  </nav>
+  @if (keycloak.authenticated) {
+    <span>{{ keycloak.tokenParsed?.['preferred_username'] }}</span>
+    <button type="button" (click)="logout()">Se déconnecter</button>
+  } @else {
+    <button type="button" (click)="login()">Se connecter</button>
+  }
+</header>
+<main>
+  <router-outlet />
+</main>
