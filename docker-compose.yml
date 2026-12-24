@@ -1,0 +1,12 @@
+# MongoDB du service intelligence. Demarrer : docker compose up -d
+# Le volume conserve les donnees (l'index ne se reconstruit pas tout seul)
+name: commun
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - commun-mongo:/data/db
+volumes:
+  commun-mongo:
