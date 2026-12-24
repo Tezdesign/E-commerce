@@ -2,6 +2,10 @@
   "realm": "tunicraft",
   "enabled": true,
   "sslRequired": "none",
+  "registrationAllowed": true,
+  "defaultRoles": [
+    "CLIENT"
+  ],
   "roles": {
     "realm": [
       {
@@ -15,6 +19,14 @@
       {
         "name": "ADMIN",
         "description": "Administrateur : gere les categories"
+      },
+      {
+        "name": "LIVREUR",
+        "description": "Livreur : suit et met a jour ses livraisons"
+      },
+      {
+        "name": "FOURNISSEUR",
+        "description": "Fournisseur : gere les approvisionnements des artisans"
       },
       {
         "name": "SERVICE_COMMANDES",

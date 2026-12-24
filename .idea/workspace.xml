@@ -5,20 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7174d1cd-c07f-401e-b83d-92511acfe3d3" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Backend/catalogue-service/Dockerfile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/api-gateway/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/api-gateway/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/api-gateway/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/api-gateway/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/categorie/CategorieController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/categorie/CategorieController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/messaging/CatalogueProducer.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/messaging/RabbitMQConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/messaging/RabbitMQConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/test/java/tn/esprit/catalogue/categorie/CategorieControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/test/java/tn/esprit/catalogue/categorie/CategorieControllerTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/test/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/test/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/notification/config/RabbitMQConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/notification/config/RabbitMQConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/notification/consumer/CatalogueConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/notification/consumer/CatalogueConsumer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Documentation/Postman/Atelier-API-Gateway.postman_collection.json" beforeDir="false" afterPath="$PROJECT_DIR$/Documentation/Postman/Atelier-API-Gateway.postman_collection.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/Stock.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/Stock.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/StockRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/StockRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/test/java/tn/esprit/catalogue/ProduitControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/test/java/tn/esprit/catalogue/ProduitControllerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/keycloak/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/keycloak/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/keycloak/tunicraft-realm.json" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/keycloak/tunicraft-realm.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,7 +22,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="121" />
+    <option name="cachedIndexableFilesCount" value="176" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -151,6 +147,8 @@
       <workItem from="1797528097903" duration="10741000" />
       <workItem from="1797601033771" duration="735000" />
       <workItem from="1798032075408" duration="2027000" />
+      <workItem from="1798051540590" duration="2072000" />
+      <workItem from="1798064951646" duration="4194000" />
     </task>
     <servers />
   </component>

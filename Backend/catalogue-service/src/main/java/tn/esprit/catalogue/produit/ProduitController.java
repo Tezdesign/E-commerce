@@ -5,6 +5,10 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.PositiveOrZero;
+import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -22,6 +26,16 @@ public class ProduitController {
 
 	public ProduitController(ProduitService service) {
 		this.service = service;
+	}
+
+	@Operation(summary = "Lister les produits, avec pagination et filtre par catégorie")
+	@ApiResponse(responseCode = "200", description = "Page de produits")
+	@ApiResponse(responseCode = "400", description = "Paramètre de pagination invalide")
+	@GetMapping
+	public PagedModel<ProduitReponse> lister(@RequestParam(required = false) Long categorieId,
+			@RequestParam(defaultValue = "0") @PositiveOrZero int page,
+			@RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+		return new PagedModel<>(service.lister(categorieId, page, size));
 	}
 
 	@Operation(summary = "Détail d'un produit avec son stock (appelé par Commandes, I-1)")

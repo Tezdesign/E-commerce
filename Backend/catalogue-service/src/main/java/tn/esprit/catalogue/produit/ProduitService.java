@@ -3,6 +3,9 @@ package tn.esprit.catalogue.produit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
@@ -15,6 +18,8 @@ import tn.esprit.catalogue.messaging.Evenements.*;
 import tn.esprit.catalogue.produit.ProduitDtos.*;
 
 import java.time.Instant;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -43,6 +48,18 @@ public class ProduitService {
 		stocks.save(new Stock(produit.getId(), demande.quantiteInitiale(), demande.seuilAlerte()));
 		annoncer(produit, true);
 		return reponse(produit, demande.quantiteInitiale());
+	}
+
+	// produits ACTIF seulement, les plus recents d'abord
+	@Transactional(readOnly = true)
+	public Page<ProduitReponse> lister(Long categorieId, int page, int size) {
+		PageRequest demande = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "id"));
+		Page<Produit> trouves = categorieId == null
+				? produits.findByStatut(Produit.Statut.ACTIF, demande)
+				: produits.findByStatutAndCategorieId(Produit.Statut.ACTIF, categorieId, demande);
+		Map<Long, Integer> quantites = stocks.findByProduitIdIn(trouves.map(Produit::getId).getContent()).stream()
+				.collect(Collectors.toMap(Stock::getProduitId, Stock::getQuantiteDisponible));
+		return trouves.map(p -> reponse(p, quantites.getOrDefault(p.getId(), 0)));
 	}
 
 	@Transactional(readOnly = true)

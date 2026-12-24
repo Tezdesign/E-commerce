@@ -70,6 +70,13 @@ class ProduitControllerTest {
 
 		mvc.perform(get(url)).andExpect(status().isOk()).andExpect(jsonPath("$.quantiteDisponible").value(5));
 
+		// liste publique : filtre, pagination, bornes
+		mvc.perform(get("/produits").param("categorieId", categorieId.toString())).andExpect(status().isOk())
+				.andExpect(jsonPath("$.content[0].quantiteDisponible").value(5))
+				.andExpect(jsonPath("$.page.totalElements").value(1));
+		mvc.perform(get("/produits").param("categorieId", "999999")).andExpect(jsonPath("$.page.totalElements").value(0));
+		mvc.perform(get("/produits").param("size", "101")).andExpect(status().isBadRequest());
+
 		reserver(url, avec("svc", "SERVICE_COMMANDES"), 3).andExpect(status().isOk()).andExpect(jsonPath("$.quantiteDisponible").value(2));
 		reserver(url, avec("svc", "SERVICE_COMMANDES"), 3).andExpect(status().isConflict())
 				.andExpect(jsonPath("$.message").value("Stock insuffisant")).andExpect(jsonPath("$.details").isArray());
@@ -103,6 +110,8 @@ class ProduitControllerTest {
 		mvc.perform(delete(url).with(avec("artisan-1", "ARTISAN"))).andExpect(status().isNoContent());
 		publie("produit.supprime");
 		mvc.perform(get(url)).andExpect(status().isNotFound()).andExpect(jsonPath("$.message").value("Produit introuvable"));
+		mvc.perform(get("/produits").param("categorieId", categorieId.toString()))
+				.andExpect(jsonPath("$.page.totalElements").value(0));
 	}
 
 	private org.springframework.test.web.servlet.ResultActions reserver(String url, RequestPostProcessor qui, int quantite) throws Exception {

@@ -1,6 +1,6 @@
 # Keycloak de developpement : http://localhost:8089 (admin / admin)
 # Demarrer : docker compose up -d   |   Arreter : docker compose down
-# Le realm "tunicraft" (roles CLIENT, ARTISAN, ADMIN + 3 utilisateurs de test) est importe au demarrage.
+# Le realm "tunicraft" (roles CLIENT, ARTISAN, LIVREUR, ADMIN, FOURNISSEUR + 3 utilisateurs de test) est importe au demarrage.
 services:
   keycloak:
     image: quay.io/keycloak/keycloak:26.0

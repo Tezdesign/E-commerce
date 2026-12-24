@@ -31,6 +31,7 @@ public class Stock {
 		this.seuilAlerte = seuilAlerte;
 	}
 
+	public Long getProduitId() { return produitId; }
 	public int getQuantiteDisponible() { return quantiteDisponible; }
 	public int getSeuilAlerte() { return seuilAlerte; }
 }
