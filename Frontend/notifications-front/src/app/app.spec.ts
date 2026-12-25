@@ -18,8 +18,8 @@ describe('format', () => {
     expect(apercu('Inconnue {{x}}', {})).toBe('Inconnue {{x}}');
   });
 
-  it('connaît les 10 types d\'événements du backend', () => {
-    expect(LISTE_TYPES.length).toBe(10);
+  it('connaît les 11 types d\'événements du backend', () => {
+    expect(LISTE_TYPES.length).toBe(11);
     expect(TYPES.LIVRAISON_LIVREE.famille).toBe('livraison');
   });
 });

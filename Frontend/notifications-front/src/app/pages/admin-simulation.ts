@@ -89,7 +89,8 @@ export class AdminSimulation {
   private readonly etat = inject(EtatService);
   private readonly toast = inject(ToastService);
   protected readonly types = TYPES;
-  protected readonly listeTypes = LISTE_TYPES;
+  // STOCK_BAS vient du Catalogue (catalogue.events) : le simulateur ne sait pas le publier
+  protected readonly listeTypes = LISTE_TYPES.filter((t) => t !== 'STOCK_BAS');
 
   protected type: TypeNotification = 'COMMANDE_PAYEE';
   protected destinataire = this.auth.sub;

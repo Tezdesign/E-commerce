@@ -17,5 +17,7 @@ public enum TypeNotification {
     LIVRAISON_ECHEC,
     LIVRAISON_ANNULEE,
     // Publié par le service intelligence (commun-service)
-    SUGGESTION_PRETE
+    SUGGESTION_PRETE,
+    // Publié par le Catalogue (I-9), destiné à l'artisan
+    STOCK_BAS
 }

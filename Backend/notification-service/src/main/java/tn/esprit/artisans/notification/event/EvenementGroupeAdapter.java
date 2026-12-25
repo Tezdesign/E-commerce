@@ -20,7 +20,8 @@ public class EvenementGroupeAdapter {
             "commande.payee", TypeNotification.COMMANDE_PAYEE,
             "commande.annulee", TypeNotification.COMMANDE_ANNULEE,
             "livraison.terminee", TypeNotification.LIVRAISON_LIVREE,
-            "suggestion.prete", TypeNotification.SUGGESTION_PRETE);
+            "suggestion.prete", TypeNotification.SUGGESTION_PRETE,
+            "stock.bas", TypeNotification.STOCK_BAS);
 
     private static final int PRODUITS_AFFICHES = 3;
     private static final int LONGUEUR_NOM = 80;
@@ -48,6 +49,13 @@ public class EvenementGroupeAdapter {
      * "commande payée" de la même commande, déjà enregistrée dans notre base.
      */
     private String destinataire(String cle, EvenementGroupe e) {
+        // Stock bas : c'est l'artisan qui est prévenu, pas un client
+        if ("stock.bas".equals(cle)) {
+            if (e.artisanId() == null || e.artisanId().isBlank()) {
+                throw new EvenementInvalideException("artisanId manquant (stock.bas)");
+            }
+            return e.artisanId();
+        }
         if (e.clientId() != null && !e.clientId().isBlank()) {
             return e.clientId();
         }
@@ -74,6 +82,12 @@ public class EvenementGroupeAdapter {
         } else if (type == TypeNotification.LIVRAISON_LIVREE && e.commandeId() != null) {
             // "Votre colis {{codeSuivi}} a été livré" -> "Votre colis de la commande n°154 a été livré"
             v.put("codeSuivi", "de la commande n°" + e.commandeId());
+        }
+        if (e.produitId() != null) {
+            v.put("produitId", e.produitId().toString());
+        }
+        if (e.quantiteDisponible() != null) {
+            v.put("quantiteDisponible", e.quantiteDisponible().toString());
         }
         if (e.produits() != null) {
             String noms = nomsProduits(e.produits());

@@ -127,6 +127,18 @@ class EvenementGroupeTest {
     }
 
     @Test
+    void stockBasPrevientLArtisan() {
+        // message tel que publié par le Catalogue
+        recevoir("stock.bas", """
+                {"eventId":"g-stock","occurredAt":"2026-12-25T20:42:29Z","produitId":2,"artisanId":"%s",
+                 "quantiteDisponible":0,"seuilAlerte":1}
+                """.formatted(CLIENT));
+
+        assertThat(recues()).extracting(Notification::getContenu)
+                .containsExactly("Il ne reste que 0 unité(s) du produit n°2.");
+    }
+
+    @Test
     void leRoleAdminDuRealmDonneLAdministration() {
         Jwt jwt = Jwt.withTokenValue("t").header("alg", "none").subject("s")
                 .claim("realm_access", java.util.Map.of("roles", List.of("ADMIN"))).build();

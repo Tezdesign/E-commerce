@@ -15,7 +15,11 @@ public record EvenementGroupe(
         String clientId,
         String numeroCommande,
         String codeSuivi,
-        List<Produit> produits) {
+        List<Produit> produits,
+        // stock.bas (Catalogue) ; types objets car absents des autres événements
+        Long produitId,
+        String artisanId,
+        Integer quantiteDisponible) {
 
     public record Produit(String produitId, String nom) {
     }

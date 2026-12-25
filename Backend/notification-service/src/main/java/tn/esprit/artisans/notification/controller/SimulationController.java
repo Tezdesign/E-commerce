@@ -96,7 +96,7 @@ public class SimulationController {
         List<EvenementGroupe.Produit> produits = Arrays.stream(e.donnees().getOrDefault("produits", "").split(","))
                 .map(String::trim).filter(nom -> !nom.isEmpty())
                 .map(nom -> new EvenementGroupe.Produit(null, nom)).toList();
-        return new EvenementGroupe(e.evenementId(), null, clientId, null, null, produits);
+        return new EvenementGroupe(e.evenementId(), null, clientId, null, null, produits, null, null, null);
     }
 
     /** COMMANDE_PAYEE -> commande.payee ; LIVRAISON_EN_COURS -> livraison.en_cours */
