@@ -1,0 +1,116 @@
+# TuniCraft - application multi-conteneurs (poste local : build des images depuis les sources)
+# Lancer : docker compose up --build
+# Les noms d'images utilisent DOCKERHUB_USER (fichier .env).
+
+services:
+
+  # ---------------------------------------------------------------- infrastructure
+  mysql:
+    build:
+      context: ./paiement
+      dockerfile: database/mysql.Dockerfile
+    image: ${DOCKERHUB_USER}/tunicraft-mysql:1.0
+    container_name: tunicraft-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"            # 3307 cote poste : evite le conflit avec le MySQL de XAMPP (3306)
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: tunicraft-rabbitmq
+    ports:
+      - "5672:5672"            # AMQP
+      - "15672:15672"          # interface web (guest / guest)
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  keycloak:
+    build: ./keycloak
+    image: ${DOCKERHUB_USER}/tunicraft-keycloak:1.0
+    container_name: tunicraft-keycloak
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      # accepte les requetes venant d'autres hotes (Postman sur localhost, conteneurs sur "keycloak")
+      KC_HOSTNAME_STRICT: "false"
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  eureka-server:
+    build: ./eureka-server
+    image: ${DOCKERHUB_USER}/tunicraft-eureka:1.0
+    container_name: tunicraft-eureka
+    ports:
+      - "8761:8761"
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- microservices
+  commandes:
+    build: ./commandes-mock
+    image: ${DOCKERHUB_USER}/tunicraft-commandes-mock:1.0
+    container_name: tunicraft-commandes
+    ports:
+      - "8086:8086"
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+    depends_on:
+      - eureka-server
+    restart: on-failure
+
+  paiement:
+    build: ./paiement
+    image: ${DOCKERHUB_USER}/tunicraft-paiement:1.0
+    container_name: tunicraft-paiement
+    ports:
+      - "8084:8084"
+    environment:
+      # Dans Docker, "localhost" = le conteneur lui-meme : on utilise les NOMS des services
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/paiement_db?createDatabaseIfNotExist=true&serverTimezone=Africa/Tunis&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      SPRING_RABBITMQ_HOST: rabbitmq
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      # Emetteur des jetons = adresse vue par Postman (localhost:8080) ;
+      # cles publiques lues a l'interieur du reseau Docker (keycloak:8080)
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8080/realms/tunicraft
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/tunicraft/protocol/openid-connect/certs
+    depends_on:
+      mysql:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+      keycloak:
+        condition: service_started
+      commandes:
+        condition: service_started
+    restart: on-failure
+
+  gateway:
+    build: ./api-gateway
+    image: ${DOCKERHUB_USER}/tunicraft-gateway:1.0
+    container_name: tunicraft-gateway
+    ports:
+      - "8085:8085"
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8080/realms/tunicraft
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/tunicraft/protocol/openid-connect/certs
+    depends_on:
+      - eureka-server
+      - keycloak
+      - paiement
+    restart: on-failure

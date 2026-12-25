@@ -1,0 +1,679 @@
+{
+  "info": {
+    "name": "Atelier API Gateway - TuniCraft Paiement",
+    "description": "Requetes envoyees a l'API Gateway (port 8085), routees vers Paiement via Eureka. Lancer d'abord 0a, 0b et 0c : les jetons Keycloak sont enregistres dans les variables de la collection. Les requetes 1 a 9 utilisent {{token}} (ADMIN ahmed).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "0a - Jeton ADMIN ahmed (password, client paiement-service)",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "password"
+            },
+            {
+              "key": "client_id",
+              "value": "paiement-service"
+            },
+            {
+              "key": "client_secret",
+              "value": "{{paiementSecret}}"
+            },
+            {
+              "key": "username",
+              "value": "ahmed"
+            },
+            {
+              "key": "password",
+              "value": "ahmed123"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{tokenUrl}}",
+          "host": [
+            "{{tokenUrl}}"
+          ]
+        },
+        "description": "Atelier 1 : Direct Access Grants. Le jeton est enregistre dans {{token}} et utilise par toutes les requetes suivantes."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Jeton obtenu (200)\", function () { pm.response.to.have.status(200); });",
+              "pm.collectionVariables.set(\"token\", pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "0b - Jeton gateway (client credentials)",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "client_credentials"
+            },
+            {
+              "key": "client_id",
+              "value": "gateway"
+            },
+            {
+              "key": "client_secret",
+              "value": "{{gatewaySecret}}"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{tokenUrl}}",
+          "host": [
+            "{{tokenUrl}}"
+          ]
+        },
+        "description": "Atelier 2 : Client Credentials (compte de service du client gateway, role ADMIN sur paiement-service)."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Jeton obtenu (200)\", function () { pm.response.to.have.status(200); });",
+              "pm.collectionVariables.set(\"tokenGateway\", pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "0c - Jeton CLIENT cli-011 (password)",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "password"
+            },
+            {
+              "key": "client_id",
+              "value": "paiement-service"
+            },
+            {
+              "key": "client_secret",
+              "value": "{{paiementSecret}}"
+            },
+            {
+              "key": "username",
+              "value": "cli-011"
+            },
+            {
+              "key": "password",
+              "value": "cli011"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{tokenUrl}}",
+          "host": [
+            "{{tokenUrl}}"
+          ]
+        },
+        "description": "Jeton d'un simple client, pour le test 403."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Jeton obtenu (200)\", function () { pm.response.to.have.status(200); });",
+              "pm.collectionVariables.set(\"tokenClient\", pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "S1 - Sans jeton -> 401 (GET /paiements)",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{gateway}}/paiements",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "paiements"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 401\", function () { pm.response.to.have.status(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "S2 - Jeton gateway (client credentials) -> 200 (GET /paiements)",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{tokenGateway}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{gateway}}/paiements",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "paiements"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "S3 - CLIENT cli-011 lit le paiement d'un autre client -> 403 (GET /paiements/1)",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{tokenClient}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{gateway}}/paiements/1",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "paiements",
+            "1"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "S4 - CLIENT cli-011 tente un remboursement -> 403",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{tokenClient}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"montant\": 1.0, \"motif\": \"test\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{gateway}}/paiements/1/remboursements",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "paiements",
+            "1",
+            "remboursements"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "1 - Lister les paiements (GET /paiements)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{gateway}}/paiements",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "paiements"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Page de transactions\", function () { pm.expect(pm.response.json()).to.have.property(\"content\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Detail du paiement 1 (GET /paiements/1)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{gateway}}/paiements/1",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "paiements",
+            "1"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Payer une commande (POST /paiements)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "postman-{{$guid}}"
+          }
+        ],
+        "url": {
+          "raw": "{{gateway}}/paiements",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "paiements"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"commandeId\": \"CMD-TEST-{{$timestamp}}\",\n  \"clientId\": \"CLI-010\",\n  \"montant\": 119.0,\n  \"methode\": \"CARTE_BANCAIRE\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 201\", function () { pm.response.to.have.status(201); });",
+              "pm.test(\"En-tete Location present\", function () { pm.response.to.have.header(\"Location\"); });",
+              "pm.collectionVariables.set(\"paiementId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 - Rembourser une partie (POST /paiements/{id}/remboursements)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{gateway}}/paiements/{{paiementId}}/remboursements",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "paiements",
+            "{{paiementId}}",
+            "remboursements"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"montant\": 40.0,\n  \"motif\": \"Un article retire de la commande\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 201\", function () { pm.response.to.have.status(201); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 - Factures du client (GET /factures)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{gateway}}/factures?clientId=CLI-010",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "factures"
+          ],
+          "query": [
+            {
+              "key": "clientId",
+              "value": "CLI-010"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 - Telecharger une facture (GET /factures/1/pdf)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{gateway}}/factures/1/pdf",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "factures",
+            "1",
+            "pdf"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"PDF\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7 - Erreur 404 (GET /paiements/999)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{gateway}}/paiements/999",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "paiements",
+            "999"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 404\", function () { pm.response.to.have.status(404); });",
+              "pm.test(\"Problem Details\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8 - Contrat OpenAPI via la Gateway (GET /paiement/v3/api-docs)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{gateway}}/paiement/v3/api-docs",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "paiement",
+            "v3",
+            "api-docs"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "9 - Routes de la Gateway (GET /actuator/gateway/routes)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{gateway}}/actuator/gateway/routes",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "actuator",
+            "gateway",
+            "routes"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "http://localhost:8085"
+    },
+    {
+      "key": "paiementId",
+      "value": "6"
+    },
+    {
+      "key": "tokenUrl",
+      "value": "http://localhost:8080/realms/tunicraft/protocol/openid-connect/token"
+    },
+    {
+      "key": "paiementSecret",
+      "value": "paiement-secret-dev"
+    },
+    {
+      "key": "gatewaySecret",
+      "value": "gateway-secret-dev"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "tokenGateway",
+      "value": ""
+    },
+    {
+      "key": "tokenClient",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  }
+}

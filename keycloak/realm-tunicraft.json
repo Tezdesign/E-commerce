@@ -1,0 +1,136 @@
+{
+  "realm": "tunicraft",
+  "enabled": true,
+  "displayName": "TuniCraft",
+  "accessTokenLifespan": 1800,
+  "clients": [
+    {
+      "clientId": "paiement-service",
+      "name": "Microservice Paiement",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "paiement-secret-dev",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "rootUrl": "http://localhost:8084",
+      "redirectUris": [
+        "http://localhost:8084/*",
+        "https://oauth.pstmn.io/v1/callback"
+      ],
+      "webOrigins": [
+        "+"
+      ]
+    },
+    {
+      "clientId": "gateway",
+      "name": "API Gateway",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "gateway-secret-dev",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "rootUrl": "http://localhost:8085",
+      "baseUrl": "http://localhost:8085",
+      "adminUrl": "http://localhost:8085",
+      "redirectUris": [
+        "http://localhost:8085/*",
+        "https://oauth.pstmn.io/v1/callback"
+      ],
+      "webOrigins": [
+        "+"
+      ]
+    }
+  ],
+  "roles": {
+    "client": {
+      "paiement-service": [
+        {
+          "name": "CLIENT",
+          "description": "Client de la plateforme : paie et consulte ses propres paiements et factures"
+        },
+        {
+          "name": "ADMIN",
+          "description": "Administrateur : tous les paiements, remboursements, simulation"
+        }
+      ]
+    }
+  },
+  "users": [
+    {
+      "username": "ahmed",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Ahmed",
+      "lastName": "Admin",
+      "email": "ahmed@tunicraft.tn",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ahmed123",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "paiement-service": [
+          "ADMIN"
+        ]
+      }
+    },
+    {
+      "username": "cli-010",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Client",
+      "lastName": "Dix",
+      "email": "cli010@tunicraft.tn",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "cli010",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "paiement-service": [
+          "CLIENT"
+        ]
+      }
+    },
+    {
+      "username": "cli-011",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Client",
+      "lastName": "Onze",
+      "email": "cli011@tunicraft.tn",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "cli011",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "paiement-service": [
+          "CLIENT"
+        ]
+      }
+    },
+    {
+      "username": "service-account-gateway",
+      "enabled": true,
+      "serviceAccountClientId": "gateway",
+      "clientRoles": {
+        "paiement-service": [
+          "ADMIN"
+        ]
+      }
+    }
+  ]
+}
