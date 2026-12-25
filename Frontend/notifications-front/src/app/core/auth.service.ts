@@ -32,7 +32,7 @@ export class AuthService {
   }
 
   get isAdmin(): boolean {
-    return this.roles.includes('admin');
+    return this.roles.some((r) => r.toLowerCase() === 'admin');
   }
 
   /** Renvoie un jeton valide (renouvelé s'il expire dans moins de 30 s). */

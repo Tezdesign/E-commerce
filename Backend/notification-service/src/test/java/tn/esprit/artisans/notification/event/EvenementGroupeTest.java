@@ -127,6 +127,14 @@ class EvenementGroupeTest {
     }
 
     @Test
+    void leRoleAdminDuRealmDonneLAdministration() {
+        Jwt jwt = Jwt.withTokenValue("t").header("alg", "none").subject("s")
+                .claim("realm_access", java.util.Map.of("roles", List.of("ADMIN"))).build();
+        assertThat(new SecurityConfig().keycloakJwtConverter().convert(jwt).getAuthorities())
+                .extracting(GrantedAuthority::getAuthority).contains("ROLE_admin");
+    }
+
+    @Test
     void lesRolesDuGroupeSontReconnus() {
         Jwt jwt = Jwt.withTokenValue("t").header("alg", "none").subject("s")
                 .claim("realm_access", java.util.Map.of("roles", List.of("CLIENT", "ARTISAN"))).build();

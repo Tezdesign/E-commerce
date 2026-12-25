@@ -18,11 +18,9 @@ Le menu utilisateur (avatar) affiche l'identifiant Keycloak (`sub`) : c'est le `
 
 ## Démarrer
 
-Prérequis : Node.js 22+, Keycloak (8080) avec le client `notification-front`
-(`outils-microservices/configurer-keycloak-front.sh`), microservice Notifications (8085).
-Pour la simulation via RabbitMQ, lancer le microservice avec RabbitMQ actif
-(`spring.rabbitmq.listener.simple.auto-startup=true` ou profil `integration`) ;
-sinon l'événement est traité directement.
+Le plus simple : `docker compose up -d --build` dans `Backend` (front compris, http://localhost:4200).
+
+Pour développer le front : arrêter son conteneur (`docker compose stop front`), puis, avec Node.js 22+ :
 
 ```powershell
 npm install
@@ -33,17 +31,16 @@ Ouvrir http://localhost:4200 : redirection vers la page de connexion Keycloak.
 
 ## Scénario de démonstration
 
-1. Se connecter avec **admin1** → Simulation → type « Colis en route », destinataire = identifiant de **client1**
-   (le copier depuis le menu utilisateur de client1) → Publier.
-2. Dans une fenêtre privée, se connecter avec **client1** : la cloche affiche 1 en quelques secondes,
+1. Se connecter avec **admin** → Simulation → type « Colis en route », destinataire = identifiant de **client**
+   (le copier depuis le menu utilisateur de client) → Publier.
+2. Dans une fenêtre privée, se connecter avec **client** : la cloche affiche 1 en quelques secondes,
    la notification « Colis en route » apparaît dans la liste.
-3. admin1 → Modèles → désactiver « Commande payée » → simuler un « Commande payée » →
-   Suivi : la notification est en **ECHEC** → réactiver le modèle → **Relancer** → client1 la reçoit.
+3. admin → Modèles → désactiver « Commande payée » → simuler un « Commande payée » →
+   Suivi : la notification est en **ECHEC** → réactiver le modèle → **Relancer** → client la reçoit.
 
 ## Configuration
 
-`src/app/config.ts` : adresse de l'API et de Keycloak. Derrière la Gateway de l'équipe,
-remplacer `apiUrl` par l'adresse de la Gateway (ex. `http://localhost:8093`) : les chemins `/api/...` ne changent pas.
+`src/app/config.ts` : adresse de la Gateway (8085) et de Keycloak (8089, realm `tunicraft`).
 
 ## Structure
 

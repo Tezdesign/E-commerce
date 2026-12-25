@@ -1,0 +1,172 @@
+{
+  "realm": "tunicraft",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": true,
+  "defaultRoles": [
+    "CLIENT"
+  ],
+  "roles": {
+    "realm": [
+      {
+        "name": "CLIENT",
+        "description": "Client : lit les produits et categories"
+      },
+      {
+        "name": "ARTISAN",
+        "description": "Artisan : gere ses produits et son stock"
+      },
+      {
+        "name": "ADMIN",
+        "description": "Administrateur : gere les categories"
+      },
+      {
+        "name": "LIVREUR",
+        "description": "Livreur : suit et met a jour ses livraisons"
+      },
+      {
+        "name": "FOURNISSEUR",
+        "description": "Fournisseur : gere les approvisionnements des artisans"
+      },
+      {
+        "name": "SERVICE_COMMANDES",
+        "description": "Compte de service Commandes : reserve du stock (I-1)"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "gateway",
+      "name": "API Gateway TuniCraft",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "tunicraft-dev-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "rootUrl": "http://localhost:8085",
+      "baseUrl": "http://localhost:8085",
+      "redirectUris": [
+        "http://localhost:8085/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8085"
+      ]
+    },
+    {
+      "clientId": "commande-service",
+      "name": "Compte de service Commandes",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "commande-dev-secret",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true
+    },
+    {
+      "clientId": "notification-front",
+      "name": "Front Angular Notifications",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "http://localhost:4200",
+      "baseUrl": "/",
+      "redirectUris": [
+        "http://localhost:4200/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:4200/*"
+      }
+    }
+  ],
+  "users": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Admin",
+      "lastName": "TuniCraft",
+      "email": "admin@tunicraft.tn",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ADMIN"
+      ],
+      "clientRoles": {
+        "account": [
+          "view-profile",
+          "manage-account"
+        ]
+      }
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222222",
+      "username": "artisan",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Artisan",
+      "lastName": "Nabeul",
+      "email": "artisan@tunicraft.tn",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "artisan123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ARTISAN"
+      ],
+      "clientRoles": {
+        "account": [
+          "view-profile",
+          "manage-account"
+        ]
+      }
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "username": "client",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Client",
+      "lastName": "Tunis",
+      "email": "client@tunicraft.tn",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "client123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CLIENT"
+      ],
+      "clientRoles": {
+        "account": [
+          "view-profile",
+          "manage-account"
+        ]
+      }
+    },
+    {
+      "username": "service-account-commande-service",
+      "enabled": true,
+      "serviceAccountClientId": "commande-service",
+      "realmRoles": [
+        "SERVICE_COMMANDES"
+      ]
+    }
+  ]
+}

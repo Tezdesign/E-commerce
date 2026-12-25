@@ -31,8 +31,9 @@ import org.springframework.security.config.Customizer;
 @Configuration
 public class SecurityConfig {
 
-    /** Rôles de la fiche du groupe : un client ou un artisan est un utilisateur de Notifications. */
-    private static final Map<String, String> ROLES_GROUPE = Map.of("CLIENT", "user", "ARTISAN", "user");
+    /** Rôles du realm de l'équipe (tunicraft) -> rôles utilisés par ce service. */
+    private static final Map<String, String> ROLES_GROUPE = Map.of(
+            "CLIENT", "user", "ARTISAN", "user", "LIVREUR", "user", "FOURNISSEUR", "user", "ADMIN", "admin");
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {

@@ -7,10 +7,10 @@
 #   docker compose logs -f notification-service
 #   docker compose down              (arrêter ; ajouter -v pour effacer la base)
 #
-# Swagger  : http://localhost:8085/swagger-ui.html
-# Santé    : http://localhost:8085/actuator/health
+# Swagger  : http://localhost:8086/swagger-ui.html
+# Santé    : http://localhost:8086/actuator/health
 # RabbitMQ : http://localhost:15672 (guest / guest)
-# Eureka (8761) et Keycloak (8080) tournent sur la machine hôte.
+# Eureka (8761) et Keycloak (8089) tournent sur la machine hôte.
 
 services:
   notification-db:
@@ -45,7 +45,7 @@ services:
     build: .
     image: notification-service:1.0.0
     ports:
-      - "8085:8085"
+      - "8086:8086"
     environment:
       SPRING_PROFILES_ACTIVE: integration
       TZ: Africa/Tunis      # heure de Tunisie (sinon le conteneur est en UTC)
@@ -58,9 +58,9 @@ services:
       # Eureka et Keycloak tournent sur la machine hôte (projets de l'équipe)
       EUREKA_URL: http://host.docker.internal:8761/eureka
       # Clés de Keycloak téléchargées depuis le conteneur...
-      KEYCLOAK_URL: http://host.docker.internal:8080
-      # ...mais le jeton (obtenu depuis Postman / le navigateur) indique "localhost:8080"
-      KEYCLOAK_ISSUER_URL: http://localhost:8080
+      KEYCLOAK_URL: http://host.docker.internal:8089
+      # ...mais le jeton (obtenu depuis Postman / le navigateur) indique "localhost:8089"
+      KEYCLOAK_ISSUER_URL: http://localhost:8089
     extra_hosts:
       - "host.docker.internal:host-gateway"   # nécessaire sous Linux, sans effet sous Windows
     depends_on:

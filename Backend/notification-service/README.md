@@ -10,7 +10,7 @@ transport des colis (Livraison), authentification (Keycloak).
 | Élément | Valeur |
 |---|---|
 | Nom Eureka | `notification-service` |
-| Port | `8085` |
+| Port | `8086` (8085 est celui de la Gateway) |
 | Stack | Spring Boot 4.1.2, Java 17, Spring Cloud 2025.1.4 (comme Livraison) |
 | Base | MySQL `notification_db`, propre au service (H2 en mémoire en mode autonome) |
 | Communication | Reçoit des événements **RabbitMQ** (asynchrone) ; expose une **API REST** au front-end |
@@ -22,10 +22,10 @@ transport des colis (Livraison), authentification (Keycloak).
 |---|---|
 | 2 - REST | `controller/`, `dto/`, codes 200/201/400/404/409 (`GlobalExceptionHandler`), Swagger (`OpenApiConfig`) |
 | 3 - Microservices | Responsabilité unique, base propre, références externes sans clé étrangère (`destinataireId`, `commandeId`) |
-| 4 - Discovery + Actuator | Client Eureka, `/actuator/health` avec l'indicateur `notifications` (`NotificationHealthIndicator`) |
-| 5 - API Gateway | Routes à ajouter dans la Gateway (voir plus bas) |
+| 4 - Discovery + Actuator | Serveur `Backend/eureka-server`, client Eureka, `/actuator/health` avec l'indicateur `notifications` (`NotificationHealthIndicator`) |
+| 5 - API Gateway | `Backend/api-gateway` : routes dynamiques `lb://`, CORS, Random, Swagger unifié, circuit breaker |
 | 7 - Asynchrone | `RabbitMQConfig`, `EvenementListener`, file d'erreurs (DLQ), idempotence |
-| 8 - Sécurité | `SecurityConfig` : validation JWT, rôles Keycloak, `/me` basé sur le `sub` du jeton |
+| 8 - Sécurité | `Backend/keycloak` (realm `tunicraft`), Gateway et microservice sécurisés ; `SecurityConfig` : validation JWT, rôles Keycloak, `/me` basé sur le `sub` du jeton |
 | 9 - Docker | `Dockerfile` (build en 2 étapes, utilisateur non root), `docker-compose.yml` (MySQL + RabbitMQ + service, volumes, healthchecks), image seule + Docker Hub + KillerCoda (section Docker) |
 
 ## Modèle de données
@@ -77,7 +77,7 @@ ses propres notifications.
 Pas de `DELETE` sur les modèles : on les **désactive**, pour garder l'historique cohérent.
 Une notification d'un autre utilisateur renvoie **404** (et non 403) pour ne pas révéler qu'elle existe.
 
-Documentation : `http://localhost:8085/swagger-ui.html` (bouton *Authorize* : coller un jeton Keycloak).
+Documentation : `http://localhost:8086/swagger-ui.html`, ou via la Gateway `http://localhost:8085/swagger-ui.html` (bouton *Authorize* : coller un jeton Keycloak).
 
 **Front Angular** : projet `notifications-front` (zip `notifications-front.zip`) (cloche, liste, administration, simulation).
 Le service autorise les appels venant de `http://localhost:4200` (CORS, propriété `app.cors.allowed-origins`).
@@ -146,7 +146,7 @@ durable) par service émetteur, et **le type donné par la clé de routage**. Fi
   « commande payée » de la même commande. S'il est inconnu : 3 essais, puis file d'erreurs.
 - `numeroCommande` et `codeSuivi` sont lus s'ils sont présents, sinon remplacés par « n°154 ».
 - Les autres champs (`occurredAt`, `lignes`...) sont ignorés.
-- Les rôles `CLIENT` et `ARTISAN` donnent les mêmes droits que `user`. L'administration garde `admin`.
+- Rôles du realm `tunicraft` : `CLIENT`, `ARTISAN`, `LIVREUR` et `FOURNISSEUR` ont les droits `user`, `ADMIN` les droits `admin`.
 - Prévenir **l'artisan** d'une commande à préparer n'est pas possible avec ce format : `commande.payee`
   ne contient pas son identifiant.
 
@@ -176,11 +176,11 @@ cd Backend/notification-service
 ./mvnw spring-boot:run
 ```
 
-H2 en mémoire, sans Eureka ni RabbitMQ. Vérifier `http://localhost:8085/actuator/health`.
+H2 en mémoire, sans Eureka ni RabbitMQ. Vérifier `http://localhost:8086/actuator/health`.
 
 ### 2. Mode intégration : avec MySQL, RabbitMQ, Keycloak, Eureka
 
-Ordre de démarrage : **MySQL → RabbitMQ → Keycloak → Eureka (8761) → Notifications → Gateway (8093)**.
+Ordre de démarrage : **MySQL → RabbitMQ → Keycloak → Eureka (8761) → Notifications → Gateway (8085)**.
 
 ```powershell
 ./mvnw spring-boot:run "-Dspring-boot.run.profiles=integration"
@@ -196,7 +196,7 @@ La notification apparaît ensuite dans `GET /api/notifications/me` pour ce desti
 
 ### 3. Docker
 
-Prérequis : Docker Desktop démarré, Keycloak (8080) et Eureka (8761) lancés sur le PC.
+Prérequis : Docker Desktop démarré, Keycloak (8089) et Eureka (8761) lancés sur le PC.
 
 ```powershell
 docker compose up --build
@@ -213,8 +213,8 @@ docker compose up --build
   utilisateur non root.
 - **Réseau compose** : le service joint MySQL et RabbitMQ par leur nom (`notification-db`, `rabbitmq`),
   et Eureka / Keycloak du PC par `host.docker.internal`.
-- **Keycloak** : le conteneur télécharge les clés via `host.docker.internal:8080` (`KEYCLOAK_URL`),
-  mais vérifie que le jeton a été émis par `localhost:8080` (`KEYCLOAK_ISSUER_URL`), l'adresse
+- **Keycloak** : le conteneur télécharge les clés via `host.docker.internal:8089` (`KEYCLOAK_URL`),
+  mais vérifie que le jeton a été émis par `localhost:8089` (`KEYCLOAK_ISSUER_URL`), l'adresse
   utilisée par Postman. Sans cette distinction, tous les appels seraient refusés (401).
 
 Commandes utiles : `docker compose ps`, `docker compose logs -f notification-service`,
@@ -228,11 +228,11 @@ de l'atelier). Sans variables d'environnement, le service démarre en mode auton
 
 ```powershell
 docker build -t notification-service .
-docker run -d -p 8095:8085 --name notificationContainer notification-service
+docker run -d -p 8095:8086 --name notificationContainer notification-service
 docker ps
 ```
 
-- `8095` : port côté PC (ou cloud) ; `8085` : port de l'application dans le conteneur.
+- `8095` : port côté PC (ou cloud) ; `8086` : port de l'application dans le conteneur.
 - Tester : `http://localhost:8095/actuator/health`, `/actuator/info`, `/swagger-ui.html`.
   Les routes `/api/...` répondent **401** sans jeton Keycloak : c'est la sécurité attendue.
 
@@ -248,7 +248,7 @@ docker push <utilisateur>/notification-service:v1.0
 
 ```bash
 docker pull <utilisateur>/notification-service:v1.0
-docker run -d -p 8082:8085 --name notification1 <utilisateur>/notification-service:v1.0
+docker run -d -p 8082:8086 --name notification1 <utilisateur>/notification-service:v1.0
 docker ps
 curl http://localhost:8082/actuator/health
 curl http://localhost:8082/actuator/info
@@ -267,31 +267,74 @@ KillerCoda, les routes `/api/...` répondent 401 : c'est normal.
 ./mvnw test
 ```
 
-27 tests : format du groupe, suggestions et refus, génération des messages, idempotence, échecs et relance, sécurité (401/403/404),
+28 tests : format du groupe, suggestions et refus, génération des messages, idempotence, échecs et relance, sécurité (401/403/404),
 validation (400/409), conversion du JSON reçu de RabbitMQ.
 
-## Routes à ajouter dans la Gateway (chapitre 5)
+## Architecture complète (Eureka, Gateway, Keycloak, front)
 
-```properties
-spring.cloud.gateway.server.webflux.routes[3].id=notifications
-spring.cloud.gateway.server.webflux.routes[3].uri=lb://notification-service
-spring.cloud.gateway.server.webflux.routes[3].predicates[0]=Path=/api/notifications/**
-
-spring.cloud.gateway.server.webflux.routes[4].id=modeles
-spring.cloud.gateway.server.webflux.routes[4].uri=lb://notification-service
-spring.cloud.gateway.server.webflux.routes[4].predicates[0]=Path=/api/modeles/**
-
-# Documentation : /notification/v3/api-docs -> /v3/api-docs du service (portail Swagger unifié, atelier 6 partie 4)
-spring.cloud.gateway.server.webflux.routes[5].id=notifications-docs
-spring.cloud.gateway.server.webflux.routes[5].uri=lb://notification-service
-spring.cloud.gateway.server.webflux.routes[5].predicates[0]=Path=/notification/v3/api-docs
-spring.cloud.gateway.server.webflux.routes[5].filters[0]=RewritePath=/notification/(?<segment>.*), /$\{segment}
-springdoc.swagger-ui.urls[0].name=Notifications
-springdoc.swagger-ui.urls[0].url=/notification/v3/api-docs
+```powershell
+cd Backend
+docker compose up -d --build
 ```
 
-Pour le portail unifié, la Gateway doit avoir `springdoc-openapi-starter-webflux-ui` et laisser passer
-`/notification/v3/api-docs` sans jeton (`pathMatchers(...).permitAll()` dans sa `SecurityConfig`).
+| Conteneur | Adresse | Rôle |
+|---|---|---|
+| `front` | http://localhost:4200 | Angular, servi par nginx |
+| `api-gateway` | http://localhost:8085 | Seul point d'entrée de l'API |
+| `eureka-server` | http://localhost:8761 | Annuaire des services |
+| `keycloak` | http://localhost:8089 | Realm `tunicraft` importé au démarrage |
+| `rabbitmq` | http://localhost:15672 | Broker |
+| `notification-db` | port 3307 | MySQL de Notifications |
+| `notification-service` | non publié | Accessible par la Gateway seulement |
+
+Comptes de test : `client`, `artisan`, `admin` (mots de passe dans `Backend/keycloak/tunicraft-realm.json`).
+Ne pas lancer en même temps le `docker-compose.yml` du dossier `notification-service` : mêmes ports.
+
+`eureka-server`, `api-gateway` et `keycloak` partent des projets communs de la branche `catalogue`
+(Moetez Ben Attia), complétés ici pour Notifications.
+
+```
+Angular ──jeton──► Gateway ──lb://notification-service──► Notifications ──► MySQL
+   │                  │ vérifie le jeton                       ▲
+   └─► Keycloak       └─► Eureka (adresses)                    │
+                          Commandes / Livraison / Intelligence ──► RabbitMQ
+```
+
+### Résultats des ateliers
+
+**Eureka : deux instances** (`docker compose up -d --scale notification-service=2`)
+
+![Deux instances dans Eureka](../../Documentation/captures-notifications/eureka-deux-instances.jpg)
+
+**Actuator et Eureka.** MySQL arrêté : l'instance passe de UP à DOWN (en moins de 2 minutes, le temps que la connexion
+expire). MySQL relancé : elle repasse UP (environ 30 s).
+
+**Gateway, question 2.b : l'algorithme par défaut est Round Robin.** Sur 16 requêtes, les deux instances alternent
+exactement (fin de l'adresse IP, log de `InstanceLoggingFilter`) :
+
+```
+round-robin : 9 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8
+random      : 9 8 9 9 9 9 8 8 8 9 8 9 8 9 9 8
+```
+
+**Gateway, question 3 : Random** est appliqué uniquement à `notification-service` (`NotificationLoadBalancerConfig`).
+Pour comparer : `LB_NOTIFICATION=round-robin` avant `docker compose up -d api-gateway`.
+
+**Gateway, partie 4 : Swagger unifié**
+
+![Swagger via la Gateway](../../Documentation/captures-notifications/swagger-via-gateway.jpg)
+
+L'entrée « Catalogue » ne répond que si `catalogue-service` est lancé.
+
+**Postman** : `Documentation/Postman/Notifications-via-Gateway.postman_collection.json`
+(22 requêtes, 35 vérifications, toutes par la Gateway). Importer, puis *Run collection*.
+
+**Bonus, circuit breaker.** Service arrêté : les premiers appels attendent (5 s), puis le circuit s'ouvre et la réponse
+de secours 503 arrive en 8 ms. Service relancé : rétabli après environ 10 s.
+
+**Keycloak.** Sans jeton : 401. Client sur `/api/modeles` : 403. Admin : 200.
+
+![Front Angular](../../Documentation/captures-notifications/front-notification.jpg)
 
 ## Structure
 
