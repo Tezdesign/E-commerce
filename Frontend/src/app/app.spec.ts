@@ -16,5 +16,6 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     expect(fixture.nativeElement.textContent).toContain('Se connecter');
+    expect(fixture.nativeElement.querySelector('app-cloche')).toBeNull();
   });
 });

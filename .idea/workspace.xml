@@ -5,117 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7174d1cd-c07f-401e-b83d-92511acfe3d3" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Backend/api-gateway/.dockerignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/api-gateway/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/api-gateway/src/main/java/tn/esprit/gateway/FallbackController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/api-gateway/src/main/java/tn/esprit/gateway/InstanceLoggingFilter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/api-gateway/src/main/java/tn/esprit/gateway/NotificationLoadBalancerConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/docker-compose.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/eureka-server/.dockerignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/eureka-server/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/.dockerignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/docker-compose.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/mvnw" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/mvnw.cmd" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/NotificationServiceApplication.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/config/DataInitializer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/config/NotificationRabbitProperties.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/config/OpenApiConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/config/RabbitMQConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/config/SecurityConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/controller/ModeleMessageController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/controller/NotificationController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/controller/SimulationController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/dto/Dates.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/dto/ModeleRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/dto/ModeleResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/dto/NotificationResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/dto/PageResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/dto/PreferencesDto.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/entity/ModeleMessage.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/entity/Notification.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/entity/PreferenceNotification.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/entity/StatutNotification.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/entity/TypeNotification.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/event/EvenementGroupe.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/event/EvenementGroupeAdapter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/event/EvenementListener.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/event/EvenementMetier.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/exception/ConflictException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/exception/EvenementInvalideException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/exception/GlobalExceptionHandler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/exception/ResourceNotFoundException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/health/NotificationHealthIndicator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/repository/ModeleMessageRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/repository/NotificationRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/repository/PreferenceNotificationRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/service/IModeleMessageService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/service/INotificationService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/service/ModeleMessageServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/service/NotificationServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/service/TemplateRenderer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/resources/application-integration.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/resources/application.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/test/java/tn/esprit/artisans/notification/controller/NotificationControllerTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/test/java/tn/esprit/artisans/notification/event/EvenementContratTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/test/java/tn/esprit/artisans/notification/event/EvenementGroupeTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/notification-service/src/test/java/tn/esprit/artisans/notification/service/NotificationServiceTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documentation/Postman/Notifications-via-Gateway.postman_collection.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documentation/captures-notifications/eureka-deux-instances.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documentation/captures-notifications/front-notification.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documentation/captures-notifications/swagger-via-gateway.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/.dockerignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/.editorconfig" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/.prettierrc" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/.vscode/extensions.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/.vscode/launch.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/.vscode/tasks.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/angular.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/nginx.conf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/package-lock.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/package.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/public/favicon.ico" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/app.config.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/app.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/app.routes.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/app.spec.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/app.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/config.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/core/auth.interceptor.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/core/auth.service.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/core/etat.service.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/core/models.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/core/notification-api.service.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/pages/admin-modeles.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/pages/admin-simulation.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/pages/admin-suivi.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/pages/mes-notifications.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/shared/cloche.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/shared/format.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/app/shared/notification-item.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/index.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/main.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/src/styles.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/tsconfig.app.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/tsconfig.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Frontend/notifications-front/tsconfig.spec.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/api-gateway/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/api-gateway/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/api-gateway/src/main/java/tn/esprit/gateway/ApiGatewayApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/api-gateway/src/main/java/tn/esprit/gateway/ApiGatewayApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/api-gateway/src/main/java/tn/esprit/gateway/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/api-gateway/src/main/java/tn/esprit/gateway/SecurityConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/api-gateway/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/api-gateway/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/keycloak/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/keycloak/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/keycloak/tunicraft-realm.json" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/keycloak/tunicraft-realm.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/angular.json" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/angular.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.html" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.spec.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/styles.scss" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/styles.scss" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -170,7 +67,7 @@
     "Spring Boot.NotificationServiceApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "Merging integration-notifications",
+    "git-widget-placeholder": "integration-notifications",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -270,7 +167,7 @@
       <workItem from="1798051540590" duration="2072000" />
       <workItem from="1798064951646" duration="4727000" />
       <workItem from="1798106301382" duration="10677000" />
-      <workItem from="1798228571606" duration="2334000" />
+      <workItem from="1798228571606" duration="6038000" />
     </task>
     <servers />
   </component>

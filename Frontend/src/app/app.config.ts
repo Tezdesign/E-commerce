@@ -9,6 +9,7 @@ import {
 } from 'keycloak-angular';
 
 import { routes } from './app.routes';
+import { authInterceptor } from './notifications/core/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -20,6 +21,6 @@ export const appConfig: ApplicationConfig = {
     }),
     // le jeton n'est ajoute qu'aux appels vers la gateway
     { provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG, useValue: [{ urlPattern: /^\/catalogue\// }] },
-    provideHttpClient(withInterceptors([includeBearerTokenInterceptor]))
+    provideHttpClient(withInterceptors([includeBearerTokenInterceptor, authInterceptor]))
   ]
 };

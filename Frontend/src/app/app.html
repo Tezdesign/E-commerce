@@ -4,9 +4,18 @@
     <a routerLink="/boutique" routerLinkActive="actif">Boutique</a>
     @if (keycloak.hasRealmRole('ARTISAN')) { <a routerLink="/mes-produits" routerLinkActive="actif">Mes produits</a> }
     @if (keycloak.hasRealmRole('ADMIN')) { <a routerLink="/categories" routerLinkActive="actif">Catégories</a> }
+    @if (keycloak.authenticated) { <a routerLink="/notifications" routerLinkActive="actif">Mes notifications</a> }
+    @if (keycloak.hasRealmRole('ADMIN')) {
+      <a routerLink="/admin/suivi" routerLinkActive="actif">Suivi</a>
+      <a routerLink="/admin/modeles" routerLinkActive="actif">Modèles</a>
+      <a routerLink="/admin/simulation" routerLinkActive="actif">Simulation</a>
+    }
   </nav>
   @if (keycloak.authenticated) {
+    <!-- la cloche interroge le service toutes les 10 s : jamais pour un visiteur -->
+    <app-cloche />
     <span>{{ keycloak.tokenParsed?.['preferred_username'] }}</span>
+    <button type="button" (click)="copierIdentifiant()">Copier mon identifiant</button>
     <button type="button" (click)="logout()">Se déconnecter</button>
   } @else {
     <button type="button" (click)="login()">Se connecter</button>
@@ -15,3 +24,6 @@
 <main>
   <router-outlet />
 </main>
+@if (toast.message(); as m) {
+  <div class="notifs"><div class="toast" [class.erreur]="m.erreur" role="status">{{ m.texte }}</div></div>
+}

@@ -1,10 +1,10 @@
 :root { --terre: #b4512f; --fond: #faf6f0; --trait: #e4d9cb; --texte: #2d2622; --alerte: #a81f1f; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.5 system-ui, sans-serif; }
-header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: .75rem 1.5rem; background: #fff; border-bottom: 1px solid var(--trait); }
-header nav { display: flex; gap: 1rem; margin-right: auto; }
-header a { color: var(--texte); text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; }
-header a.actif { border-color: var(--terre); }
+app-root > header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: .75rem 1.5rem; background: #fff; border-bottom: 1px solid var(--trait); }
+app-root > header nav { display: flex; gap: 1rem; margin-right: auto; }
+app-root > header a { color: var(--texte); text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; }
+app-root > header a.actif { border-color: var(--terre); }
 .marque { color: var(--terre); font-size: 1.25rem; }
 main { max-width: 68rem; margin: 0 auto; padding: 1.5rem; }
 h2 { font-size: 1.1rem; margin: .25rem 0; }
