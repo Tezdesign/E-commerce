@@ -5,14 +5,29 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7174d1cd-c07f-401e-b83d-92511acfe3d3" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/api-gateway/src/main/java/tn/esprit/gateway/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/api-gateway/src/main/java/tn/esprit/gateway/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/api-gateway/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/api-gateway/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/messaging/PublicationEvenements.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/messaging/PublicationEvenements.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/messaging/RabbitMQConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/messaging/RabbitMQConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitDtos.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitDtos.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/test/java/tn/esprit/catalogue/ProduitControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/test/java/tn/esprit/catalogue/ProduitControllerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/test/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/test/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/keycloak/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/keycloak/docker-compose.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Backend/keycloak/tunicraft-realm.json" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/keycloak/tunicraft-realm.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Documentation/catalogue/Contrat-integration-Catalogue.md" beforeDir="false" afterPath="$PROJECT_DIR$/Documentation/catalogue/Contrat-integration-Catalogue.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.html" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.routes.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.scss" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.spec.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/app/boutique.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/boutique.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/app/catalogue.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/catalogue.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/app/categories.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/categories.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/app/mes-produits.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/mes-produits.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Frontend/src/styles.scss" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/styles.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -158,7 +173,7 @@
       <workItem from="1798032075408" duration="2027000" />
       <workItem from="1798051540590" duration="2072000" />
       <workItem from="1798064951646" duration="4727000" />
-      <workItem from="1798106301382" duration="5702000" />
+      <workItem from="1798106301382" duration="10677000" />
     </task>
     <servers />
   </component>

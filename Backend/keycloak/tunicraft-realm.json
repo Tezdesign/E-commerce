@@ -25,10 +25,6 @@
         "description": "Livreur : suit et met a jour ses livraisons"
       },
       {
-        "name": "FOURNISSEUR",
-        "description": "Fournisseur : gere les approvisionnements des artisans"
-      },
-      {
         "name": "SERVICE_COMMANDES",
         "description": "Compte de service Commandes : reserve du stock (I-1)"
       }

@@ -17,6 +17,9 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tn.esprit.catalogue.produit.ProduitDtos.*;
 
+import java.util.List;
+import java.util.Map;
+
 @RestController
 @RequestMapping("/produits")
 @Tag(name = "Produits", description = "Produits des artisans et stock")
@@ -38,6 +41,15 @@ public class ProduitController {
 		return new PagedModel<>(service.lister(categorieId, page, size));
 	}
 
+	@Operation(summary = "Lister les produits de l'artisan connecté, masqués compris")
+	@ApiResponse(responseCode = "200", description = "Produits de l'artisan")
+	@SecurityRequirement(name = "bearer")
+	@PreAuthorize("hasRole('ARTISAN')")
+	@GetMapping("/mes-produits")
+	public List<ProduitReponse> mesProduits(Authentication appelant) {
+		return service.mesProduits(appelant.getName());
+	}
+
 	@Operation(summary = "Détail d'un produit avec son stock (appelé par Commandes, I-1)")
 	@ApiResponse(responseCode = "200", description = "Produit")
 	@ApiResponse(responseCode = "404", description = "Produit introuvable ou masqué")
@@ -56,6 +68,17 @@ public class ProduitController {
 		ProduitReponse produit = service.creer(demande, appelant.getName());
 		return ResponseEntity.created(ServletUriComponentsBuilder.fromCurrentRequest()
 				.path("/{id}").buildAndExpand(produit.id()).toUri()).body(produit);
+	}
+
+	@Operation(summary = "Republier tous les produits vers le service intelligence (I-7)")
+	@ApiResponse(responseCode = "202", description = "Nombre de produits à envoyer")
+	@ApiResponse(responseCode = "403", description = "Réservé au rôle ADMIN")
+	@SecurityRequirement(name = "bearer")
+	@PreAuthorize("hasRole('ADMIN')")
+	@PostMapping("/republication")
+	@ResponseStatus(HttpStatus.ACCEPTED)
+	public Map<String, Integer> republier() {
+		return Map.of("produits", service.republier());
 	}
 
 	@Operation(summary = "Modifier un produit, y compris son statut")

@@ -9,8 +9,10 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import tn.esprit.catalogue.produit.ProduitService;
 
 import java.net.URI;
 import java.util.List;
@@ -22,7 +24,10 @@ public class CategorieController {
 
 	private final CategorieRepository repository;
 
-	public CategorieController(CategorieRepository repository) {
+	private final ProduitService produits;
+
+	public CategorieController(CategorieRepository repository, ProduitService produits) {
+		this.produits = produits;
 		this.repository = repository;
 	}
 
@@ -70,12 +75,18 @@ public class CategorieController {
 	@SecurityRequirement(name = "bearer")
 	@PreAuthorize("hasRole('ADMIN')")
 	@PutMapping("/{id}")
+	@Transactional // le nouveau nom et les evenements sont enregistres ensemble
 	public Categorie modifier(@PathVariable Long id, @Valid @RequestBody Categorie demande) {
 		Categorie categorie = detail(id);
+		boolean renommee = !categorie.getNom().equals(demande.getNom());
 		categorie.setNom(demande.getNom());
 		categorie.setDescription(demande.getDescription());
 		try {
-			return repository.saveAndFlush(categorie);
+			Categorie enregistree = repository.saveAndFlush(categorie);
+			if (renommee) {
+				produits.annoncerCategorie(id);
+			}
+			return enregistree;
 		} catch (DataIntegrityViolationException e) {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, "Une catégorie porte déjà ce nom");
 		}

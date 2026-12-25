@@ -11,7 +11,7 @@ Références : E3 (I-1, I-7, I-8, I-9) et fiche de conception du Catalogue.
 | Code | Avec | Mode | Côté Catalogue | À faire par l'autre service |
 |---|---|---|---|---|
 | I-1 | Commandes | REST (OpenFeign) | prêt | appeler les deux endpoints |
-| I-7 | Service commun | événements | publiés | déclarer sa file et la lier |
+| I-7 | Service commun | événements | publiés | écouter la file `service-commun.produits` |
 | I-8 | Commandes | événement | consommé | publier `CommandeAnnulée` |
 | I-9 | Notifications | événement | publié | déclarer sa file et la lier |
 
@@ -24,12 +24,22 @@ Références : E3 (I-1, I-7, I-8, I-9) et fiche de conception du Catalogue.
 
 - Jeton : compte de service (Client Credentials) ayant le rôle `SERVICE_COMMANDES`.
 - Feign ne sait envoyer `PATCH` qu'avec la dépendance `io.github.openfeign:feign-hc5`.
+- Catalogue indisponible : refuser la commande (503) après un réessai ou via un circuit breaker.
+  Ne réessayer que le `GET` : rejouer `RESERVER` peut retirer le stock deux fois.
 - Exemple complet : `Backend/commande-service` (démonstration).
 
 ## I-7 et I-9 : événements publiés par le Catalogue
 
 Échange `catalogue.events` (type `topic`, durable). Chaque consommateur déclare **sa** file et la lie
 à la clé voulue. Un événement publié avant que la file existe est perdu.
+
+- Service commun : sa file `service-commun.produits` (durable, sans argument, liée à `produit.*`) est déjà
+  déclarée par le Catalogue. Les événements y attendent tant que le service est arrêté ou pas encore développé.
+- Messagerie arrêtée : le Catalogue garde les événements en base et les envoie au retour du broker.
+- Un même événement peut arriver deux fois : ignorer un `eventId` déjà traité.
+- Renommer une catégorie republie `produit.modifie` pour chacun de ses produits.
+- `POST /produits/republication` (rôle ADMIN, réponse 202 `{"produits": n}`) republie tous les produits, masqués
+  compris, en `produit.modifie` : pour remplir ou reconstruire la recherche.
 
 | Clé de routage | Consommateur | Contenu |
 |---|---|---|

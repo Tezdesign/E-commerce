@@ -17,6 +17,9 @@ export interface Produit {
   categorieNom: string;
   artisanId: string;
   quantiteDisponible: number;
+  statut: 'ACTIF' | 'MASQUE';
+  dateCreation: string;
+  seuilAlerte: number | null; // fourni par /produits/mes-produits
 }
 
 export interface PageProduits {

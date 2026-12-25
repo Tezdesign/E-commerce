@@ -18,6 +18,7 @@ import tn.esprit.catalogue.messaging.Evenements.*;
 import tn.esprit.catalogue.produit.ProduitDtos.*;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -62,6 +63,19 @@ public class ProduitService {
 		return trouves.map(p -> reponse(p, quantites.getOrDefault(p.getId(), 0)));
 	}
 
+	// tous les produits de l'artisan, masques compris
+	// ponytail: pas de pagination, a ajouter si un artisan depasse quelques centaines de produits
+	@Transactional(readOnly = true)
+	public List<ProduitReponse> mesProduits(String artisanId) {
+		List<Produit> trouves = produits.findByArtisanIdOrderByIdDesc(artisanId);
+		Map<Long, Stock> parProduit = stocks.findByProduitIdIn(trouves.stream().map(Produit::getId).toList()).stream()
+				.collect(Collectors.toMap(Stock::getProduitId, stock -> stock));
+		return trouves.stream().map(p -> {
+			Stock stock = parProduit.get(p.getId());
+			return stock == null ? reponse(p, 0) : reponse(p, stock.getQuantiteDisponible(), stock.getSeuilAlerte());
+		}).toList();
+	}
+
 	@Transactional(readOnly = true)
 	public ProduitReponse detail(Long id) {
 		Produit produit = actif(id);
@@ -77,6 +91,19 @@ public class ProduitService {
 				categorie(demande.categorieId()), demande.statut());
 		annoncer(produit, false);
 		return reponse(produit, stocks.findByProduitId(id).map(Stock::getQuantiteDisponible).orElse(0));
+	}
+
+	// I-7 : le nom de la categorie voyage dans l'evenement de chacun de ses produits
+	public void annoncerCategorie(Long categorieId) {
+		produits.findByCategorieId(categorieId).forEach(p -> annoncer(p, false));
+	}
+
+	// I-7 : renvoie tout, masques compris, pour remplir ou reconstruire l'index du service intelligence
+	// ponytail: tout en une transaction, a decouper par pages au-dela de quelques milliers de produits
+	public int republier() {
+		List<Produit> tous = produits.findAll();
+		tous.forEach(p -> annoncer(p, false));
+		return tous.size();
 	}
 
 	// I-8 : le stock revient meme si le produit a ete masque entre-temps
@@ -151,8 +178,12 @@ public class ProduitService {
 	}
 
 	private static ProduitReponse reponse(Produit p, int quantite) {
+		return reponse(p, quantite, null);
+	}
+
+	private static ProduitReponse reponse(Produit p, int quantite, Integer seuilAlerte) {
 		return new ProduitReponse(p.getId(), p.getNom(), p.getDescription(), p.getPrix(), java.util.List.copyOf(p.getImages()),
 				p.getCategorie().getId(), p.getCategorie().getNom(), p.getArtisanId(), p.getStatut(), quantite,
-				p.getDateCreation(), p.getDateModification());
+				p.getDateCreation(), p.getDateModification(), seuilAlerte);
 	}
 }

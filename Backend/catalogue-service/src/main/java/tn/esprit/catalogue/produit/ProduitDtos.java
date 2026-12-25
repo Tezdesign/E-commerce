@@ -34,7 +34,8 @@ public final class ProduitDtos {
 
 	public record ProduitReponse(Long id, String nom, String description, BigDecimal prix, List<String> images,
 			Long categorieId, String categorieNom, String artisanId, Produit.Statut statut,
-			int quantiteDisponible, Instant dateCreation, Instant dateModification) {
+			int quantiteDisponible, Instant dateCreation, Instant dateModification,
+			Integer seuilAlerte) { // renseigne seulement pour l'artisan (mes-produits)
 	}
 
 	public enum Operation { AJUSTER, RESERVER }

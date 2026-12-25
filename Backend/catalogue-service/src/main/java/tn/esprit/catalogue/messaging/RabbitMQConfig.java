@@ -43,6 +43,18 @@ public class RabbitMQConfig {
 		return BindingBuilder.bind(annulationQueue()).to(commandesEvents()).with("commande.annulee");
 	}
 
+	// I-7 : la file du service commun est declaree des maintenant, sinon les evenements publies
+	// avant son premier demarrage seraient perdus. Il n'a plus qu'a l'ecouter.
+	@Bean
+	Queue serviceCommunQueue() {
+		return QueueBuilder.durable("service-commun.produits").build();
+	}
+
+	@Bean
+	Binding serviceCommunBinding() {
+		return BindingBuilder.bind(serviceCommunQueue()).to(catalogueEvents()).with("produit.*");
+	}
+
 	@Bean
 	MessageConverter jsonMessageConverter(ObjectMapper mapper) {
 		return new Jackson2JsonMessageConverter(mapper);

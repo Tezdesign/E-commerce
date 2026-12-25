@@ -29,3 +29,10 @@ label { display: flex; flex-direction: column; gap: .25rem; }
 table { display: block; overflow-x: auto; border-collapse: collapse; }
 th, td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid var(--trait); white-space: nowrap; }
 td input { width: 5rem; }
+h2 a { color: inherit; }
+article.carte h1 { margin: 0; }
+main > article.carte { max-width: 36rem; }
+main > article.carte img, main > article.carte .vignette { height: 18rem; }
+.alerte { padding: .6rem 1rem; border: 1px solid #e6c36a; border-radius: 8px; background: #fdf3d6; }
+.succes { color: #2f6b2f; font-weight: 600; }
+.succes:empty { margin: 0; }

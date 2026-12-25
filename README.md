@@ -66,7 +66,7 @@ README.md
 
 ## Lancement
 
-### Catalogue (seul service créé pour l'instant)
+### Catalogue
 
 Prérequis : Java 17 ou plus, et un serveur MySQL sur `localhost:8889` (port par défaut de MAMP ; utilisateur `root`, mot de passe `root` ; la base `cataloguedb` est créée au démarrage). Maven n'est pas à installer, le wrapper `mvnw` est fourni. Autre serveur (par exemple MySQL sur 3306) : variables `DB_URL`, `DB_USER`, `DB_PASSWORD`.
 
@@ -76,6 +76,20 @@ cd Backend/catalogue-service
 ```
 
 Vérifier : `http://localhost:8081/actuator/health` répond `{"status":"UP"}`. Documentation de l'API : `http://localhost:8081/swagger-ui.html`.
+
+### Service intelligence (`commun-service`)
+
+Code hors de ce dépôt, dans le dossier `service-intelligence` placé à côté de celui du projet.
+
+Prérequis : MongoDB sur `localhost:27017` (fourni par Docker), RabbitMQ, Eureka et Keycloak.
+
+```bash
+cd ../service-intelligence
+docker compose up -d
+./mvnw spring-boot:run
+```
+
+API : `http://localhost:8087/swagger-ui.html`, ou `http://localhost:8085/commun/...` par la Gateway. Les tests (`./mvnw test`) demandent aussi MongoDB. Pour remplir la recherche avec les produits existants : `POST /produits/republication` sur le Catalogue, avec un jeton administrateur.
 
 ### Ensemble de la plateforme
 
@@ -90,7 +104,7 @@ Vérifier : `http://localhost:8081/actuator/health` répond `{"status":"UP"}`. D
 - Diagrammes : [architecture](Documentation/Diagrams/architecture-globale-horizontale.png), [cas d'utilisation](Documentation/Diagrams/diagramme-cas-utilisation.png)
 - Fiches de conception (données, API REST, interactions) :
   - [Catalogue](Documentation/catalogue/Catalogue-fiche-conception.docx)
-  - [Service commun](Documentation/catalogue/Microservice-commun-fiche-conception.docx)
+  - [Service commun](Documentation/catalogue/Microservice-commun-fiche-conception.docx), élargi en [service intelligence](Documentation/fiches-microservices/Service-intelligence-fiche-conception.docx)
   - [Commandes](Documentation/fiches-microservices/Commandes-fiche.pdf), [Paiement](Documentation/fiches-microservices/Paiement-fiche.pdf), [Livraison](Documentation/fiches-microservices/Livraison-fiche.pdf), [Notifications](Documentation/fiches-microservices/Notifications-fiche.pdf), [Avis](Documentation/fiches-microservices/Avis-fiche.pdf)
 - API REST et interactions de chaque service : [endpoints](Documentation/Diagrams/endpoints), [interactions](Documentation/Diagrams/interactions)
 - [Présentation](Documentation/Presentation/Presentation-TuniCraft.pdf)
@@ -110,7 +124,7 @@ Vérifier : `http://localhost:8081/actuator/health` répond `{"status":"UP"}`. D
 | Stock insuffisant | 409 |
 | Produit inexistant ou retiré | 404 |
 | Réponse du Catalogue illisible | 502 |
-| Catalogue arrêté ou absent d'Eureka | 503 |
+| Catalogue arrêté ou absent d'Eureka | 503 (la lecture du produit est réessayée une fois) |
 
 Démarrage : MySQL, Keycloak, Eureka, `catalogue-service`, puis `commande-service`.
 Tests : importer `Documentation/Postman/Atelier-OpenFeign.postman_collection.json` et lancer la collection dans l'ordre.

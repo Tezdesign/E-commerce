@@ -1,10 +1,9 @@
 import { DecimalPipe } from '@angular/common';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
-import Keycloak from 'keycloak-js';
 import { Observable } from 'rxjs';
 
-import { API, Categorie, PageProduits, Produit, messageErreur } from './catalogue';
+import { API, Categorie, Produit, messageErreur } from './catalogue';
 
 @Component({
   selector: 'app-mes-produits',
@@ -12,6 +11,16 @@ import { API, Categorie, PageProduits, Produit, messageErreur } from './catalogu
   template: `
     <h1>Mes produits</h1>
     @if (erreur()) { <p class="erreur" role="alert">{{ erreur() }}</p> }
+    <p class="succes" role="status">{{ succes() }}</p>
+
+    @if (stockBas().length) {
+      <p class="alerte" role="status">
+        Stock bas pour {{ stockBas().length }} produit(s) :
+        @for (p of stockBas(); track p.id; let dernier = $last) {
+          {{ p.nom }} ({{ p.quantiteDisponible }}){{ dernier ? '' : ', ' }}
+        }
+      </p>
+    }
 
     <!-- le @for recree le formulaire quand on change de produit a modifier -->
     @for (p of [edition()]; track p) {
@@ -42,25 +51,35 @@ import { API, Categorie, PageProduits, Produit, messageErreur } from './catalogu
     }
 
     <table>
-      <thead><tr><th>Produit</th><th>Prix</th><th>Stock</th><th>Ajuster le stock</th><th>Actions</th></tr></thead>
+      <thead><tr><th>Produit</th><th>Prix</th><th>Stock</th><th>Statut</th><th>Ajuster le stock</th><th>Actions</th></tr></thead>
       <tbody>
-        @for (p of mesProduits(); track p.id) {
+        @for (p of mesProduits.hasValue() ? mesProduits.value() : []; track p.id) {
           <tr>
             <td>{{ p.nom }}<br /><small>{{ p.categorieNom }}</small></td>
             <td>{{ p.prix | number: '1.3-3' }} DT</td>
-            <td [class.rupture]="p.quantiteDisponible === 0">{{ p.quantiteDisponible }}</td>
+            <td [class.rupture]="estBas(p)">
+              {{ p.quantiteDisponible }}
+              @if (estBas(p)) { <span class="badge rupture">Stock bas</span> }
+            </td>
+            <td>{{ p.statut === 'ACTIF' ? 'En vente' : 'Masqué' }}</td>
             <td>
-              <input #delta type="number" value="1" aria-label="Quantité" />
-              <button type="button" (click)="ajuster(p, delta.valueAsNumber)">Ajouter</button>
-              <button type="button" (click)="ajuster(p, -delta.valueAsNumber)">Enlever</button>
+              @if (p.statut === 'ACTIF') {
+                <input #delta type="number" value="1" aria-label="Quantité" />
+                <button type="button" (click)="ajuster(p, delta.valueAsNumber)">Ajouter</button>
+                <button type="button" (click)="ajuster(p, -delta.valueAsNumber)">Enlever</button>
+              }
             </td>
             <td>
               <button type="button" (click)="edition.set(p)">Modifier</button>
-              <button type="button" (click)="retirer(p)">Retirer</button>
+              @if (p.statut === 'ACTIF') {
+                <button type="button" (click)="retirer(p)">Retirer</button>
+              } @else {
+                <button type="button" (click)="reactiver(p)">Réactiver</button>
+              }
             </td>
           </tr>
         } @empty {
-          <tr><td colspan="5">Aucun produit pour le moment.</td></tr>
+          <tr><td colspan="6">Aucun produit pour le moment.</td></tr>
         }
       </tbody>
     </table>
@@ -68,14 +87,19 @@ import { API, Categorie, PageProduits, Produit, messageErreur } from './catalogu
 })
 export class MesProduits {
   private readonly http = inject(HttpClient);
-  private readonly moi = inject(Keycloak).tokenParsed?.sub;
   protected readonly erreur = signal('');
+  protected readonly succes = signal('');
   protected readonly edition = signal<Produit | null>(null);
   protected readonly categories = httpResource<Categorie[]>(() => `${API}/categories`);
-  // ponytail: l'API n'a pas de "mes produits", on filtre les 100 plus recents ; ajouter ?artisanId= au service au-dela
-  private readonly produits = httpResource<PageProduits>(() => `${API}/produits?size=100`);
-  protected readonly mesProduits = computed(() =>
-    this.produits.hasValue() ? this.produits.value().content.filter((p) => p.artisanId === this.moi) : [],
+  protected readonly mesProduits = httpResource<Produit[]>(() => `${API}/produits/mes-produits`);
+
+  // meme regle que l'evenement stock.bas du service ; les produits masques ne comptent pas
+  protected estBas(p: Produit) {
+    return p.statut === 'ACTIF' && p.seuilAlerte !== null && p.quantiteDisponible < p.seuilAlerte;
+  }
+
+  protected readonly stockBas = computed(() =>
+    this.mesProduits.hasValue() ? this.mesProduits.value().filter((p) => this.estBas(p)) : [],
   );
 
   protected enregistrer(form: HTMLFormElement) {
@@ -91,12 +115,13 @@ export class MesProduits {
     };
     this.envoyer(
       p
-        ? this.http.put(`${API}/produits/${p.id}`, { ...commun, statut: 'ACTIF' })
+        ? this.http.put(`${API}/produits/${p.id}`, { ...commun, statut: p.statut })
         : this.http.post(`${API}/produits`, {
             ...commun,
             quantiteInitiale: Number(d['quantiteInitiale']),
             seuilAlerte: Number(d['seuilAlerte']),
           }),
+      p ? 'Produit modifié.' : 'Produit ajouté.',
       () => {
         this.edition.set(null);
         form.reset();
@@ -106,21 +131,31 @@ export class MesProduits {
 
   protected ajuster(p: Produit, quantite: number) {
     if (!Number.isInteger(quantite) || quantite === 0) return;
-    this.envoyer(this.http.patch(`${API}/produits/${p.id}/stock`, { operation: 'AJUSTER', quantite }));
+    this.envoyer(this.http.patch(`${API}/produits/${p.id}/stock`, { operation: 'AJUSTER', quantite }), 'Stock mis à jour.');
   }
 
   protected retirer(p: Produit) {
     if (confirm(`Retirer « ${p.nom} » de la boutique ?`)) {
-      this.envoyer(this.http.delete(`${API}/produits/${p.id}`));
+      this.envoyer(this.http.delete(`${API}/produits/${p.id}`), 'Produit retiré de la vente.');
     }
   }
 
-  private envoyer(requete: Observable<unknown>, apres?: () => void) {
+  protected reactiver(p: Produit) {
+    const { nom, description, prix, categorieId, images } = p;
+    this.envoyer(
+      this.http.put(`${API}/produits/${p.id}`, { nom, description, prix, categorieId, images, statut: 'ACTIF' }),
+      'Produit remis en vente.',
+    );
+  }
+
+  private envoyer(requete: Observable<unknown>, message: string, apres?: () => void) {
     this.erreur.set('');
+    this.succes.set('');
     requete.subscribe({
       next: () => {
         apres?.();
-        this.produits.reload();
+        this.succes.set(message);
+        this.mesProduits.reload();
       },
       error: (e) => this.erreur.set(messageErreur(e)),
     });

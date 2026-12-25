@@ -18,9 +18,11 @@ public class SecurityConfig {
 		return http.csrf(ServerHttpSecurity.CsrfSpec::disable)
 				.authorizeExchange(exchange -> exchange
 						.pathMatchers("/actuator/health", "/swagger-ui.html", "/swagger-ui/**", "/webjars/**",
-								"/v3/api-docs/**", "/catalogue/v3/api-docs/**", "/catalogue/actuator/health").permitAll()
+								"/v3/api-docs/**", "/catalogue/v3/api-docs/**", "/catalogue/actuator/health",
+								"/commun/v3/api-docs/**", "/commun/actuator/health").permitAll()
 						// lecture publique du catalogue (fiche Catalogue)
 						.pathMatchers(HttpMethod.GET, "/catalogue/categories/**", "/catalogue/produits/**").permitAll()
+						.pathMatchers(HttpMethod.GET, "/commun/recherche/**", "/commun/recommandations/produits/**").permitAll()
 						.anyExchange().authenticated())
 				.oauth2ResourceServer(oauth -> oauth.jwt(Customizer.withDefaults()))
 				.build();

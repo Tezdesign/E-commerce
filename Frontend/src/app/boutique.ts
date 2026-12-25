@@ -1,13 +1,14 @@
 import { DecimalPipe } from '@angular/common';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import Keycloak from 'keycloak-js';
 
 import { API, Categorie, PageProduits, Produit, messageErreur } from './catalogue';
 
 @Component({
   selector: 'app-boutique',
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, RouterLink],
   template: `
     <h1>Boutique</h1>
     <div class="filtres">
@@ -20,6 +21,7 @@ import { API, Categorie, PageProduits, Produit, messageErreur } from './catalogu
     </div>
 
     @if (erreur()) { <p class="erreur" role="alert">{{ erreur() }}</p> }
+    <p class="succes" role="status">{{ succes() }}</p>
 
     @if (produits.error()) {
       <p class="erreur" role="alert">Catalogue indisponible. Vérifiez la gateway et le service.</p>
@@ -33,7 +35,7 @@ import { API, Categorie, PageProduits, Produit, messageErreur } from './catalogu
               <div class="vignette" aria-hidden="true">{{ p.nom[0] }}</div>
             }
             <small>{{ p.categorieNom }}</small>
-            <h2>{{ p.nom }}</h2>
+            <h2><a [routerLink]="['/boutique', p.id]">{{ p.nom }}</a></h2>
             <p>{{ p.description }}</p>
             <strong>{{ p.prix | number: '1.3-3' }} DT</strong>
             @if (p.quantiteDisponible === 0) {
@@ -67,6 +69,7 @@ export class Boutique {
   protected readonly categorieId = signal<number | null>(null);
   protected readonly page = signal(0);
   protected readonly erreur = signal('');
+  protected readonly succes = signal('');
   protected readonly categories = httpResource<Categorie[]>(() => `${API}/categories`);
   protected readonly produits = httpResource<PageProduits>(() => {
     const id = this.categorieId();
@@ -81,8 +84,12 @@ export class Boutique {
   protected retirer(p: Produit) {
     if (!confirm(`Retirer « ${p.nom} » de la boutique ?`)) return;
     this.erreur.set('');
+    this.succes.set('');
     this.http.delete(`${API}/produits/${p.id}`).subscribe({
-      next: () => this.produits.reload(),
+      next: () => {
+        this.succes.set('Produit retiré de la vente.');
+        this.produits.reload();
+      },
       error: (e) => this.erreur.set(messageErreur(e)),
     });
   }

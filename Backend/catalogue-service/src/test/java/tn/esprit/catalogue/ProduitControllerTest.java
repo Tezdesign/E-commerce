@@ -1,6 +1,10 @@
 package tn.esprit.catalogue;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.amqp.AmqpConnectException;
+import org.springframework.amqp.core.Message;
+import org.springframework.amqp.rabbit.core.RabbitOperations.OperationsCallback;
 import org.springframework.amqp.AmqpRejectAndDontRequeueException;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,11 +19,13 @@ import tn.esprit.catalogue.categorie.Categorie;
 import tn.esprit.catalogue.categorie.CategorieRepository;
 import tn.esprit.catalogue.messaging.CommandeAnnuleeListener;
 import tn.esprit.catalogue.messaging.Evenements.CommandeAnnulee;
+import tn.esprit.catalogue.messaging.PublicationEvenements;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
@@ -42,9 +48,27 @@ class ProduitControllerTest {
 	@Autowired
 	CommandeAnnuleeListener annulations;
 
+	@Autowired
+	PublicationEvenements publication;
+
 	private void publie(String cle) {
-		verify(rabbit).convertAndSend(eq("catalogue.events"), eq(cle), any(Object.class));
+		publication.envoyer();
+		verify(rabbit).send(eq("catalogue.events"), eq(cle), any(Message.class));
 		clearInvocations(rabbit);
+	}
+
+	@BeforeEach
+	void brokerDisponible() {
+		when(rabbit.invoke(any())).thenAnswer(appel -> appel.<OperationsCallback<?>>getArgument(0).doInRabbit(rabbit));
+	}
+
+	// broker en panne : l'evenement est garde, puis envoye au retour
+	private void brokerEnPannePuisDeRetour() {
+		doThrow(new AmqpConnectException(new java.net.ConnectException())).when(rabbit)
+				.send(anyString(), anyString(), any(Message.class));
+		publication.envoyer();
+		reset(rabbit);
+		brokerDisponible();
 	}
 
 	private static RequestPostProcessor avec(String sub, String role) {
@@ -64,6 +88,7 @@ class ProduitControllerTest {
 						.contentType(MediaType.APPLICATION_JSON).content(produit))
 				.andExpect(status().isCreated()).andExpect(jsonPath("$.artisanId").value("artisan-1"))
 				.andReturn().getResponse().getHeader("Location");
+		brokerEnPannePuisDeRetour();
 		String url = java.net.URI.create(location).getPath();
 		Long produitId = Long.valueOf(url.substring(url.lastIndexOf('/') + 1));
 		publie("produit.cree");
@@ -81,6 +106,7 @@ class ProduitControllerTest {
 		reserver(url, avec("svc", "SERVICE_COMMANDES"), 3).andExpect(status().isOk()).andExpect(jsonPath("$.quantiteDisponible").value(2));
 		reserver(url, avec("svc", "SERVICE_COMMANDES"), 3).andExpect(status().isConflict())
 				.andExpect(jsonPath("$.message").value("Stock insuffisant")).andExpect(jsonPath("$.details").isArray());
+		publication.envoyer();
 		verifyNoInteractions(rabbit); // 2 restants, seuil 1 : pas d'alerte, et aucun evenement pour l'echec
 		reserver(url, avec("svc", "SERVICE_COMMANDES"), 2).andExpect(status().isOk());
 		publie("stock.bas");
@@ -113,6 +139,45 @@ class ProduitControllerTest {
 		mvc.perform(get(url)).andExpect(status().isNotFound()).andExpect(jsonPath("$.message").value("Produit introuvable"));
 		mvc.perform(get("/produits").param("categorieId", categorieId.toString()))
 				.andExpect(jsonPath("$.page.totalElements").value(0));
+
+		// l'artisan voit encore son produit masque ; les autres non
+		mvc.perform(get("/produits/mes-produits").with(avec("artisan-1", "ARTISAN"))).andExpect(status().isOk())
+				.andExpect(jsonPath("$[0].statut").value("MASQUE")).andExpect(jsonPath("$[0].quantiteDisponible").value(12))
+				.andExpect(jsonPath("$[0].seuilAlerte").value(1));
+		mvc.perform(get("/produits/mes-produits").with(avec("artisan-2", "ARTISAN"))).andExpect(jsonPath("$").isEmpty());
+		mvc.perform(get("/produits/mes-produits").with(avec("c1", "CLIENT"))).andExpect(status().isForbidden());
+		mvc.perform(get("/produits/mes-produits")).andExpect(status().is4xxClientError());
+	}
+
+	@Test
+	void categorieRenommeeEtRepublication() throws Exception {
+		Categorie bois = new Categorie();
+		bois.setNom("Bois");
+		Long id = categories.save(bois).getId();
+		mvc.perform(post("/produits").with(avec("artisan-1", "ARTISAN")).contentType(MediaType.APPLICATION_JSON)
+						.content("{\"nom\":\"Bol\",\"prix\":12,\"categorieId\":" + id + ",\"quantiteInitiale\":1,\"seuilAlerte\":0}"))
+				.andExpect(status().isCreated());
+		publication.envoyer();
+		clearInvocations(rabbit);
+
+		// seule la description change : rien a publier
+		renommer(id, "Bois", "olivier");
+		publication.envoyer();
+		verifyNoInteractions(rabbit);
+		renommer(id, "Bois d'olivier", "olivier");
+		publie("produit.modifie");
+
+		mvc.perform(post("/produits/republication").with(avec("artisan-1", "ARTISAN"))).andExpect(status().isForbidden());
+		mvc.perform(post("/produits/republication").with(avec("a", "ADMIN"))).andExpect(status().isAccepted())
+				.andExpect(jsonPath("$.produits").isNumber());
+		publication.envoyer();
+		verify(rabbit, atLeastOnce()).send(eq("catalogue.events"), eq("produit.modifie"), any(Message.class));
+	}
+
+	private void renommer(Long id, String nom, String description) throws Exception {
+		mvc.perform(put("/categories/" + id).with(avec("a", "ADMIN")).contentType(MediaType.APPLICATION_JSON)
+				.content("{\"nom\":\"" + nom + "\",\"description\":\"" + description + "\"}"))
+				.andExpect(status().isOk());
 	}
 
 	private org.springframework.test.web.servlet.ResultActions reserver(String url, RequestPostProcessor qui, int quantite) throws Exception {
