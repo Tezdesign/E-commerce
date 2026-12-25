@@ -5,29 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7174d1cd-c07f-401e-b83d-92511acfe3d3" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/api-gateway/src/main/java/tn/esprit/gateway/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/api-gateway/src/main/java/tn/esprit/gateway/SecurityConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/api-gateway/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/api-gateway/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/messaging/PublicationEvenements.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/messaging/PublicationEvenements.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/messaging/RabbitMQConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/messaging/RabbitMQConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitDtos.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitDtos.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/test/java/tn/esprit/catalogue/ProduitControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/test/java/tn/esprit/catalogue/ProduitControllerTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/test/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/test/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/keycloak/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/keycloak/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/keycloak/tunicraft-realm.json" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/keycloak/tunicraft-realm.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Documentation/catalogue/Contrat-integration-Catalogue.md" beforeDir="false" afterPath="$PROJECT_DIR$/Documentation/catalogue/Contrat-integration-Catalogue.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.routes.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/boutique.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/boutique.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/catalogue.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/catalogue.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/categories.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/categories.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/mes-produits.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/mes-produits.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/styles.scss" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/styles.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,15 +14,15 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="177" />
+    <option name="cachedIndexableFilesCount" value="215" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="KubernetesApiPersistence"><![CDATA[{}]]></component>
-  <component name="KubernetesApiProvider"><![CDATA[{
-  "isMigrated": true
-}]]></component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -63,42 +42,42 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RequestMappingsPanelOrder0": "0",
-    "RequestMappingsPanelOrder1": "1",
-    "RequestMappingsPanelWidth0": "75",
-    "RequestMappingsPanelWidth1": "75",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "Spring Boot.ApiGatewayApplication.executor": "Run",
-    "Spring Boot.CatalogueServiceApplication.executor": "Run",
-    "Spring Boot.EurekaServerApplication.executor": "Run",
-    "Spring Boot.NotificationServiceApplication.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "catalogue",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.0",
-    "run.configurations.included.in.services": "true",
-    "settings.editor.selected.configurable": "reference.projectsettings.compiler.annotationProcessors",
-    "show.migrate.to.gradle.popup": "false",
-    "ts.external.directory.path": "/Users/moetezbenattia/Desktop/Ecom-AWD/Frontend/node_modules/typescript/lib",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;Spring Boot.ApiGatewayApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.CatalogueServiceApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.EurekaServerApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.NotificationServiceApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;catalogue&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;run.configurations.included.in.services&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.projectsettings.compiler.annotationProcessors&quot;,
+    &quot;show.migrate.to.gradle.popup&quot;: &quot;false&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/Users/moetezbenattia/Desktop/Ecom-AWD/Frontend/node_modules/typescript/lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunDashboard">
     <option name="configurationTypes">
       <set>
@@ -174,6 +153,7 @@
       <workItem from="1798051540590" duration="2072000" />
       <workItem from="1798064951646" duration="4727000" />
       <workItem from="1798106301382" duration="10677000" />
+      <workItem from="1798228571606" duration="946000" />
     </task>
     <servers />
   </component>
