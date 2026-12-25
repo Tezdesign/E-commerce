@@ -1,0 +1,111 @@
+# Architecture complète autour de Notifications (chapitres 2 à 9)
+#
+#   cd Backend
+#   docker compose up -d --build
+#
+# Front Angular : http://localhost:4200      Gateway + Swagger : http://localhost:8085/swagger-ui.html
+# Eureka        : http://localhost:8761      Keycloak          : http://localhost:8089 (admin / admin)
+# RabbitMQ      : http://localhost:15672 (guest / guest)
+#
+# Deux instances de Notifications (load balancing) :
+#   docker compose up -d --scale notification-service=2
+name: tunicraft-notifications
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    command: start-dev --import-realm
+    restart: unless-stopped
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "8089:8080"
+    volumes:
+      - ./keycloak/tunicraft-realm.json:/opt/keycloak/data/import/tunicraft-realm.json:ro
+
+  eureka-server:
+    build: ./eureka-server
+    restart: unless-stopped
+    environment:
+      # Développement seulement : retire vite les instances arrêtées (en production, garder l'auto-préservation)
+      EUREKA_SERVER_ENABLESELFPRESERVATION: "false"
+      EUREKA_SERVER_EVICTIONINTERVALTIMERINMS: 10000
+    ports:
+      - "8761:8761"
+
+  notification-db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: notification_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - notification-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot"]
+      interval: 5s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    restart: unless-stopped
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      retries: 20
+
+  # Pas de port publié : on y accède par la Gateway, seul point d'entrée.
+  notification-service:
+    build: ./notification-service
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: integration
+      TZ: Africa/Tunis
+      MYSQL_HOST: notification-db
+      MYSQL_PORT: 3306
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      RABBITMQ_HOST: rabbitmq
+      EUREKA_URL: http://eureka-server:8761/eureka
+      # Clés lues dans le réseau Docker ; l'émetteur du jeton est l'adresse vue par le navigateur
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_ISSUER_URL: http://localhost:8089
+    depends_on:
+      notification-db: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+      eureka-server: { condition: service_started }
+
+  api-gateway:
+    build: ./api-gateway
+    restart: unless-stopped
+    ports:
+      - "8085:8085"
+    environment:
+      EUREKA_URL: http://eureka-server:8761/eureka
+      KEYCLOAK_ISSUER: http://localhost:8089/realms/tunicraft
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/tunicraft/protocol/openid-connect/certs
+      # Les requêtes arrivent du réseau interne de Docker
+      SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_TRUSTEDPROXIES: "172\\..*|192\\.168\\..*|10\\..*"
+      LB_NOTIFICATION: ${LB_NOTIFICATION:-random}
+    depends_on:
+      - eureka-server
+
+  front:
+    build: ../Frontend/notifications-front
+    restart: unless-stopped
+    ports:
+      - "4200:80"
+    depends_on:
+      - api-gateway
+
+volumes:
+  notification-db-data:
+  rabbitmq-data:

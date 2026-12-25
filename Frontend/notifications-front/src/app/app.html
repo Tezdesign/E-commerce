@@ -1,0 +1,48 @@
+<header class="bandeau">
+  <a routerLink="/notifications" class="marque">
+    <span class="logo" aria-hidden="true">◆</span>
+    <span>Artisans de Tunisie <small>Notifications</small></span>
+  </a>
+
+  <nav class="navigation">
+    <a routerLink="/notifications" routerLinkActive="actif">Mes notifications</a>
+    @if (auth.isAdmin) {
+      <a routerLink="/admin/suivi" routerLinkActive="actif">Suivi</a>
+      <a routerLink="/admin/modeles" routerLinkActive="actif">Modèles</a>
+      <a routerLink="/admin/simulation" routerLinkActive="actif">Simulation</a>
+    }
+  </nav>
+
+  <div class="zone-utilisateur">
+    <app-cloche />
+    <div class="utilisateur">
+      <button type="button" class="avatar" (click)="menuUtilisateur.set(!menuUtilisateur())"
+              [attr.aria-expanded]="menuUtilisateur()">
+        {{ auth.username.charAt(0).toUpperCase() }}
+      </button>
+      @if (menuUtilisateur()) {
+        <div class="menu-utilisateur">
+          <strong>{{ auth.username }}</strong>
+          <span class="role">{{ auth.isAdmin ? 'Administrateur' : 'Client' }}</span>
+          <label>Mon identifiant (destinataireId)
+            <code class="mono">{{ auth.sub }}</code>
+          </label>
+          <button type="button" class="btn-lien" (click)="copierIdentifiant()">Copier l'identifiant</button>
+          <button type="button" class="btn secondaire" (click)="auth.logout()">Se déconnecter</button>
+        </div>
+      }
+    </div>
+  </div>
+</header>
+
+@if (etat.erreurConnexion()) {
+  <div class="alerte">Le microservice Notifications ne répond pas. Vérifiez qu'il est démarré.</div>
+}
+
+<main class="contenu">
+  <router-outlet />
+</main>
+
+@if (toast.message(); as m) {
+  <div class="toast" [class.erreur]="m.erreur" role="status">{{ m.texte }}</div>
+}

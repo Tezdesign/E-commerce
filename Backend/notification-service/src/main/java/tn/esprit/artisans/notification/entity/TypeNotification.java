@@ -1,0 +1,21 @@
+package tn.esprit.artisans.notification.entity;
+
+/**
+ * Types d'événements métier qui produisent une notification.
+ * Chaque type correspond à un ModeleMessage (même code).
+ */
+public enum TypeNotification {
+    // Publiés par Commandes
+    COMMANDE_PAYEE,
+    COMMANDE_A_PREPARER,
+    COMMANDE_ANNULEE,
+    // Publiés par Livraison
+    LIVRAISON_AFFECTEE,
+    LIVRAISON_COLLECTEE,
+    LIVRAISON_EN_COURS,
+    LIVRAISON_LIVREE,
+    LIVRAISON_ECHEC,
+    LIVRAISON_ANNULEE,
+    // Publié par le service intelligence (commun-service)
+    SUGGESTION_PRETE
+}
