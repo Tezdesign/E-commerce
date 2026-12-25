@@ -49,7 +49,6 @@ Références : E3 (I-1, I-7, I-8, I-9) et fiche de conception du Catalogue.
 
 - Le service commun ignore les produits dont `statut` n'est pas `ACTIF`.
 - `stock.bas` part une seule fois, quand le stock passe sous le seuil.
-- Exemple de consommateur : `Backend/notification-service` (démonstration).
 
 ## I-8 : Commandes publie, le Catalogue libère le stock
 
