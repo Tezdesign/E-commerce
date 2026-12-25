@@ -1,0 +1,75 @@
+# Chapitre 9 : démo du service Notifications avec sa base MySQL et RabbitMQ.
+# Le docker-compose global de l'équipe (Gateway, Eureka, Keycloak, autres services)
+# pourra reprendre ces trois blocs.
+#
+#   docker compose up --build        (démarrer)
+#   docker compose ps                (état des conteneurs)
+#   docker compose logs -f notification-service
+#   docker compose down              (arrêter ; ajouter -v pour effacer la base)
+#
+# Swagger  : http://localhost:8085/swagger-ui.html
+# Santé    : http://localhost:8085/actuator/health
+# RabbitMQ : http://localhost:15672 (guest / guest)
+# Eureka (8761) et Keycloak (8080) tournent sur la machine hôte.
+
+services:
+  notification-db:
+    image: mysql:8.4
+    restart: unless-stopped   # redémarre avec Docker Desktop (après un reboot du PC)
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: notification_db
+    ports:
+      - "3307:3306"          # 3307 côté PC pour ne pas gêner le MySQL de XAMPP
+    volumes:
+      - notification-db-data:/var/lib/mysql   # les notifications survivent à un redémarrage
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 10s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    restart: unless-stopped
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq       # les messages en attente survivent à un redémarrage
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      retries: 10
+
+  notification-service:
+    build: .
+    image: notification-service:1.0.0
+    ports:
+      - "8085:8085"
+    environment:
+      SPRING_PROFILES_ACTIVE: integration
+      TZ: Africa/Tunis      # heure de Tunisie (sinon le conteneur est en UTC)
+      # Dans Docker, chaque service est joint par son nom (DNS du réseau compose)
+      MYSQL_HOST: notification-db
+      MYSQL_PORT: 3306
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      RABBITMQ_HOST: rabbitmq
+      # Eureka et Keycloak tournent sur la machine hôte (projets de l'équipe)
+      EUREKA_URL: http://host.docker.internal:8761/eureka
+      # Clés de Keycloak téléchargées depuis le conteneur...
+      KEYCLOAK_URL: http://host.docker.internal:8080
+      # ...mais le jeton (obtenu depuis Postman / le navigateur) indique "localhost:8080"
+      KEYCLOAK_ISSUER_URL: http://localhost:8080
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # nécessaire sous Linux, sans effet sous Windows
+    depends_on:
+      notification-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped   # réessaie tant que MySQL/RabbitMQ ne sont pas prêts
+
+volumes:
+  notification-db-data:
+  rabbitmq-data:
