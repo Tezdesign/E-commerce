@@ -5,14 +5,52 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7174d1cd-c07f-401e-b83d-92511acfe3d3" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/.dockerignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/CommandesApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/client/CatalogueClient.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/client/PaiementClient.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/client/SimulationClients.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/dto/AjoutLigne.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/dto/ValidationPanier.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/dto/VerificationAchat.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/model/Commande.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/model/LigneCommande.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/model/Panier.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/model/StatutCommande.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/model/StatutPanier.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/repository/CommandeRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/repository/PanierRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/service/CommandeService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/service/ErreurMetier.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/service/Evenements.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/service/PanierService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/web/CommandeController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/web/SecurityConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/resources/application-mysql.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/resources/application.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/angular.json" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/angular.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.html" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.routes.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.spec.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/styles.scss" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/styles.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/api-gateway/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/api-gateway/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/mvnw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/mvnw.cmd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/src/main/java/tn/esprit/commande/Commande.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/src/main/java/tn/esprit/commande/CommandeController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/src/main/java/tn/esprit/commande/CommandeRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/src/main/java/tn/esprit/commande/CommandeServiceApplication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/src/main/java/tn/esprit/commande/client/CatalogueClient.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/src/main/java/tn/esprit/commande/client/JetonServiceConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/src/main/java/tn/esprit/commande/client/ProduitDto.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/src/main/java/tn/esprit/commande/client/UnReessaiEnLecture.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/src/main/java/tn/esprit/commande/web/GestionErreurs.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/src/main/java/tn/esprit/commande/web/SecurityConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/src/main/resources/application.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/src/test/java/tn/esprit/commande/CommandeControllerTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/src/test/java/tn/esprit/commande/UnReessaiEnLectureTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/commande-service/src/test/resources/application.properties" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,7 +58,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="215" />
+    <option name="cachedIndexableFilesCount" value="322" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -67,7 +105,7 @@
     "Spring Boot.NotificationServiceApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "integration-notifications",
+    "git-widget-placeholder": "integration-commandes",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -108,7 +146,7 @@
       </map>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.CatalogueServiceApplication">
+  <component name="RunManager" selected="Spring Boot.ApiGatewayApplication">
     <configuration name="ApiGatewayApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="api-gateway" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="tn.esprit.gateway.ApiGatewayApplication" />
@@ -167,7 +205,8 @@
       <workItem from="1798051540590" duration="2072000" />
       <workItem from="1798064951646" duration="4727000" />
       <workItem from="1798106301382" duration="10677000" />
-      <workItem from="1798228571606" duration="6038000" />
+      <workItem from="1798228571606" duration="6139000" />
+      <workItem from="1798308299485" duration="3221000" />
     </task>
     <servers />
   </component>
