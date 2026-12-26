@@ -10,7 +10,7 @@ public class Commande {
     @Version private Long version;
     private String clientId;
     @Enumerated(EnumType.STRING) private StatutCommande statut = StatutCommande.EN_ATTENTE_PAIEMENT;
-    private BigDecimal montantTotal;
+    @Column(precision = 38, scale = 3) private BigDecimal montantTotal;
     private String adresseLivraison;
     private LocalDateTime dateCreation = LocalDateTime.now();
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)

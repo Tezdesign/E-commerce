@@ -4,7 +4,7 @@ import org.springframework.web.bind.annotation.*;
 import java.math.BigDecimal;
 
 // name = nom du service dans Eureka : ni URL ni port en dur (I-1)
-@FeignClient(name = "catalogue-service")
+@FeignClient(name = "catalogue-service", configuration = JetonServiceConfig.class)
 public interface CatalogueApi {
 
     // Les champs utiles de la réponse : le reste du JSON est ignoré

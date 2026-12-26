@@ -8,7 +8,7 @@ import { Ligne, PanierService } from './panier';
 
 interface Commande {
   id: number;
-  statut: 'EN_ATTENTE' | 'PAYEE' | 'LIVREE' | 'ANNULEE';
+  statut: 'EN_ATTENTE_PAIEMENT' | 'PAYEE' | 'LIVREE' | 'ANNULEE';
   montantTotal: number;
   adresseLivraison: string;
   lignes: Ligne[];

@@ -51,6 +51,12 @@ public class RabbitMQConfig {
         return BindingBuilder.bind(commandeAnnuleeQueue()).to(commandesExchange()).with("commande.annulee");
     }
 
+    /** Virement confirme apres l'annulation de la commande : Commandes demande le remboursement. */
+    @Bean
+    public Binding liaisonRemboursementDemande() {
+        return BindingBuilder.bind(commandeAnnuleeQueue()).to(commandesExchange()).with("remboursement.demande");
+    }
+
     /** Echange topic durable, non supprime automatiquement. Le declarer aussi cote intelligence est sans risque. */
     @Bean
     public TopicExchange paiementsExchange() {

@@ -124,8 +124,9 @@ export class PanierService {
           <input aria-label="Adresse de livraison" placeholder="Adresse de livraison"
                  [value]="adresse()" (input)="adresse.set($any($event.target).value)" />
           <select #methode aria-label="Moyen de paiement">
-            <option value="CARTE">Carte bancaire</option>
-            <option value="ESPECES">Espèces</option>
+            <option value="CARTE_BANCAIRE">Carte bancaire</option>
+            <option value="E_DINAR">E-dinar</option>
+            <option value="VIREMENT">Virement bancaire</option>
           </select>
           <button type="button" class="principal" [disabled]="!adresse().trim() || panier.envoi()"
                   (click)="panier.commander(adresse(), methode.value)">Valider la commande</button>

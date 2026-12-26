@@ -9,6 +9,6 @@ public class LigneCommande {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
     private Long produitId;
     private String nomProduit;
-    private BigDecimal prixUnitaire;
+    @Column(precision = 38, scale = 3) private BigDecimal prixUnitaire;
     private int quantite;
 }

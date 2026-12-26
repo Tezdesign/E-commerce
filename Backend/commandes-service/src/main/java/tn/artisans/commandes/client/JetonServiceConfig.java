@@ -4,8 +4,8 @@ import org.springframework.context.annotation.*;
 import org.springframework.security.oauth2.client.*;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 
-// Chaque appel Feign porte le jeton du compte de service Commandes (flux Client Credentials)
-@Configuration
+// Les appels au Catalogue portent le jeton du compte de service Commandes (flux Client Credentials).
+// Pas de @Configuration : sinon ce jeton partirait aussi vers Paiement, qui attend celui du client.
 public class JetonServiceConfig {
     @Bean
     RequestInterceptor jetonDeService(ClientRegistrationRepository clients, OAuth2AuthorizedClientService service) {
