@@ -1,0 +1,49 @@
+<header class="top">
+  <h1>{{ res.title }}</h1>
+  @if (admin) { <button class="primary" (click)="edit()">Ajouter : {{ res.one }}</button> }
+</header>
+<div class="filters">
+  <input type="search" placeholder="Rechercher" [(ngModel)]="search">
+  <select [(ngModel)]="statut" (change)="load()">
+    <option value="">Tous les statuts</option>
+    @for (s of res.statuses; track s) { <option [value]="s">{{ s }}</option> }
+  </select>
+</div>
+@if (error() && !modal) { <p class="error">{{ error() }}</p> }
+<div class="card table">
+  <table>
+    <thead><tr>@for (c of res.columns; track c[0]) { <th>{{ c[0] }}</th> }<th>Statut</th><th>Actions</th></tr></thead>
+    <tbody>
+      @for (r of filtered(); track r['id']) {
+        <tr>
+          @for (c of res.columns; track c[0]) { <td>{{ c[1](r) }}</td> }
+          <td><span class="badge" [attr.data-s]="r['statut']">{{ r['statut'] }}</span></td>
+          <td class="actions">
+            @for (a of actions(r); track a.label) { <button (click)="run(a, r)">{{ a.label }}</button> }
+            @if (admin) { <button (click)="edit(r)">Modifier</button><button class="danger" (click)="remove(r)">Supprimer</button> }
+          </td>
+        </tr>
+      } @empty { <tr><td [attr.colspan]="res.columns.length + 2">{{ loading() ? 'Chargement…' : 'Aucun résultat.' }}</td></tr> }
+    </tbody>
+  </table>
+</div>
+@if (modal; as m) {
+  <div class="overlay">
+    <form class="card" #f="ngForm" (ngSubmit)="m.save()">
+      <h3>{{ m.title }}</h3>
+      @if (error()) { <p class="error">{{ error() }}</p> }
+      @for (x of m.fields; track x.key) {
+        <label>{{ x.label }}
+          @if (x.type === 'select') {
+            <select [name]="x.key" [(ngModel)]="m.values[x.key]" [required]="!x.optional">
+              @for (o of options[x.key]; track o.id) { <option [ngValue]="o.id">{{ o.label }}</option> }
+            </select>
+          } @else {
+            <input [type]="x.type ?? 'text'" [name]="x.key" [(ngModel)]="m.values[x.key]" [required]="!x.optional">
+          }
+        </label>
+      }
+      <div class="actions"><button type="button" (click)="modal = null">Fermer</button><button class="primary" [disabled]="f.invalid">Valider</button></div>
+    </form>
+  </div>
+}
