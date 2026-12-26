@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 import java.math.BigDecimal;
+import java.util.UUID;
 
 @Service @RequiredArgsConstructor
 public class CommandeService {
@@ -49,12 +50,23 @@ public class CommandeService {
             return commandes.save(c);
         });
         // Paiement hors transaction : en cas d'échec, la commande reste en attente
-        if (paiement.payer(enregistree.getId(), clientId, total, demande.methodePaiement(), "commande-" + enregistree.getId())) {
-            enregistree.setStatut(StatutCommande.PAYEE);
-            enregistree = commandes.save(enregistree);
-            evenements.publier("commande.payee", enregistree);
+        return encaisser(enregistree, demande.methodePaiement(), "commande-" + enregistree.getId());
+    }
+    /** Nouvel essai pour une commande restée en attente (refus, Paiement indisponible). */
+    public Commande payer(String clientId, Long id, String methode) {
+        Commande c = detail(clientId, id);
+        if (c.getStatut() != StatutCommande.EN_ATTENTE_PAIEMENT)
+            throw new ErreurMetier(HttpStatus.CONFLICT, "Commande non payable");
+        // Une clé par essai : avec la même, Paiement rejouerait le refus précédent
+        return encaisser(c, methode, "commande-" + id + "-" + UUID.randomUUID());
+    }
+    private Commande encaisser(Commande c, String methode, String cle) {
+        if (paiement.payer(c.getId(), c.getClientId(), c.getMontantTotal(), methode, cle)) {
+            c.setStatut(StatutCommande.PAYEE);
+            c = commandes.save(c);
+            evenements.publier("commande.payee", c);
         }
-        return enregistree;
+        return c;
     }
     public Page<Commande> lister(String clientId, StatutCommande statut, Pageable page) {
         return statut == null ? commandes.findByClientId(clientId, page)

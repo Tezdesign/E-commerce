@@ -6,11 +6,17 @@ import { Boutique } from './boutique';
 import { Categories } from './categories';
 import { DetailProduit } from './detail-produit';
 import { MesCommandes } from './mes-commandes';
+import { MesFactures } from './mes-factures';
 import { MesProduits } from './mes-produits';
+import { Panne } from './panne';
+import { TableauPaiements } from './tableau-paiements';
+import { Transactions } from './transactions';
 
 // confort seulement : les droits sont verifies par le microservice
-const role = (nom: string): CanActivateFn => () =>
-  inject(Keycloak).hasRealmRole(nom) || inject(Router).parseUrl('/boutique');
+const role = (...noms: string[]): CanActivateFn => () => {
+  const keycloak = inject(Keycloak);
+  return noms.some((nom) => keycloak.hasRealmRole(nom)) || inject(Router).parseUrl('/boutique');
+};
 
 // un visiteur qui ouvre /notifications est envoyé à la page de connexion
 const connecte: CanActivateFn = (_, state) => {
@@ -27,6 +33,11 @@ export const routes: Routes = [
   { path: 'categories', component: Categories, canActivate: [role('ADMIN')], title: 'Catégories · TuniCraft' },
   // pas « /commandes » : ce chemin est celui de l'API (proxy.conf.json)
   { path: 'mes-commandes', component: MesCommandes, canActivate: [connecte], title: 'Mes commandes · TuniCraft' },
+  // pas « /factures » ni « /paiements » : ces chemins sont ceux de l'API
+  { path: 'mes-factures', component: MesFactures, canActivate: [role('CLIENT', 'ADMIN')], title: 'Factures · TuniCraft' },
+  { path: 'transactions', component: Transactions, canActivate: [role('CLIENT', 'ADMIN')], title: 'Paiements · TuniCraft' },
+  { path: 'admin/paiements', component: TableauPaiements, canActivate: [role('ADMIN')], title: 'Tableau de bord des paiements · TuniCraft' },
+  { path: 'admin/panne', component: Panne, canActivate: [role('ADMIN')], title: 'Simulation de panne · TuniCraft' },
   { path: 'notifications', canActivate: [connecte], title: 'Mes notifications · TuniCraft',
     loadComponent: () => import('./notifications/pages/mes-notifications').then((m) => m.MesNotifications) },
   { path: 'admin/suivi', canActivate: [role('ADMIN')], title: 'Suivi des notifications · TuniCraft',

@@ -2,10 +2,14 @@ package tn.artisans.commandes.service;
 import org.junit.jupiter.api.Test;
 import tn.artisans.commandes.client.CatalogueClient;
 import tn.artisans.commandes.client.CatalogueClient.Produit;
+import tn.artisans.commandes.client.PaiementClient;
+import tn.artisans.commandes.repository.CommandeRepository;
 import tn.artisans.commandes.dto.ValidationPanier;
 import tn.artisans.commandes.model.*;
 import java.math.BigDecimal;
+import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
@@ -26,5 +30,27 @@ class CommandeServiceTest {
         assertThrows(ErreurMetier.class, () -> service.valider("client", new ValidationPanier("Tunis", "CARTE")));
 
         verify(catalogue, never()).reserver(anyLong(), anyInt());
+    }
+
+    @Test
+    void payerNeChangeQuUneCommandeEnAttente() {
+        var commandes = mock(CommandeRepository.class);
+        var paiement = mock(PaiementClient.class);
+        var evenements = mock(Evenements.class);
+        var c = new Commande();
+        c.setId(4L);
+        c.setClientId("client");
+        c.setMontantTotal(BigDecimal.TEN);
+        when(commandes.findById(4L)).thenReturn(Optional.of(c));
+        when(commandes.save(c)).thenReturn(c);
+        when(paiement.payer(eq(4L), eq("client"), eq(BigDecimal.TEN), eq("E_DINAR"), startsWith("commande-4-")))
+                .thenReturn(false, true);
+        var service = new CommandeService(commandes, null, null, null, paiement, null, evenements);
+
+        assertEquals(StatutCommande.EN_ATTENTE_PAIEMENT, service.payer("client", 4L, "E_DINAR").getStatut()); // refusé
+        assertEquals(StatutCommande.PAYEE, service.payer("client", 4L, "E_DINAR").getStatut());
+        assertThrows(ErreurMetier.class, () -> service.payer("client", 4L, "E_DINAR")); // déjà payée
+        assertThrows(ErreurMetier.class, () -> service.payer("autre", 4L, "E_DINAR"));  // pas la sienne
+        verify(evenements, times(1)).publier("commande.payee", c);
     }
 }

@@ -2,7 +2,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.5 system-ui, sans-serif; }
 app-root > header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: .75rem 1.5rem; background: #fff; border-bottom: 1px solid var(--trait); }
-app-root > header nav { display: flex; gap: 1rem; margin-right: auto; }
+app-root > header nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-right: auto; }
 app-root > header a { color: var(--texte); text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; }
 app-root > header a.actif { border-color: var(--terre); }
 .marque { color: var(--terre); font-size: 1.25rem; }

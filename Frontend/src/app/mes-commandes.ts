@@ -5,6 +5,7 @@ import { Component, inject, signal } from '@angular/core';
 
 import { messageErreur } from './catalogue';
 import { Ligne, PanierService } from './panier';
+import { METHODES } from './transactions';
 
 interface Commande {
   id: number;
@@ -37,6 +38,14 @@ interface Commande {
             <ol class="etapes">
               @for (e of etapes; track e) { <li [class.fait]="$index <= rang(c.statut)">{{ e }}</li> }
             </ol>
+            @if (c.statut === 'EN_ATTENTE_PAIEMENT') {
+              <div class="rangee">
+                <select #methode aria-label="Moyen de paiement">
+                  @for (x of methodes; track x[0]) { <option [value]="x[0]">{{ x[1] }}</option> }
+                </select>
+                <button type="button" class="principal" [disabled]="envoi()" (click)="payer(c.id, methode.value)">Payer</button>
+              </div>
+            }
             @if (c.statut !== 'LIVREE') { <button type="button" (click)="annuler(c.id)">Annuler</button> }
           }
         </article>
@@ -53,6 +62,8 @@ export class MesCommandes {
   private readonly panier = inject(PanierService);
   protected readonly etapes = ['Commandée', 'Payée', 'Livrée'];
   protected readonly erreur = signal('');
+  protected readonly envoi = signal(false);
+  protected readonly methodes = Object.entries(METHODES);
   protected readonly commandes = httpResource<{ content: Commande[] }>(() => {
     this.panier.passees();
     return { url: '/commandes', params: { size: 50, sort: 'id,desc' } };
@@ -60,6 +71,28 @@ export class MesCommandes {
 
   protected rang(statut: Commande['statut']) {
     return statut === 'LIVREE' ? 2 : statut === 'PAYEE' ? 1 : 0;
+  }
+
+  protected payer(id: number, methodePaiement: string) {
+    this.erreur.set('');
+    this.envoi.set(true); // un double clic ne doit pas payer deux fois
+    this.http.post<Commande>(`/commandes/${id}/paiement`, { methodePaiement }).subscribe({
+      next: (c) => {
+        this.envoi.set(false);
+        if (c.statut === 'EN_ATTENTE_PAIEMENT') {
+          this.erreur.set(
+            methodePaiement === 'VIREMENT'
+              ? `Commande n° ${id} : virement à confirmer par la banque.`
+              : `Commande n° ${id} : paiement non abouti (refus, virement déjà en attente ou service indisponible).`,
+          );
+        }
+        this.commandes.reload();
+      },
+      error: (e) => {
+        this.envoi.set(false);
+        this.erreur.set(messageErreur(e));
+      },
+    });
   }
 
   protected annuler(id: number) {

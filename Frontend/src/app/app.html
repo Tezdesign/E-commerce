@@ -5,11 +5,17 @@
     @if (keycloak.hasRealmRole('ARTISAN')) { <a routerLink="/mes-produits" routerLinkActive="actif">Mes produits</a> }
     @if (keycloak.hasRealmRole('ADMIN')) { <a routerLink="/categories" routerLinkActive="actif">Catégories</a> }
     @if (panier.client) { <a routerLink="/mes-commandes" routerLinkActive="actif">Mes commandes</a> }
+    @if (keycloak.hasRealmRole('CLIENT') || keycloak.hasRealmRole('ADMIN')) {
+      <a routerLink="/transactions" routerLinkActive="actif">{{ keycloak.hasRealmRole('ADMIN') ? 'Transactions' : 'Mes paiements' }}</a>
+      <a routerLink="/mes-factures" routerLinkActive="actif">{{ keycloak.hasRealmRole('ADMIN') ? 'Factures' : 'Mes factures' }}</a>
+    }
     @if (keycloak.authenticated) { <a routerLink="/notifications" routerLinkActive="actif">Mes notifications</a> }
     @if (keycloak.hasRealmRole('ADMIN')) {
       <a routerLink="/admin/suivi" routerLinkActive="actif">Suivi</a>
       <a routerLink="/admin/modeles" routerLinkActive="actif">Modèles</a>
       <a routerLink="/admin/simulation" routerLinkActive="actif">Simulation</a>
+      <a routerLink="/admin/paiements" routerLinkActive="actif">Tableau de bord</a>
+      <a routerLink="/admin/panne" routerLinkActive="actif">Panne banque</a>
     }
   </nav>
   @if (panier.client) {

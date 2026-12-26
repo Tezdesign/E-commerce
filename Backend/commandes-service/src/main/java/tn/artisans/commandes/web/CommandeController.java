@@ -40,6 +40,12 @@ public class CommandeController {
     @PostMapping("/commandes/{id}/annulation")
     Commande annuler(@CurrentSecurityContext(expression = "authentication.name") String client, @PathVariable Long id) { return commandes.annuler(client, id); }
 
+    @PostMapping("/commandes/{id}/paiement")
+    Commande payer(@CurrentSecurityContext(expression = "authentication.name") String client, @PathVariable Long id,
+                   @Valid @RequestBody DemandePaiement d) {
+        return commandes.payer(client, id, d.methodePaiement());
+    }
+
     @GetMapping("/commandes/verification-achat")
     VerificationAchat verifier(@RequestParam String clientId, @RequestParam Long produitId) {
         return commandes.verifier(clientId, produitId);
