@@ -1,0 +1,75 @@
+x-commun: &commun
+  EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+  EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+  # Le jeton est émis pour localhost, les clés sont lues sur le réseau Docker
+  SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8180/realms/artisans
+  SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8180/realms/artisans/protocol/openid-connect/certs
+
+services:
+  mysqldb:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: commandesdb
+    ports: ["3307:3306"]
+    volumes: ["mysql_data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot"]
+      interval: 10s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    ports: ["15673:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      retries: 20
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3.1
+    command: start-dev --http-port=8180 --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: http://localhost:8180
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+    ports: ["8180:8180"]
+    volumes: ["./Keycloak:/opt/keycloak/data/import:ro"]
+
+  eureka-server:
+    build: ./Backend/eureka-server
+    image: ${DOCKER_USER:-artisans}/eureka:1.0
+    ports: ["8761:8761"]
+
+  commandes-service:
+    build: ./Backend/commandes-service
+    image: ${DOCKER_USER:-artisans}/commandes:1.0
+    ports: ["8082:8082"]
+    restart: on-failure
+    depends_on:
+      mysqldb: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+      eureka-server: {condition: service_started}
+    environment:
+      <<: *commun
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysqldb:3306/commandesdb
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      SPRING_RABBITMQ_HOST: rabbitmq
+
+  api-gateway:
+    build: ./Backend/api-gateway
+    image: ${DOCKER_USER:-artisans}/gateway:1.0
+    ports: ["8093:8093"]
+    depends_on: [eureka-server, keycloak]
+    environment: *commun
+
+  frontend:
+    build: ./Frontend
+    image: ${DOCKER_USER:-artisans}/front:1.0
+    ports: ["4200:80"]
+    depends_on: [api-gateway]
+
+volumes:
+  mysql_data:

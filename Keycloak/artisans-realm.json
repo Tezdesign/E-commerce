@@ -1,0 +1,6 @@
+{"realm":"artisans","enabled":true,
+ "roles":{"realm":[{"name":"service"}]},
+ "clients":[{"clientId":"angular","publicClient":true,"directAccessGrantsEnabled":true,
+   "redirectUris":["http://localhost:4200/*"],"webOrigins":["http://localhost:4200"]}],
+ "users":[{"username":"client1","enabled":true,"email":"client1@test.tn","firstName":"Client","lastName":"Test",
+   "credentials":[{"type":"password","value":"client1","temporary":false}]}]}
