@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import Keycloak from 'keycloak-js';
 
 import { API, Categorie, PageProduits, Produit, messageErreur } from './catalogue';
+import { PanierService } from './panier';
 
 @Component({
   selector: 'app-boutique',
@@ -43,6 +44,9 @@ import { API, Categorie, PageProduits, Produit, messageErreur } from './catalogu
             } @else {
               <span class="badge">{{ p.quantiteDisponible }} en stock</span>
             }
+            @if (panier.peutAjouter && p.quantiteDisponible > 0) {
+              <button type="button" class="principal" (click)="panier.ajouter(p.id)">Ajouter au panier</button>
+            }
             @if (admin) { <button type="button" (click)="retirer(p)">Retirer</button> }
           </article>
         } @empty {
@@ -65,6 +69,7 @@ import { API, Categorie, PageProduits, Produit, messageErreur } from './catalogu
 })
 export class Boutique {
   private readonly http = inject(HttpClient);
+  protected readonly panier = inject(PanierService);
   protected readonly admin = !!inject(Keycloak).hasRealmRole('ADMIN');
   protected readonly categorieId = signal<number | null>(null);
   protected readonly page = signal(0);

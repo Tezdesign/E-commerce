@@ -1,3 +1,5 @@
 {
-  "/catalogue": { "target": "http://localhost:8085" }
+  "/catalogue": { "target": "http://localhost:8085" },
+  "/paniers": { "target": "http://localhost:8085" },
+  "/commandes": { "target": "http://localhost:8085" }
 }

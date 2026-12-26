@@ -1,0 +1,74 @@
+<header>
+  <strong>✦ Souk El Ahrfa</strong>
+  <nav>
+    <button (click)="aller('boutique')">Boutique</button>
+    <button (click)="aller('commandes')">Mes commandes</button>
+    <button (click)="panierOuvert.set(true)">🛒 Panier <b>{{ nombre() }}</b></button>
+    <button (click)="deconnecter()">Déconnexion</button>
+  </nav>
+</header>
+<section class="accueil">
+  <p>Aslema {{ nom }} 👋</p>
+  <h1>Le savoir-faire tunisien,<br>de la main de l’artisan à chez vous</h1>
+  <button class="principal" (click)="aller('boutique')">Découvrir la boutique</button>
+</section>
+<div class="zellige"></div>
+@if (message()) { <p class="alerte" role="alert">{{ message() }}</p> }
+<main>
+  <section id="boutique">
+    <h2>Nos créations</h2>
+    <div class="filtres">
+      @for (c of categories; track c) {
+        <button [class.actif]="categorie() === c" (click)="categorie.set(c)">{{ c }}</button>
+      }
+      <input type="search" placeholder="Rechercher…" (input)="recherche.set($any($event.target).value)">
+    </div>
+    <div class="grille">
+      @for (p of produits(); track p.id) {
+        <article>
+          <img [src]="p.image" [alt]="p.nom">
+          <small>{{ p.categorie }}</small>
+          <h3>{{ p.nom }}</h3>
+          <footer><b>{{ p.prix }} DT</b><button class="principal" (click)="ajouter(p.id)">Ajouter</button></footer>
+        </article>
+      } @empty { <p>Aucun produit trouvé.</p> }
+    </div>
+  </section>
+  <section id="commandes">
+    <h2>Mes commandes</h2>
+    @for (c of commandes(); track c.id) {
+      <article class="commande">
+        <footer><h3>Commande n° {{ c.id }}</h3><b>{{ c.montantTotal }} DT</b></footer>
+        <p>@for (l of c.lignes; track $index) { <span>{{ l.quantite }} × {{ l.nomProduit }} </span> } — {{ c.adresseLivraison }}</p>
+        @if (c.statut === 'ANNULEE') { <p class="annulee">Commande annulée</p> }
+        @else {
+          <ol>@for (e of etapes; track e) { <li [class.fait]="$index <= rang(c.statut)">{{ e }}</li> }</ol>
+          @if (c.statut !== 'LIVREE') { <button (click)="annuler(c.id)">Annuler</button> }
+        }
+      </article>
+    } @empty { <p>Vous n’avez pas encore de commande.</p> }
+  </section>
+</main>
+@if (panierOuvert()) {
+  <div class="voile" (click)="panierOuvert.set(false)"></div>
+  <aside>
+    <footer><h2>Mon panier</h2><button (click)="panierOuvert.set(false)">✕</button></footer>
+    @for (l of lignes(); track l.produitId) {
+      <div class="ligne">
+        <img [src]="image(l.produitId)" [alt]="l.nomProduit">
+        <span>{{ l.nomProduit }}<br><b>{{ l.prixUnitaire }} DT</b></span>
+        <button (click)="quantite(l.produitId, l.quantite - 1)">−</button>{{ l.quantite }}
+        <button (click)="quantite(l.produitId, l.quantite + 1)">+</button>
+      </div>
+    } @empty { <p>Votre panier est vide.</p> }
+    @if (lignes().length) {
+      <footer><span>Total</span><b>{{ total() }} DT</b></footer>
+      <input [(ngModel)]="adresse" placeholder="Adresse de livraison">
+      <select [(ngModel)]="methode"><option value="CARTE">Carte bancaire</option><option value="ESPECES">Espèces</option></select>
+      @if (message()) { <p class="alerte">{{ message() }}</p> }
+      <button class="principal" (click)="commander()" [disabled]="!adresse.trim()">Valider la commande</button>
+    }
+  </aside>
+}
+<div class="zellige"></div>
+<p class="pied">Fait avec ❤ en Tunisie · Artisans de Nabeul, Kairouan, Sidi Bou Saïd…</p>

@@ -36,3 +36,11 @@ main > article.carte img, main > article.carte .vignette { height: 18rem; }
 .alerte { padding: .6rem 1rem; border: 1px solid #e6c36a; border-radius: 8px; background: #fdf3d6; }
 .succes { color: #2f6b2f; font-weight: 600; }
 .succes:empty { margin: 0; }
+/* panier coulissant et suivi des commandes */
+.voile { position: fixed; inset: 0; background: rgb(0 0 0 / .35); z-index: 10; }
+.panier { position: fixed; inset: 0 0 0 auto; z-index: 11; width: min(24rem, 100%); overflow-y: auto; padding: 1rem; background: #fff; display: flex; flex-direction: column; gap: .75rem; }
+.rangee { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.commande { margin-bottom: 1rem; }
+.etapes { display: flex; gap: 1.5rem; padding: 0; list-style: none; color: #8a7f76; }
+.etapes .fait { color: var(--texte); font-weight: 600; }
+.etapes .fait::before { content: '✓ '; color: #2f6b2f; }

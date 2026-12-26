@@ -1,3 +1,4 @@
+import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import Keycloak from 'keycloak-js';
@@ -8,7 +9,7 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([]), { provide: Keycloak, useValue: { hasRealmRole: () => false } }],
+      providers: [provideRouter([]), provideHttpClient(), { provide: Keycloak, useValue: { hasRealmRole: () => false } }],
     }).compileComponents();
   });
 

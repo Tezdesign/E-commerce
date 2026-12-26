@@ -5,6 +5,7 @@ import Keycloak from 'keycloak-js';
 import { Boutique } from './boutique';
 import { Categories } from './categories';
 import { DetailProduit } from './detail-produit';
+import { MesCommandes } from './mes-commandes';
 import { MesProduits } from './mes-produits';
 
 // confort seulement : les droits sont verifies par le microservice
@@ -24,6 +25,8 @@ export const routes: Routes = [
   { path: 'boutique/:id', component: DetailProduit, title: 'Produit · TuniCraft' },
   { path: 'mes-produits', component: MesProduits, canActivate: [role('ARTISAN')], title: 'Mes produits · TuniCraft' },
   { path: 'categories', component: Categories, canActivate: [role('ADMIN')], title: 'Catégories · TuniCraft' },
+  // pas « /commandes » : ce chemin est celui de l'API (proxy.conf.json)
+  { path: 'mes-commandes', component: MesCommandes, canActivate: [connecte], title: 'Mes commandes · TuniCraft' },
   { path: 'notifications', canActivate: [connecte], title: 'Mes notifications · TuniCraft',
     loadComponent: () => import('./notifications/pages/mes-notifications').then((m) => m.MesNotifications) },
   { path: 'admin/suivi', canActivate: [role('ADMIN')], title: 'Suivi des notifications · TuniCraft',

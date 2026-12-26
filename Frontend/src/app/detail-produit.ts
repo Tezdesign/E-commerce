@@ -1,9 +1,10 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { httpResource } from '@angular/common/http';
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { API, Produit } from './catalogue';
+import { PanierService } from './panier';
 
 @Component({
   selector: 'app-detail-produit',
@@ -32,6 +33,9 @@ import { API, Produit } from './catalogue';
         } @else {
           <span class="badge">{{ p.quantiteDisponible }} en stock</span>
         }
+        @if (panier.peutAjouter && p.quantiteDisponible > 0) {
+          <button type="button" class="principal" (click)="panier.ajouter(p.id)">Ajouter au panier</button>
+        }
         <small>Ajouté le {{ p.dateCreation | date: 'dd/MM/yyyy' }}</small>
       </article>
     } @else {
@@ -41,5 +45,6 @@ import { API, Produit } from './catalogue';
 })
 export class DetailProduit {
   readonly id = input.required<string>();
+  protected readonly panier = inject(PanierService);
   protected readonly produit = httpResource<Produit>(() => `${API}/produits/${encodeURIComponent(this.id())}`);
 }
