@@ -6,15 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="7174d1cd-c07f-401e-b83d-92511acfe3d3" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/proxy.conf.json" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/proxy.conf.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.html" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.routes.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.spec.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/boutique.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/boutique.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/detail-produit.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/detail-produit.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/styles.scss" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/styles.scss" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -170,7 +161,7 @@
       <workItem from="1798064951646" duration="4727000" />
       <workItem from="1798106301382" duration="10677000" />
       <workItem from="1798228571606" duration="6139000" />
-      <workItem from="1798308299485" duration="4782000" />
+      <workItem from="1798308299485" duration="6214000" />
     </task>
     <servers />
   </component>
