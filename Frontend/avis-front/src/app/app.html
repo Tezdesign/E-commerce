@@ -1,0 +1,52 @@
+<header class="bandeau">
+  <a routerLink="/produits" class="marque">
+    <span class="logo" aria-hidden="true">★</span>
+    <span>Artisans de Tunisie <small>Avis</small></span>
+  </a>
+
+  <nav class="navigation" aria-label="Navigation principale">
+    <a routerLink="/produits" routerLinkActive="actif">Produits</a>
+    @if (auth.estClient()) {
+      <a routerLink="/mes-avis" routerLinkActive="actif">Mes avis</a>
+    }
+    @if (auth.estArtisan()) {
+      <a routerLink="/artisan" routerLinkActive="actif">Ma réputation</a>
+    }
+    @if (auth.estAdmin()) {
+      <a routerLink="/admin/moderation" routerLinkActive="actif">Modération</a>
+      <a routerLink="/admin/simulation" routerLinkActive="actif">Simulation</a>
+    }
+  </nav>
+
+  <div class="zone-utilisateur">
+    @if (auth.utilisateur(); as u) {
+      <div class="utilisateur">
+        <button type="button" class="avatar" (click)="menu.set(!menu())" [attr.aria-expanded]="menu()"
+                [attr.aria-label]="'Compte de ' + u.login">
+          {{ u.login.charAt(0).toUpperCase() }}
+        </button>
+        @if (menu()) {
+          <div class="menu-utilisateur">
+            <strong>{{ u.login }}</strong>
+            <span class="role">{{ role() }}</span>
+            <label>Mon identifiant Keycloak
+              <code class="mono">{{ u.id }}</code>
+            </label>
+            <button type="button" class="btn-lien" (click)="copierIdentifiant(u.id)">Copier l'identifiant</button>
+            <button type="button" class="btn secondaire" (click)="auth.deconnexion()">Se déconnecter</button>
+          </div>
+        }
+      </div>
+    } @else {
+      <button type="button" class="btn" (click)="connexion()">Se connecter</button>
+    }
+  </div>
+</header>
+
+<main class="contenu">
+  <router-outlet />
+</main>
+
+@if (toast.message(); as m) {
+  <div class="toast" [class.erreur]="m.erreur" [attr.role]="m.erreur ? 'alert' : 'status'">{{ m.texte }}</div>
+}
