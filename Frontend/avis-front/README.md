@@ -14,6 +14,9 @@ Angular 22 (composants standalone, signals), connexion **Keycloak** (OpenID Conn
 | **Modération** : republier, masquer, supprimer, lire les signalements | admin | `GET /api/avis/moderation`, `PATCH /api/avis/{id}/statut` |
 | **Simulation** : livrer un produit, panne de Commandes, publier un produit, événements | admin | `/api/simulation` |
 
+![Avis d'un produit](../../Documentation/captures-avis/fiche-produit.jpg)
+![Modération](../../Documentation/captures-avis/moderation.jpg)
+
 ## Démarrer
 
 **Mode démo** (sans Docker ni Keycloak) : double-clic sur `demo-avis.cmd` à la racine du dépôt.

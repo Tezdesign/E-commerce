@@ -8,7 +8,7 @@ where java >nul 2>nul || (echo Java 17 ou plus est necessaire : https://adoptium
 where npm >nul 2>nul || (echo Node.js 22 ou plus est necessaire : https://nodejs.org & pause & exit /b 1)
 
 echo [1/3] Demarrage du backend dans une autre fenetre (http://localhost:8088)...
-start "avis-service (demo)" /D "%RACINE%Backend\avis-service" cmd /k mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=demo
+start "avis-service (demo)" /D "%RACINE%Backend\avis-service" cmd /k .\mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=demo
 
 cd /d "%RACINE%Frontend\avis-front"
 if not exist node_modules (
