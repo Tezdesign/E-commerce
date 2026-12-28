@@ -31,6 +31,10 @@
       {
         "name": "SERVICE_COMMANDES",
         "description": "Compte de service Commandes : reserve du stock (I-1)"
+      },
+      {
+        "name": "service",
+        "description": "Compte de service Avis : verifie un achat aupres de Commandes (I-3)"
       }
     ]
   },
@@ -73,6 +77,16 @@
       "enabled": true,
       "publicClient": false,
       "secret": "commande-dev-secret",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true
+    },
+    {
+      "clientId": "avis-service",
+      "name": "Compte de service Avis",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "avis-dev-secret",
       "standardFlowEnabled": false,
       "directAccessGrantsEnabled": false,
       "serviceAccountsEnabled": true
@@ -205,6 +219,14 @@
       "serviceAccountClientId": "commande-service",
       "realmRoles": [
         "SERVICE_COMMANDES"
+      ]
+    },
+    {
+      "username": "service-account-avis-service",
+      "enabled": true,
+      "serviceAccountClientId": "avis-service",
+      "realmRoles": [
+        "service"
       ]
     }
   ]

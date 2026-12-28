@@ -16,4 +16,10 @@ public class FallbackController {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE,
 				"Service Notifications temporairement indisponible, reessayez dans un instant");
 	}
+
+	@RequestMapping("/fallback/avis")
+	public ProblemDetail avis() {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE,
+				"Service Avis temporairement indisponible, reessayez dans un instant");
+	}
 }

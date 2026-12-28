@@ -53,3 +53,57 @@ main > article.carte img, main > article.carte .vignette { height: 18rem; }
 /* beaucoup de colonnes : on passe à la ligne pour garder les boutons à l'écran */
 app-page-livraison th, app-page-livraison td { white-space: normal; padding: .5rem; font-size: .9rem; }
 app-page-livraison td button { margin: .15rem .2rem .15rem 0; padding: .25rem .5rem; }
+/* avis : repris du front de Firas, aux couleurs de l'application */
+:root { --etoile: #c98a12; --etoile-vide: #e4dacd; --doux: #6f655d; }
+app-avis-produit { display: block; margin-top: 2rem; }
+.fiche { display: grid; grid-template-columns: 17rem 1fr; gap: 1.5rem; align-items: start; }
+@media (max-width: 760px) { .fiche { grid-template-columns: 1fr; } }
+.carte.resume, .carte.avis { align-items: stretch; }
+.resume { gap: 1rem; }
+.moyenne, .avis .entete, .note-ligne { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+.moyenne .chiffre { font-size: 2.6rem; font-weight: 700; line-height: 1; }
+.moyenne small, .avis .qui small { display: block; color: var(--doux); }
+.barres, .avis-liste { display: flex; flex-direction: column; gap: .5rem; }
+.barre { display: grid; grid-template-columns: 2.2rem 1fr 1.8rem; align-items: center; gap: .5rem; border: 0; background: none; text-align: left; }
+.barre.active { background: #f6e3d8; font-weight: 600; }
+.barre .piste { height: 8px; border-radius: 4px; background: var(--etoile-vide); overflow: hidden; }
+.barre .remplie { display: block; height: 100%; background: var(--etoile); }
+.barre-outils { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .75rem; }
+.barre-outils label { flex-direction: row; align-items: center; }
+.avis .initiale { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #e3eef6; font-weight: 700; }
+.avis .qui { flex: 1; min-width: 9rem; }
+.avis h3 { margin: .5rem 0 0; font-size: 1rem; }
+.avis p { margin: .25rem 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.avis .pied { display: flex; gap: .75rem; flex-wrap: wrap; }
+.avis .pied:empty { display: none; }
+.etiquette.moi { margin-left: .5rem; padding: 0 .5rem; border-radius: 99px; font-size: .8rem; background: #f6e3d8; }
+.statut { font-size: .8rem; font-weight: 700; padding: 0 .5rem; border-radius: 6px; }
+.statut[data-statut=PUBLIE] { background: #e8efe2; }
+.statut[data-statut=EN_MODERATION] { background: #fdf3d6; }
+.statut[data-statut=MASQUE] { background: #f8e1e1; }
+.etoiles { position: relative; display: inline-block; white-space: nowrap; line-height: 1; color: var(--etoile-vide); }
+.etoiles.grandes { font-size: 1.5rem; }
+.etoiles .pleines { position: absolute; inset: 0 auto 0 0; overflow: hidden; color: var(--etoile); }
+form.formulaire { display: flex; flex-direction: column; margin-bottom: 1.5rem; }
+form.formulaire h2 { margin: 0; }
+form.signalement { display: flex; flex-wrap: wrap; align-items: flex-end; margin: .75rem 0 0; }
+.choix-etoiles { border: 0; padding: 0; margin: 0; }
+.choix-etoiles .rangee { justify-content: flex-start; gap: 0; }
+.choix-etoiles label { position: relative; font-size: 1.9rem; line-height: 1; color: var(--etoile-vide); cursor: pointer; }
+.choix-etoiles label.active { color: var(--etoile); }
+.choix-etoiles input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.choix-etoiles label:has(input:focus-visible) { outline: 2px solid var(--terre); }
+.choix-etoiles .libelle { margin-left: .6rem; color: var(--doux); }
+.compteur-texte { align-self: flex-end; font-size: .8rem; color: var(--doux); }
+.actions { display: flex; gap: .5rem; }
+.btn { background: var(--terre); border-color: var(--terre); color: #fff; }
+.btn.secondaire { background: #fff; border-color: var(--trait); color: var(--texte); }
+.btn-lien { border: 0; background: none; padding: .2rem; color: #1f5f8b; font-weight: 600; }
+.btn-lien.danger { color: var(--alerte); }
+.onglets { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.onglets button.actif { color: #fff; }
+.pastille { margin-left: .4rem; font-weight: 700; }
+.pagination { display: flex; justify-content: center; align-items: center; gap: .5rem; margin-top: 1rem; }
+.vide { color: var(--doux); text-align: center; padding: 1rem; }
+.info { background: #e3eef6; padding: .7rem 1rem; border-radius: 8px; }
+.liste-signalements { background: #f8e1e1; border-radius: 8px; padding: .7rem 1rem .7rem 1.8rem; }

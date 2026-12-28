@@ -26,11 +26,14 @@ public class SecurityConfig {
 				.authorizeExchange(exchange -> exchange
 						.pathMatchers("/actuator/health", "/swagger-ui.html", "/swagger-ui/**", "/webjars/**",
 								"/v3/api-docs/**", "/catalogue/v3/api-docs/**", "/catalogue/actuator/health",
-								"/notification/v3/api-docs/**", "/notification/actuator/health").permitAll()
+								"/notification/v3/api-docs/**", "/notification/actuator/health",
+								"/avis/v3/api-docs/**", "/avis/actuator/health").permitAll()
 						// lecture publique du catalogue (fiche Catalogue)
 						.pathMatchers(HttpMethod.GET, "/catalogue/categories/**", "/catalogue/produits/**").permitAll()
 						.pathMatchers("/commun/v3/api-docs/**", "/commun/actuator/health").permitAll()
 						.pathMatchers(HttpMethod.GET, "/commun/recherche/**", "/commun/recommandations/produits/**").permitAll()
+						// lecture publique des avis et notes ; /api/avis/me et la moderation restent proteges par Avis
+						.pathMatchers(HttpMethod.GET, "/api/avis/**", "/api/produits/**", "/api/artisans/**").permitAll()
 						.anyExchange().authenticated())
 				.oauth2ResourceServer(oauth -> oauth.jwt(Customizer.withDefaults()))
 				.build();

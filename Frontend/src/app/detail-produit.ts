@@ -3,12 +3,13 @@ import { httpResource } from '@angular/common/http';
 import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { AvisProduit } from './avis/avis-produit';
 import { API, Produit } from './catalogue';
 import { PanierService } from './panier';
 
 @Component({
   selector: 'app-detail-produit',
-  imports: [DatePipe, DecimalPipe, RouterLink],
+  imports: [AvisProduit, DatePipe, DecimalPipe, RouterLink],
   template: `
     <p><a routerLink="/boutique">← Retour à la boutique</a></p>
 
@@ -38,6 +39,7 @@ import { PanierService } from './panier';
         }
         <small>Ajouté le {{ p.dateCreation | date: 'dd/MM/yyyy' }}</small>
       </article>
+      <app-avis-produit [produitId]="id()" />
     } @else {
       <p>Chargement…</p>
     }
