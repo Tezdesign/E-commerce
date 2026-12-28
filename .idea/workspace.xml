@@ -6,17 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="7174d1cd-c07f-401e-b83d-92511acfe3d3" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/api-gateway/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/api-gateway/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/service/CommandeService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/service/CommandeService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/web/CommandeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/commandes-service/src/main/java/tn/artisans/commandes/web/CommandeController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/commandes-service/src/test/java/tn/artisans/commandes/service/CommandeServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/commandes-service/src/test/java/tn/artisans/commandes/service/CommandeServiceTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/paiement-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/paiement-service/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/proxy.conf.json" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/proxy.conf.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.html" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.routes.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/mes-commandes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/mes-commandes.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/styles.scss" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/styles.scss" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,7 +13,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="322" />
+    <option name="cachedIndexableFilesCount" value="561" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -68,10 +57,11 @@
     "Spring Boot.ApiGatewayApplication.executor": "Run",
     "Spring Boot.CatalogueServiceApplication.executor": "Run",
     "Spring Boot.EurekaServerApplication.executor": "Run",
+    "Spring Boot.NotificationServiceApplication (1).executor": "Run",
     "Spring Boot.NotificationServiceApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "integration-paiement",
+    "git-widget-placeholder": "integration-livraison",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -105,14 +95,14 @@
               <entry key="ApiGatewayApplication" value="STOPPED" />
               <entry key="CatalogueServiceApplication" value="STOPPED" />
               <entry key="EurekaServerApplication" value="STOPPED" />
-              <entry key="NotificationServiceApplication" value="STOPPED" />
+              <entry key="NotificationServiceApplication" value="FAILED" />
             </map>
           </value>
         </entry>
       </map>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.ApiGatewayApplication">
+  <component name="RunManager" selected="Spring Boot.NotificationServiceApplication">
     <configuration name="ApiGatewayApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="api-gateway" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="tn.esprit.gateway.ApiGatewayApplication" />
@@ -172,7 +162,8 @@
       <workItem from="1798064951646" duration="4727000" />
       <workItem from="1798106301382" duration="10677000" />
       <workItem from="1798228571606" duration="6139000" />
-      <workItem from="1798308299485" duration="10347000" />
+      <workItem from="1798308299485" duration="12038000" />
+      <workItem from="1798449156962" duration="2577000" />
     </task>
     <servers />
   </component>

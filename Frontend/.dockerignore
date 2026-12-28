@@ -1,0 +1,7 @@
+**/node_modules
+dist
+.angular
+# copies locales des fronts des coéquipiers, inutiles dans l'image
+commandes-front
+notifications-front
+paiement-front

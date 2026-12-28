@@ -1,0 +1,152 @@
+# Tout TuniCraft avec Docker
+#
+#   docker compose up -d --build
+#
+# Application : http://localhost:4200      Eureka   : http://localhost:8761
+# Keycloak    : http://localhost:8089      RabbitMQ : http://localhost:15673 (guest / guest)
+#
+# Arrêtez d'abord les services lancés à la main et le Keycloak de Backend/keycloak : mêmes ports.
+# Développement seulement : mots de passe en clair.
+name: tunicraft
+
+# Réglages communs aux services Java. Dans un conteneur, "localhost" désigne le conteneur lui-même :
+# les variables ci-dessous remplacent les adresses écrites dans application.properties.
+x-java-env: &java-env
+  TZ: Africa/Tunis
+  JAVA_TOOL_OPTIONS: -Xmx384m
+  EUREKA_URL: http://eureka-server:8761/eureka
+  EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+  EUREKA_INSTANCE_PREFERIPADDRESS: "true"
+  RABBITMQ_HOST: rabbitmq
+  SPRING_RABBITMQ_HOST: rabbitmq
+  # Le jeton est émis par localhost:8089 (adresse du navigateur), ses clés se lisent sur keycloak:8080
+  SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/tunicraft/protocol/openid-connect/certs
+
+x-apres-base: &apres-base
+  mysql: { condition: service_healthy }
+  rabbitmq: { condition: service_healthy }
+  eureka-server: { condition: service_started }
+
+services:
+  # ---------- outils ----------
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      TZ: Africa/Tunis
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot"]
+      interval: 5s
+      retries: 30
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    restart: unless-stopped
+    ports:
+      - "15673:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      retries: 30
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    command: start-dev --import-realm
+    restart: unless-stopped
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      # Le même émetteur dans tous les jetons, même demandés depuis le réseau Docker
+      KC_HOSTNAME: http://localhost:8089
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+    ports:
+      - "8089:8080"
+    volumes:
+      - ./Backend/keycloak/tunicraft-realm.json:/opt/keycloak/data/import/tunicraft-realm.json:ro
+      # Garde les comptes créés : les commandes sont liées à leur identifiant
+      - keycloak-data:/opt/keycloak/data
+
+  eureka-server:
+    build: ./Backend/eureka-server
+    restart: unless-stopped
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx256m
+      EUREKA_SERVER_ENABLESELFPRESERVATION: "false"
+      EUREKA_SERVER_EVICTIONINTERVALTIMERINMS: 10000
+    ports:
+      - "8761:8761"
+
+  # ---------- microservices ----------
+  api-gateway:
+    build: ./Backend/api-gateway
+    restart: unless-stopped
+    environment:
+      <<: *java-env
+      PAIEMENT_URL: http://paiement-service:8084
+      # Les requêtes arrivent du réseau interne de Docker
+      SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_TRUSTEDPROXIES: "172\\..*|192\\.168\\..*|10\\..*"
+    ports:
+      - "8085:8085"
+    depends_on:
+      - eureka-server
+
+  catalogue-service:
+    build:
+      context: ./Backend/catalogue-service
+      # Le Dockerfile de Catalogue (atelier) attend un .jar déjà construit. Celui de Commandes,
+      # qui convient à tout projet Maven, le construit dans Docker.
+      dockerfile: ../commandes-service/Dockerfile
+    restart: unless-stopped
+    environment:
+      <<: *java-env
+      DB_URL: jdbc:mysql://mysql:3306/cataloguedb?createDatabaseIfNotExist=true&serverTimezone=UTC
+    depends_on: *apres-base
+
+  commandes-service:
+    build: ./Backend/commandes-service
+    restart: unless-stopped
+    environment:
+      <<: *java-env
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/commandesdb?createDatabaseIfNotExist=true
+      SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_CATALOGUE_TOKENURI: http://keycloak:8080/realms/tunicraft/protocol/openid-connect/token
+    depends_on: *apres-base
+
+  paiement-service:
+    build: ./Backend/paiement-service
+    restart: unless-stopped
+    environment:
+      <<: *java-env
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/paiement_db?createDatabaseIfNotExist=true&serverTimezone=Africa/Tunis
+    ports:
+      # Publié pour jouer la banque (confirmation d'un virement sur /paiements/webhook)
+      - "8084:8084"
+    depends_on: *apres-base
+
+  notification-service:
+    build: ./Backend/notification-service
+    restart: unless-stopped
+    environment:
+      <<: *java-env
+      SPRING_PROFILES_ACTIVE: integration
+      MYSQL_HOST: mysql
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_ISSUER_URL: http://localhost:8089
+    depends_on: *apres-base
+
+  front:
+    build: ./Frontend
+    restart: unless-stopped
+    ports:
+      - "4200:80"
+    depends_on:
+      - api-gateway
+
+volumes:
+  mysql-data:
+  rabbitmq-data:
+  keycloak-data:

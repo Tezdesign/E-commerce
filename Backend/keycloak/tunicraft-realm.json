@@ -175,6 +175,31 @@
       }
     },
     {
+      "id": "44444444-4444-4444-8444-444444444444",
+      "username": "livreur",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Livreur",
+      "lastName": "Tunis",
+      "email": "livreur@tunicraft.tn",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "livreur123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "LIVREUR"
+      ],
+      "clientRoles": {
+        "account": [
+          "view-profile",
+          "manage-account"
+        ]
+      }
+    },
+    {
       "username": "service-account-commande-service",
       "enabled": true,
       "serviceAccountClientId": "commande-service",
