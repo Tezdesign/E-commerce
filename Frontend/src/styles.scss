@@ -44,3 +44,12 @@ main > article.carte img, main > article.carte .vignette { height: 18rem; }
 .etapes { display: flex; gap: 1.5rem; padding: 0; list-style: none; color: #8a7f76; }
 .etapes .fait { color: var(--texte); font-weight: 600; }
 .etapes .fait::before { content: '✓ '; color: #2f6b2f; }
+/* livraisons : fenêtre de saisie et couleurs de statut (reprises du front de Houssem) */
+.voile.modale { display: grid; place-items: center; padding: 1rem; }
+.modale form { width: min(28rem, 100%); max-height: 90vh; overflow: auto; margin: 0; }
+[data-s=LIVREE], [data-s=TERMINEE], [data-s=DISPONIBLE] { background: #e8efe2; }
+[data-s=EN_COURS], [data-s=EN_TOURNEE], [data-s=COLLECTEE] { background: #fdf3d6; }
+[data-s=ECHEC], [data-s=ANNULEE], [data-s=HORS_SERVICE] { background: #f8e1e1; }
+/* beaucoup de colonnes : on passe à la ligne pour garder les boutons à l'écran */
+app-page-livraison th, app-page-livraison td { white-space: normal; padding: .5rem; font-size: .9rem; }
+app-page-livraison td button { margin: .15rem .2rem .15rem 0; padding: .25rem .5rem; }

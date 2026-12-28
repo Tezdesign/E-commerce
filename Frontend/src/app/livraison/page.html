@@ -1,0 +1,55 @@
+<div class="rangee">
+  <h1>{{ res.title }}</h1>
+  @if (admin && res.createUrl) { <button type="button" class="principal" (click)="modifier()">Ajouter : {{ res.one }}</button> }
+</div>
+<div class="filtres">
+  <input type="search" placeholder="Rechercher" aria-label="Rechercher" [(ngModel)]="recherche">
+  <select aria-label="Statut" [(ngModel)]="statut" (change)="charger()">
+    <option value="">Tous les statuts</option>
+    @for (s of res.statuses; track s) { <option [value]="s">{{ s }}</option> }
+  </select>
+</div>
+@if (erreur() && !modale()) { <p class="erreur" role="alert">{{ erreur() }}</p> }
+<table>
+  <thead><tr>@for (c of res.columns; track c[0]) { <th>{{ c[0] }}</th> }<th>Statut</th><th>Actions</th></tr></thead>
+  <tbody>
+    @for (r of filtrees(); track r['id']) {
+      <tr>
+        @for (c of res.columns; track c[0]) { <td>{{ c[1](r) }}</td> }
+        <td><span class="badge" [attr.data-s]="r['statut']">{{ r['statut'] }}</span></td>
+        <td>
+          @for (a of actions(r); track a.label) { <button type="button" (click)="lancer(a, r)">{{ a.label }}</button> }
+          @if (admin) {
+            <button type="button" (click)="modifier(r)">Modifier</button>
+            <button type="button" class="erreur" (click)="supprimer(r)">Supprimer</button>
+          }
+        </td>
+      </tr>
+    } @empty {
+      <tr><td [attr.colspan]="res.columns.length + 2">{{ chargement() ? 'Chargement…' : 'Aucun résultat.' }}</td></tr>
+    }
+  </tbody>
+</table>
+@if (modale(); as m) {
+  <div class="voile modale">
+    <form #f="ngForm" (ngSubmit)="m.save()">
+      <h2>{{ m.title }}</h2>
+      @if (erreur()) { <p class="erreur large" role="alert">{{ erreur() }}</p> }
+      @for (x of m.fields; track x.key) {
+        <label class="large">{{ x.label }}
+          @if (x.type === 'select') {
+            <select [name]="x.key" [(ngModel)]="m.values[x.key]" [required]="!x.optional">
+              @for (o of options()[x.key]; track o.id) { <option [ngValue]="o.id">{{ o.label }}</option> }
+            </select>
+          } @else {
+            <input [type]="x.type ?? 'text'" [name]="x.key" [(ngModel)]="m.values[x.key]" [required]="!x.optional">
+          }
+        </label>
+      }
+      <div class="large">
+        <button type="button" (click)="modale.set(null)">Fermer</button>
+        <button class="principal" [disabled]="f.invalid">Valider</button>
+      </div>
+    </form>
+  </div>
+}

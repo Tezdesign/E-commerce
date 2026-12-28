@@ -1,6 +1,8 @@
 {
   "/catalogue": { "target": "http://localhost:8085" },
   "/api/livraisons": { "target": "http://localhost:8085" },
+  "/api/livreurs": { "target": "http://localhost:8085" },
+  "/api/tournees": { "target": "http://localhost:8085" },
   "/paniers": { "target": "http://localhost:8085" },
   "/commandes": { "target": "http://localhost:8085" },
   "/paiements": { "target": "http://localhost:8085" },

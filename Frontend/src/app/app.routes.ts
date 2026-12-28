@@ -5,6 +5,8 @@ import Keycloak from 'keycloak-js';
 import { Boutique } from './boutique';
 import { Categories } from './categories';
 import { DetailProduit } from './detail-produit';
+import { PageLivraison } from './livraison/page';
+import { TableauLivraisons } from './livraison/tableau';
 import { MesCommandes } from './mes-commandes';
 import { MesFactures } from './mes-factures';
 import { MesProduits } from './mes-produits';
@@ -38,6 +40,10 @@ export const routes: Routes = [
   { path: 'transactions', component: Transactions, canActivate: [role('CLIENT', 'ADMIN')], title: 'Paiements · TuniCraft' },
   { path: 'admin/paiements', component: TableauPaiements, canActivate: [role('ADMIN')], title: 'Tableau de bord des paiements · TuniCraft' },
   { path: 'admin/panne', component: Panne, canActivate: [role('ADMIN')], title: 'Simulation de panne · TuniCraft' },
+  { path: 'tableau-livraisons', component: TableauLivraisons, canActivate: [role('ADMIN', 'LIVREUR')], title: 'Tableau des livraisons · TuniCraft' },
+  { path: 'livraisons', component: PageLivraison, data: { key: 'livraisons' }, canActivate: [role('ADMIN', 'LIVREUR')], title: 'Livraisons · TuniCraft' },
+  { path: 'tournees', component: PageLivraison, data: { key: 'tournees' }, canActivate: [role('ADMIN', 'LIVREUR')], title: 'Tournées · TuniCraft' },
+  { path: 'livreurs', component: PageLivraison, data: { key: 'livreurs' }, canActivate: [role('ADMIN', 'LIVREUR')], title: 'Livreurs · TuniCraft' },
   { path: 'notifications', canActivate: [connecte], title: 'Mes notifications · TuniCraft',
     loadComponent: () => import('./notifications/pages/mes-notifications').then((m) => m.MesNotifications) },
   { path: 'admin/suivi', canActivate: [role('ADMIN')], title: 'Suivi des notifications · TuniCraft',

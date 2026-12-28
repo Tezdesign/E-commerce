@@ -9,6 +9,12 @@
       <a routerLink="/transactions" routerLinkActive="actif">{{ keycloak.hasRealmRole('ADMIN') ? 'Transactions' : 'Mes paiements' }}</a>
       <a routerLink="/mes-factures" routerLinkActive="actif">{{ keycloak.hasRealmRole('ADMIN') ? 'Factures' : 'Mes factures' }}</a>
     }
+    @if (keycloak.hasRealmRole('ADMIN') || keycloak.hasRealmRole('LIVREUR')) {
+      <a routerLink="/tableau-livraisons" routerLinkActive="actif">Tableau livraisons</a>
+      <a routerLink="/livraisons" routerLinkActive="actif">Livraisons</a>
+      <a routerLink="/tournees" routerLinkActive="actif">Tournées</a>
+      <a routerLink="/livreurs" routerLinkActive="actif">Livreurs</a>
+    }
     @if (keycloak.authenticated) { <a routerLink="/notifications" routerLinkActive="actif">Mes notifications</a> }
     @if (keycloak.hasRealmRole('ADMIN')) {
       <a routerLink="/admin/suivi" routerLinkActive="actif">Suivi</a>
