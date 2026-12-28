@@ -7,6 +7,7 @@
     @if (panier.client) { <a routerLink="/mes-commandes" routerLinkActive="actif">Mes commandes</a> }
     @if (keycloak.hasRealmRole('CLIENT')) { <a routerLink="/mes-avis" routerLinkActive="actif">Mes avis</a> }
     @if (keycloak.hasRealmRole('ARTISAN')) { <a routerLink="/ma-reputation" routerLinkActive="actif">Ma réputation</a> }
+    @if (keycloak.hasRealmRole('ARTISAN')) { <a routerLink="/mes-ventes" routerLinkActive="actif">Mes ventes</a> }
     @if (keycloak.hasRealmRole('ADMIN')) { <a routerLink="/admin/avis" routerLinkActive="actif">Modération avis</a> }
     @if (keycloak.hasRealmRole('CLIENT') || keycloak.hasRealmRole('ADMIN')) {
       <a routerLink="/transactions" routerLinkActive="actif">{{ keycloak.hasRealmRole('ADMIN') ? 'Transactions' : 'Mes paiements' }}</a>

@@ -6,6 +6,7 @@
   "/api/avis": { "target": "http://localhost:8085" },
   "/api/produits": { "target": "http://localhost:8085" },
   "/api/artisans": { "target": "http://localhost:8085" },
+  "/commun": { "target": "http://localhost:8085" },
   "/paniers": { "target": "http://localhost:8085" },
   "/commandes": { "target": "http://localhost:8085" },
   "/paiements": { "target": "http://localhost:8085" },

@@ -7,6 +7,7 @@ import { AdminModeration } from './avis/moderation';
 import { Artisan } from './avis/reputation';
 import { Boutique } from './boutique';
 import { Categories } from './categories';
+import { TableauArtisan } from './commun/tableau-artisan';
 import { DetailProduit } from './detail-produit';
 import { PageLivraison } from './livraison/page';
 import { TableauLivraisons } from './livraison/tableau';
@@ -37,6 +38,7 @@ export const routes: Routes = [
   { path: 'mes-avis', component: MesAvis, canActivate: [role('CLIENT')], title: 'Mes avis · TuniCraft' },
   { path: 'ma-reputation', component: Artisan, canActivate: [role('ARTISAN')], title: 'Ma réputation · TuniCraft' },
   { path: 'admin/avis', component: AdminModeration, canActivate: [role('ADMIN')], title: 'Modération des avis · TuniCraft' },
+  { path: 'mes-ventes', component: TableauArtisan, canActivate: [role('ARTISAN')], title: 'Mes ventes · TuniCraft' },
   { path: 'mes-produits', component: MesProduits, canActivate: [role('ARTISAN')], title: 'Mes produits · TuniCraft' },
   { path: 'categories', component: Categories, canActivate: [role('ADMIN')], title: 'Catégories · TuniCraft' },
   // pas « /commandes » : ce chemin est celui de l'API (proxy.conf.json)

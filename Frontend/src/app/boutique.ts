@@ -5,13 +5,19 @@ import { RouterLink } from '@angular/router';
 import Keycloak from 'keycloak-js';
 
 import { API, Categorie, PageProduits, Produit, messageErreur } from './catalogue';
+import { CartesResume, ProduitResume } from './commun/cartes';
 import { PanierService } from './panier';
 
 @Component({
   selector: 'app-boutique',
-  imports: [DecimalPipe, RouterLink],
+  imports: [CartesResume, DecimalPipe, RouterLink],
   template: `
     <h1>Boutique</h1>
+    <div class="filtres">
+      <input #saisie type="search" placeholder="Chercher un produit" aria-label="Chercher un produit"
+             (keyup.enter)="chercher(saisie.value)" (search)="chercher(saisie.value)" />
+      <button type="button" (click)="chercher(saisie.value)">Chercher</button>
+    </div>
     <div class="filtres">
       <button type="button" [class.actif]="categorieId() === null" (click)="filtrer(null)">Tout</button>
       @if (categories.hasValue()) {
@@ -24,7 +30,24 @@ import { PanierService } from './panier';
     @if (erreur()) { <p class="erreur" role="alert">{{ erreur() }}</p> }
     <p class="succes" role="status">{{ succes() }}</p>
 
-    @if (produits.error()) {
+    @if (q()) {
+      @if (recherche.error()) {
+        <p class="erreur" role="alert">Recherche indisponible. Effacez le champ pour voir toute la boutique.</p>
+      } @else if (recherche.hasValue()) {
+        @let r = recherche.value();
+        <p>{{ r.page.totalElements }} résultat(s) pour « {{ q() }} »</p>
+        <app-cartes-resume [produits]="r.content" />
+        @if (r.page.totalPages > 1) {
+          <nav class="pages" aria-label="Pagination">
+            <button type="button" [disabled]="page() === 0" (click)="page.set(page() - 1)">Précédent</button>
+            <span>Page {{ page() + 1 }} / {{ r.page.totalPages }}</span>
+            <button type="button" [disabled]="page() + 1 >= r.page.totalPages" (click)="page.set(page() + 1)">Suivant</button>
+          </nav>
+        }
+      } @else {
+        <p>Recherche…</p>
+      }
+    } @else if (produits.error()) {
       <p class="erreur" role="alert">Catalogue indisponible. Vérifiez la gateway et le service.</p>
     } @else if (produits.hasValue()) {
       <div class="grille">
@@ -65,6 +88,13 @@ import { PanierService } from './panier';
     } @else {
       <p>Chargement…</p>
     }
+
+    @if (!q() && pourVous.hasValue() && pourVous.value().length) {
+      <section class="suggestions">
+        <h2>Pour vous</h2>
+        <app-cartes-resume [produits]="pourVous.value()" />
+      </section>
+    }
   `,
 })
 export class Boutique {
@@ -80,6 +110,22 @@ export class Boutique {
     const id = this.categorieId();
     return `${API}/produits?size=12&page=${this.page()}` + (id === null ? '' : `&categorieId=${id}`);
   });
+
+  protected readonly q = signal('');
+  protected readonly recherche = httpResource<{ content: ProduitResume[]; page: { totalPages: number; totalElements: number } }>(() => {
+    const q = this.q();
+    if (!q) return undefined;
+    const id = this.categorieId();
+    return { url: '/commun/recherche/produits', params: { q, page: this.page(), size: 12, ...(id !== null && { categorieId: id }) } };
+  });
+  // client seulement ; service commun en panne : la section reste cachée
+  private readonly client = !!inject(Keycloak).hasRealmRole('CLIENT');
+  protected readonly pourVous = httpResource<ProduitResume[]>(() => (this.client ? '/commun/recommandations/moi' : undefined));
+
+  protected chercher(texte: string) {
+    this.q.set(texte.trim());
+    this.page.set(0);
+  }
 
   protected filtrer(id: number | null) {
     this.categorieId.set(id);
