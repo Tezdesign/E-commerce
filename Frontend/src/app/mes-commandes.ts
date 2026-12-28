@@ -1,7 +1,9 @@
 // « Mes commandes » : repris du front du service Commandes
 import { DecimalPipe } from '@angular/common';
 import { HttpClient, httpResource } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of, retry, switchMap } from 'rxjs';
 
 import { messageErreur } from './catalogue';
 import { Ligne, PanierService } from './panier';
@@ -12,12 +14,37 @@ interface Commande {
   statut: 'EN_ATTENTE_PAIEMENT' | 'PAYEE' | 'LIVREE' | 'ANNULEE';
   montantTotal: number;
   adresseLivraison: string;
+  colisCollecte?: boolean | null;
   lignes: Ligne[];
 }
 
 @Component({
+  selector: 'app-code-livraison',
+  template: `
+    @if (livraison(); as l) {
+      <p>Code à donner au livreur : <strong>{{ l.codeConfirmation }}</strong><br /><small>Suivi : {{ l.codeSuivi }}</small></p>
+    }
+  `,
+})
+export class CodeLivraison {
+  private readonly http = inject(HttpClient);
+  readonly commande = input.required<number>();
+  // la livraison se crée juste après le paiement : quelques essais, puis rien (anciennes commandes)
+  protected readonly livraison = toSignal(
+    toObservable(this.commande).pipe(
+      switchMap((id) =>
+        this.http.get<{ codeSuivi: string; codeConfirmation: string }>(`/api/livraisons/commande/${id}/code`).pipe(
+          retry({ count: 3, delay: 1500 }),
+          catchError(() => of(null)),
+        ),
+      ),
+    ),
+  );
+}
+
+@Component({
   selector: 'app-mes-commandes',
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, CodeLivraison],
   template: `
     <h1>Mes commandes</h1>
     @if (erreur()) { <p class="erreur" role="alert">{{ erreur() }}</p> }
@@ -46,7 +73,14 @@ interface Commande {
                 <button type="button" class="principal" [disabled]="envoi()" (click)="payer(c.id, methode.value)">Payer</button>
               </div>
             }
-            @if (c.statut !== 'LIVREE') { <button type="button" (click)="annuler(c.id)">Annuler</button> }
+            @if (c.statut === 'PAYEE') { <app-code-livraison [commande]="c.id" /> }
+            @if (c.statut !== 'LIVREE') {
+              @if (c.colisCollecte) {
+                <p>Colis en route : la commande ne peut plus être annulée.</p>
+              } @else {
+                <button type="button" (click)="annuler(c.id)">Annuler</button>
+              }
+            }
           }
         </article>
       } @empty {
@@ -99,7 +133,10 @@ export class MesCommandes {
     this.erreur.set('');
     this.http.post(`/commandes/${id}/annulation`, {}).subscribe({
       next: () => this.commandes.reload(),
-      error: (e) => this.erreur.set(messageErreur(e)),
+      error: (e) => {
+        this.erreur.set(messageErreur(e));
+        this.commandes.reload(); // le colis a pu être collecté depuis l'affichage
+      },
     });
   }
 }

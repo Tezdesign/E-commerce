@@ -16,6 +16,7 @@ export interface Produit {
   categorieId: number;
   categorieNom: string;
   artisanId: string;
+  adresseAtelier?: string | null; // où le livreur prend le colis
   quantiteDisponible: number;
   statut: 'ACTIF' | 'MASQUE';
   dateCreation: string;

@@ -42,6 +42,9 @@ import { API, Categorie, Produit, messageErreur } from './catalogue';
           <label>Quantité initiale <input name="quantiteInitiale" type="number" min="0" value="1" required /></label>
           <label>Seuil d'alerte <input name="seuilAlerte" type="number" min="0" value="2" required /></label>
         }
+        <label class="large">Adresse de l'atelier (où le livreur prend le colis)
+          <input name="adresseAtelier" required maxlength="255" [value]="p?.adresseAtelier ?? ''" />
+        </label>
         <label class="large">Description <textarea name="description" maxlength="2000" [value]="p?.description ?? ''"></textarea></label>
         <div class="large">
           <button class="principal">{{ p ? 'Enregistrer' : 'Ajouter' }}</button>
@@ -110,6 +113,7 @@ export class MesProduits {
       description: d['description'],
       prix: Number(d['prix']),
       categorieId: Number(d['categorieId']),
+      adresseAtelier: d['adresseAtelier'].trim() || undefined,
       // on garde les images suivantes, le formulaire ne modifie que la premiere
       images: [d['image'], ...(p?.images.slice(1) ?? [])].filter(Boolean),
     };

@@ -72,10 +72,10 @@ export class PanierService {
     this.executer(requete, () => this.charger());
   }
 
-  commander(adresseLivraison: string, methodePaiement: string) {
+  commander(adresseLivraison: string, methodePaiement: string, destinataireNom: string, destinataireTelephone: string) {
     this.envoi.set(true); // un double clic ne doit pas envoyer deux commandes
     const requete = this.http
-      .post('/commandes', { adresseLivraison, methodePaiement })
+      .post('/commandes', { adresseLivraison, methodePaiement, destinataireNom, destinataireTelephone })
       .pipe(finalize(() => this.envoi.set(false)));
     this.executer(requete, () => {
       this.ouvert.set(false);
@@ -123,13 +123,17 @@ export class PanierService {
           <div class="rangee"><span>Total</span><strong>{{ panier.total() | number: '1.3-3' }} DT</strong></div>
           <input aria-label="Adresse de livraison" placeholder="Adresse de livraison"
                  [value]="adresse()" (input)="adresse.set($any($event.target).value)" />
+          <input aria-label="Nom du destinataire" placeholder="Nom du destinataire" maxlength="150"
+                 [value]="nom()" (input)="nom.set($any($event.target).value)" />
+          <input type="tel" aria-label="Téléphone du destinataire" placeholder="Téléphone (8 chiffres ou plus)" maxlength="20"
+                 [value]="telephone()" (input)="telephone.set($any($event.target).value)" />
           <select #methode aria-label="Moyen de paiement">
             <option value="CARTE_BANCAIRE">Carte bancaire</option>
             <option value="E_DINAR">E-dinar</option>
             <option value="VIREMENT">Virement bancaire</option>
           </select>
-          <button type="button" class="principal" [disabled]="!adresse().trim() || panier.envoi()"
-                  (click)="panier.commander(adresse(), methode.value)">Valider la commande</button>
+          <button type="button" class="principal" [disabled]="!complet() || panier.envoi()"
+                  (click)="panier.commander(adresse(), methode.value, nom().trim(), telephone().trim())">Valider la commande</button>
         }
       </aside>
     }
@@ -138,4 +142,10 @@ export class PanierService {
 export class PanierLateral {
   protected readonly panier = inject(PanierService);
   protected readonly adresse = signal('');
+  protected readonly nom = signal('');
+  protected readonly telephone = signal('');
+  // même format de téléphone que le service Commandes
+  protected readonly complet = computed(
+    () => !!this.adresse().trim() && !!this.nom().trim() && /^[0-9+ ]{8,20}$/.test(this.telephone().trim()),
+  );
 }

@@ -20,7 +20,7 @@ export const appConfig: ApplicationConfig = {
       initOptions: { onLoad: 'check-sso', pkceMethod: 'S256' }
     }),
     // le jeton n'est ajoute qu'aux appels vers la gateway
-    { provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG, useValue: [{ urlPattern: /^\/(catalogue|paniers|commandes|paiements|factures|simulation)(\/|\?|$)/ }] },
+    { provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG, useValue: [{ urlPattern: /^\/(catalogue|paniers|commandes|paiements|factures|simulation|api\/livraisons)(\/|\?|$)/ }] },
     provideHttpClient(withInterceptors([includeBearerTokenInterceptor, authInterceptor]))
   ]
 };
