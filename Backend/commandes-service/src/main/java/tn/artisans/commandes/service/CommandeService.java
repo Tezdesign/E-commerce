@@ -28,6 +28,8 @@ public class CommandeService {
         Commande c = new Commande();
         c.setClientId(clientId);
         c.setAdresseLivraison(demande.adresseLivraison());
+        c.setDestinataireNom(demande.destinataireNom());
+        c.setDestinataireTelephone(demande.destinataireTelephone());
         BigDecimal total = BigDecimal.ZERO;
         // Tout vérifier avant de réserver : sinon un refus à la 2e ligne laisserait la 1re réservée
         // ponytail: deux clients sur le dernier article au même instant passent encore ce contrôle ;
@@ -39,6 +41,9 @@ public class CommandeService {
         for (LigneCommande l : panier.getLignes()) {
             var produit = catalogue.consulter(l.getProduitId());
             catalogue.reserver(l.getProduitId(), l.getQuantite());
+            // ponytail: une seule collecte par commande, le premier atelier connu ; une livraison
+            // par artisan si les commandes mélangées deviennent courantes
+            if (c.getAdresseCollecte() == null) c.setAdresseCollecte(produit.adresseAtelier());
             c.getLignes().add(new LigneCommande(null, produit.id(), produit.nom(), produit.prix(), l.getQuantite()));
             total = total.add(produit.prix().multiply(BigDecimal.valueOf(l.getQuantite())));
         }
@@ -82,6 +87,8 @@ public class CommandeService {
         Commande c = detail(clientId, id);
         if (c.getStatut() == StatutCommande.LIVREE || c.getStatut() == StatutCommande.ANNULEE)
             throw new ErreurMetier(HttpStatus.CONFLICT, "Commande non annulable");
+        if (Boolean.TRUE.equals(c.getColisCollecte()))
+            throw new ErreurMetier(HttpStatus.CONFLICT, "Colis déjà collecté : la commande ne peut plus être annulée");
         c.setStatut(StatutCommande.ANNULEE);
         c = commandes.save(c);
         evenements.publier("commande.annulee", c);

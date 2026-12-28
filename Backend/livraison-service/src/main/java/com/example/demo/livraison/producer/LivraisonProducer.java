@@ -36,6 +36,14 @@ public class LivraisonProducer {
 
     // I-5 : événement JSON { eventId, occurredAt, commandeId }
     public void publierLivraisonTerminee(Long commandeId) {
+        publier(RabbitMQConfig.LIVRAISON_TERMINEE_KEY, commandeId);
+    }
+
+    public void publierColisCollecte(Long commandeId) {
+        publier(RabbitMQConfig.LIVRAISON_COLLECTEE_KEY, commandeId);
+    }
+
+    private void publier(String cle, Long commandeId) {
         String json = String.format("{\"eventId\":\"%s\",\"occurredAt\":\"%s\",\"commandeId\":%d}",
                 UUID.randomUUID(), Instant.now(), commandeId);
         Message message = MessageBuilder.withBody(json.getBytes(StandardCharsets.UTF_8))
@@ -43,11 +51,10 @@ public class LivraisonProducer {
                 .setDeliveryMode(MessageDeliveryMode.PERSISTENT)
                 .build();
         try {
-            rabbitTemplate.send(RabbitMQConfig.LIVRAISONS_EXCHANGE,
-                    RabbitMQConfig.LIVRAISON_TERMINEE_KEY, message);
-            log.info("Événement livraison.terminee publié : {}", json);
+            rabbitTemplate.send(RabbitMQConfig.LIVRAISONS_EXCHANGE, cle, message);
+            log.info("Événement {} publié : {}", cle, json);
         } catch (AmqpException e) {
-            log.error("Échec de publication livraison.terminee (événement perdu) : {}", json, e);
+            log.error("Échec de publication {} (événement perdu) : {}", cle, json, e);
         }
     }
 }

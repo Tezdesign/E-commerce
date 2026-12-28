@@ -5,7 +5,50 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7174d1cd-c07f-401e-b83d-92511acfe3d3" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/.dockerignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/.gitattributes" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/mvnw" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/mvnw.cmd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/Domain/Livraison.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/Domain/Livreur.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/Domain/StatutLivraison.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/Domain/StatutLivreur.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/Domain/StatutTournee.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/Domain/Tournee.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/ECommerceArtisansApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/common/exception/ConflictException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/common/exception/GlobalExceptionHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/common/exception/ResourceNotFoundException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/config/RabbitMQConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/config/SecurityConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/controller/LivraisonController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/controller/LivreureController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/controller/TourneeController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/health/LivraisonHealthIndicator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/producer/LivraisonProducer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/repository/LivraisonRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/repository/LivreurRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/repository/TourneeRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/service/InterfaceTourneeService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/service/impl/LivraisonServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/service/impl/LivreureServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/service/impl/TourneeServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/service/interfaceLivreson.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/java/com/example/demo/livraison/service/interfaceLivreurService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/main/resources/application.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Backend/livraison-service/src/test/java/com/example/demo/livraison/ECommerceArtisansApplicationTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Frontend/.dockerignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Frontend/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Frontend/nginx.conf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/api-gateway/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/api-gateway/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/keycloak/tunicraft-realm.json" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/keycloak/tunicraft-realm.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -163,7 +206,7 @@
       <workItem from="1798106301382" duration="10677000" />
       <workItem from="1798228571606" duration="6139000" />
       <workItem from="1798308299485" duration="12038000" />
-      <workItem from="1798449156962" duration="2577000" />
+      <workItem from="1798449156962" duration="2889000" />
     </task>
     <servers />
   </component>

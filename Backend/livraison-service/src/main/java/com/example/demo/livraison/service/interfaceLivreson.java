@@ -30,4 +30,13 @@ public interface interfaceLivreson {
 	    void delete(Long id);
 	    
 	    Livraison update(Long id, Livraison livraison);
-	}
+
+    /** Commande payée : crée la livraison « à affecter ». Sans effet si elle existe déjà. */
+    void creerDepuisCommande(Long commandeId, String clientId, String adresseLivraison,
+                             String destinataireNom, String destinataireTelephone, String adresseCollecte);
+
+    void annulerDepuisCommande(Long commandeId);
+
+    /** La livraison de cette commande, seulement pour le client qui l'a passée. */
+    Livraison pourLeClient(Long commandeId, String clientId);
+}

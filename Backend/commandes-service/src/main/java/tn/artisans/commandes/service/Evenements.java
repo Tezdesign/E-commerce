@@ -21,19 +21,23 @@ public class Evenements {
     private static final String ECHANGE = "commandes.events";
     private static final String ECHANGE_LIVRAISONS = "livraisons.events";
     private static final String FILE = "commandes.livraison-terminee";
+    private static final String FILE_COLLECTE = "commandes.colis-collecte";
     private final RabbitTemplate rabbit;
     private final CommandeRepository commandes;
 
     public record Ligne(Long produitId, int quantite, BigDecimal prixUnitaire) {}
     public record Evenement(String eventId, String occurredAt, Long commandeId, String clientId,
-                            BigDecimal montant, String adresseLivraison, List<Ligne> lignes) {}
+                            BigDecimal montant, String adresseLivraison, List<Ligne> lignes,
+                            String destinataireNom, String destinataireTelephone,
+                            String adresseCollecte) {}
 
     public void publier(String cle, Commande c) {
         var lignes = c.getLignes().stream()
             .map(l -> new Ligne(l.getProduitId(), l.getQuantite(), l.getPrixUnitaire()))
             .toList();
         var evenement = new Evenement(UUID.randomUUID().toString(), Instant.now().toString(),
-            c.getId(), c.getClientId(), c.getMontantTotal(), c.getAdresseLivraison(), lignes);
+            c.getId(), c.getClientId(), c.getMontantTotal(), c.getAdresseLivraison(), lignes,
+            c.getDestinataireNom(), c.getDestinataireTelephone(), c.getAdresseCollecte());
         try {
             rabbit.convertAndSend(ECHANGE, cle, evenement);
         } catch (AmqpException e) {
@@ -50,6 +54,21 @@ public class Evenements {
         });
     }
 
+    @RabbitListener(queues = FILE_COLLECTE)
+    public void colisCollecte(Map<String, Object> message) {
+        Long id = ((Number) message.get("commandeId")).longValue();
+        commandes.findById(id).ifPresent(c -> {
+            if (c.getStatut() == StatutCommande.ANNULEE)
+                log.warn("Colis collecté pour la commande {} déjà annulée", id);
+            c.setColisCollecte(true);
+            commandes.save(c);
+        });
+    }
+
+    @Bean static Queue fileCollecte() { return new Queue(FILE_COLLECTE, true); }
+    @Bean static Binding liaisonCollecte() {
+        return BindingBuilder.bind(fileCollecte()).to(echangeLivraisons()).with("livraison.collectee");
+    }
     @Bean static TopicExchange echangeCommandes() { return new TopicExchange(ECHANGE); }
     @Bean static TopicExchange echangeLivraisons() { return new TopicExchange(ECHANGE_LIVRAISONS); }
     @Bean static Queue fileLivraison() { return new Queue(FILE, true); }

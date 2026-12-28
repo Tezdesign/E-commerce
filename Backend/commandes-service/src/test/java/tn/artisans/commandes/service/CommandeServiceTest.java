@@ -7,6 +7,7 @@ import tn.artisans.commandes.repository.CommandeRepository;
 import tn.artisans.commandes.dto.ValidationPanier;
 import tn.artisans.commandes.model.*;
 import java.math.BigDecimal;
+import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -23,13 +24,32 @@ class CommandeServiceTest {
         panier.getLignes().add(new LigneCommande(null, 1L, "Jarre", BigDecimal.TEN, 1));
         panier.getLignes().add(new LigneCommande(null, 2L, "Couffin", BigDecimal.TEN, 1));
         when(paniers.actif("client")).thenReturn(panier);
-        when(catalogue.consulter(1L)).thenReturn(new Produit(1L, "Jarre", BigDecimal.TEN, 5));
-        when(catalogue.consulter(2L)).thenReturn(new Produit(2L, "Couffin", BigDecimal.TEN, 0));
+        when(catalogue.consulter(1L)).thenReturn(new Produit(1L, "Jarre", BigDecimal.TEN, 5, null));
+        when(catalogue.consulter(2L)).thenReturn(new Produit(2L, "Couffin", BigDecimal.TEN, 0, null));
         var service = new CommandeService(null, null, paniers, catalogue, null, null, null);
 
-        assertThrows(ErreurMetier.class, () -> service.valider("client", new ValidationPanier("Tunis", "CARTE")));
+        assertThrows(ErreurMetier.class, () -> service.valider("client", new ValidationPanier("Tunis", "CARTE", null, null)));
 
         verify(catalogue, never()).reserver(anyLong(), anyInt());
+    }
+
+    @Test
+    void annulationRefuseeQuandLeColisEstCollecte() {
+        var commandes = mock(CommandeRepository.class);
+        var c = new Commande();
+        c.setId(5L);
+        c.setClientId("client");
+        c.setStatut(StatutCommande.PAYEE);
+        when(commandes.findById(5L)).thenReturn(Optional.of(c));
+        var evenements = mock(Evenements.class);
+        var service = new CommandeService(commandes, null, null, null, null, null, evenements);
+        var collecte = new Evenements(null, commandes);
+
+        collecte.colisCollecte(Map.of("commandeId", 5));
+
+        assertThrows(ErreurMetier.class, () -> service.annuler("client", 5L));
+        assertEquals(StatutCommande.PAYEE, c.getStatut());
+        verify(evenements, never()).publier(anyString(), any());
     }
 
     @Test

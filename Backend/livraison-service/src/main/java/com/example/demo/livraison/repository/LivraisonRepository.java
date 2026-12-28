@@ -14,6 +14,7 @@ import com.example.demo.livraison.Domain.StatutLivraison;
 public interface LivraisonRepository extends JpaRepository<Livraison, Long> {
 
     boolean existsByCommandeId(Long commandeId);
+    Optional<Livraison> findByCommandeId(Long commandeId);
 
     Optional<Livraison> findByCodeSuivi(String codeSuivi);
 

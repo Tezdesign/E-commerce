@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 public interface CatalogueApi {
 
     // Les champs utiles de la réponse : le reste du JSON est ignoré
-    record ProduitDto(Long id, String nom, BigDecimal prix, int quantiteDisponible) {}
+    record ProduitDto(Long id, String nom, BigDecimal prix, int quantiteDisponible, String adresseAtelier) {}
     record OperationStock(String operation, int quantite) {}
 
     @GetMapping("/produits/{id}")

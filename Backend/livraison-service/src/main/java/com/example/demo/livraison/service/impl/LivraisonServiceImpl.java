@@ -20,12 +20,15 @@ import com.example.demo.livraison.service.interfaceLivreson;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class LivraisonServiceImpl implements interfaceLivreson{
 
 	private static final int MAX_TENTATIVES = 3;
     private static final SecureRandom RANDOM = new SecureRandom();
+    private static final String A_COMPLETER = "À compléter";
 
     private final LivraisonRepository repository;
     private final TourneeRepository tourneeRepository;
@@ -70,8 +73,7 @@ public class LivraisonServiceImpl implements interfaceLivreson{
         livraison.setDateCollecte(null);
         livraison.setDateLivraison(null);
         livraison.setDateCreation(LocalDateTime.now());
-        livraison.setCodeSuivi("LIV-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase());
-        livraison.setCodeConfirmation(String.format("%06d", RANDOM.nextInt(1_000_000)));
+        genererCodes(livraison);
         Livraison saved = repository.save(livraison);
         notifier(saved, "affectée à la tournée " + tourneeId);
         return saved;
@@ -104,6 +106,7 @@ public class LivraisonServiceImpl implements interfaceLivreson{
         livraison.setDateCollecte(LocalDateTime.now());
         Livraison saved = repository.save(livraison);
         notifier(saved, "colis collecté");
+        producer.publierColisCollecte(saved.getCommandeId());   // Commandes bloque alors l'annulation
         return saved;
     }
 
@@ -170,6 +173,55 @@ public class LivraisonServiceImpl implements interfaceLivreson{
 
     // ---------- helpers ----------
     // Publie un message texte dans RabbitMQ après l'enregistrement en base (atelier RabbitMQ)
+    @Override
+    public void creerDepuisCommande(Long commandeId, String clientId, String adresseLivraison,
+                                    String destinataireNom, String destinataireTelephone, String adresseCollecte) {
+        if (repository.existsByCommandeId(commandeId)) {
+            return;
+        }
+        Livraison livraison = new Livraison();
+        livraison.setCommandeId(commandeId);
+        livraison.setClientId(clientId);
+        // Vide si le produit n'a pas d'adresse d'atelier : l'admin la complète
+        livraison.setAdresseCollecte(ouACompleter(adresseCollecte));
+        livraison.setAdresseLivraison(ouACompleter(adresseLivraison));
+        livraison.setDestinataireNom(ouACompleter(destinataireNom));
+        livraison.setDestinataireTelephone(ouACompleter(destinataireTelephone));
+        livraison.setStatut(StatutLivraison.A_AFFECTER);
+        livraison.setDateCreation(LocalDateTime.now());
+        genererCodes(livraison);
+        notifier(repository.save(livraison), "créée, à affecter");
+    }
+
+    @Override
+    public void annulerDepuisCommande(Long commandeId) {
+        repository.findByCommandeId(commandeId).ifPresent(livraison -> {
+            if (livraison.getStatut() == StatutLivraison.A_AFFECTER
+                    || livraison.getStatut() == StatutLivraison.AFFECTEE) {
+                annuler(livraison.getId());
+            } else if (livraison.getStatut() != StatutLivraison.ANNULEE) {
+                // Commandes bloque l'annulation après la collecte : reste le cas des deux gestes simultanés
+                log.warn("Commande {} annulée alors que la livraison est {}", commandeId, livraison.getStatut());
+            }
+        });
+    }
+
+    @Override
+    public Livraison pourLeClient(Long commandeId, String clientId) {
+        return repository.findByCommandeId(commandeId)
+                .filter(l -> clientId.equals(l.getClientId()))
+                .orElseThrow(() -> new ResourceNotFoundException("Aucune livraison pour la commande " + commandeId));
+    }
+
+    private void genererCodes(Livraison livraison) {
+        livraison.setCodeSuivi("LIV-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase());
+        livraison.setCodeConfirmation(String.format("%06d", RANDOM.nextInt(1_000_000)));
+    }
+
+    private static String ouACompleter(String valeur) {
+        return valeur == null || valeur.isBlank() ? A_COMPLETER : valeur;
+    }
+
     private void notifier(Livraison livraison, String evenement) {
         producer.envoyerNotification("Livraison " + livraison.getCodeSuivi()
                 + " (commande " + livraison.getCommandeId() + ") : " + evenement);

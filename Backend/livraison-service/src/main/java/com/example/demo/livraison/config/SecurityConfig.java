@@ -39,6 +39,8 @@ public class SecurityConfig {
                 // Documentation Swagger
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
 
+                // Le client ne lit que le code de sa propre commande (vérifié dans le service)
+                .requestMatchers(HttpMethod.GET, "/api/livraisons/commande/*/code").hasRole("CLIENT")
                 // Lecture : noms et téléphones des clients, réservés au livreur et à l'admin
                 .requestMatchers(HttpMethod.GET, "/api/**").hasAnyRole("LIVREUR", "ADMIN")
 

@@ -44,8 +44,10 @@ public class ProduitService {
 
 	public ProduitReponse creer(NouveauProduit demande, String artisanId) {
 		Categorie categorie = categorie(demande.categorieId());
-		Produit produit = produits.save(new Produit(demande.nom(), demande.description(), demande.prix(),
-				demande.images(), categorie, artisanId));
+		Produit nouveau = new Produit(demande.nom(), demande.description(), demande.prix(),
+				demande.images(), categorie, artisanId);
+		nouveau.situer(demande.adresseAtelier());
+		Produit produit = produits.save(nouveau);
 		stocks.save(new Stock(produit.getId(), demande.quantiteInitiale(), demande.seuilAlerte()));
 		annoncer(produit, true);
 		return reponse(produit, demande.quantiteInitiale());
@@ -89,6 +91,7 @@ public class ProduitService {
 		exigerProprietaire(produit, appelant);
 		produit.modifier(demande.nom(), demande.description(), demande.prix(), demande.images(),
 				categorie(demande.categorieId()), demande.statut());
+		produit.situer(demande.adresseAtelier());
 		annoncer(produit, false);
 		return reponse(produit, stocks.findByProduitId(id).map(Stock::getQuantiteDisponible).orElse(0));
 	}
@@ -184,6 +187,6 @@ public class ProduitService {
 	private static ProduitReponse reponse(Produit p, int quantite, Integer seuilAlerte) {
 		return new ProduitReponse(p.getId(), p.getNom(), p.getDescription(), p.getPrix(), java.util.List.copyOf(p.getImages()),
 				p.getCategorie().getId(), p.getCategorie().getNom(), p.getArtisanId(), p.getStatut(), quantite,
-				p.getDateCreation(), p.getDateModification(), seuilAlerte);
+				p.getDateCreation(), p.getDateModification(), seuilAlerte, p.getAdresseAtelier());
 	}
 }

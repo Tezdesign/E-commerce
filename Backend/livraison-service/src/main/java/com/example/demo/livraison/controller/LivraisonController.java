@@ -1,6 +1,7 @@
 
 package com.example.demo.livraison.controller;
 
+import org.springframework.security.core.Authentication;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -34,6 +35,15 @@ public class LivraisonController {
     public Livraison get(@PathVariable Long id) {
         return service.findById(id);
     }
+
+    /** Pour « Mes commandes » : le client donne ce code au livreur à la réception. */
+    @GetMapping("/commande/{commandeId}/code")
+    public CodeLivraison code(@PathVariable Long commandeId, Authentication authentication) {
+        Livraison l = service.pourLeClient(commandeId, authentication.getName());
+        return new CodeLivraison(l.getStatut(), l.getCodeSuivi(), l.getCodeConfirmation());
+    }
+
+    public record CodeLivraison(StatutLivraison statut, String codeSuivi, String codeConfirmation) {}
 
     @GetMapping("/suivi/{codeSuivi}")
     public Livraison suivi(@PathVariable String codeSuivi) {

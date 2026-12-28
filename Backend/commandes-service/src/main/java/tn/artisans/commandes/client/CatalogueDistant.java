@@ -15,7 +15,7 @@ public class CatalogueDistant implements CatalogueClient {
     public Produit consulter(Long id) {
         try {
             var p = api.produit(id);
-            return new Produit(p.id(), p.nom(), p.prix(), p.quantiteDisponible());
+            return new Produit(p.id(), p.nom(), p.prix(), p.quantiteDisponible(), p.adresseAtelier());
         } catch (FeignException e) {
             throw erreur(e);
         }

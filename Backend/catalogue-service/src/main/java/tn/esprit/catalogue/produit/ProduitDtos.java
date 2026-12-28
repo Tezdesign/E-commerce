@@ -19,7 +19,8 @@ public final class ProduitDtos {
 			@NotNull Long categorieId,
 			List<String> images,
 			@PositiveOrZero int quantiteInitiale,
-			@PositiveOrZero int seuilAlerte) {
+			@PositiveOrZero int seuilAlerte,
+			@Size(max = 255) String adresseAtelier) {
 	}
 
 	// remplacement complet ; le stock se modifie avec PATCH /produits/{id}/stock
@@ -29,13 +30,15 @@ public final class ProduitDtos {
 			@NotNull @Positive @Digits(integer = 7, fraction = 3) BigDecimal prix,
 			@NotNull Long categorieId,
 			List<String> images,
-			@NotNull Produit.Statut statut) {
+			@NotNull Produit.Statut statut,
+			@Size(max = 255) String adresseAtelier) {
 	}
 
 	public record ProduitReponse(Long id, String nom, String description, BigDecimal prix, List<String> images,
 			Long categorieId, String categorieNom, String artisanId, Produit.Statut statut,
 			int quantiteDisponible, Instant dateCreation, Instant dateModification,
-			Integer seuilAlerte) { // renseigne seulement pour l'artisan (mes-produits)
+			Integer seuilAlerte, // renseigne seulement pour l'artisan (mes-produits)
+			String adresseAtelier) {
 	}
 
 	public enum Operation { AJUSTER, RESERVER }

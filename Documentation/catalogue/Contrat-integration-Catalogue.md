@@ -18,6 +18,7 @@ Références : E3 (I-1, I-7, I-8, I-9) et fiche de conception du Catalogue.
 ## I-1 : Commandes appelle le Catalogue
 
 `GET /produits/{id}` → 200 (dont `prix`, `quantiteDisponible`), 404 si inexistant ou retiré.
+La réponse porte aussi `adresseAtelier` (facultative, publique, `null` sur les anciens produits) : Commandes la reprend comme adresse de collecte. En `POST`/`PUT /produits`, un champ absent conserve l'adresse connue.
 
 `PATCH /produits/{id}/stock` avec `{ "operation": "RESERVER", "quantite": 2 }`
 → 200 `{ "produitId", "quantiteDisponible" }`, 400 quantité ≤ 0, 404, 409 stock insuffisant.

@@ -40,6 +40,11 @@ public class Livraison {
     @Column(name = "commande_id", nullable = false, unique = true)
     private Long commandeId;
 
+    // Propriétaire de la commande (identifiant Keycloak) : lui seul voit son code de confirmation
+    @JsonIgnore
+    @Column(name = "client_id")
+    private String clientId;
+
     @NotBlank(message = "L'adresse de collecte est obligatoire")
     @Size(max = 255)
     @Column(name = "adresse_collecte", nullable = false)

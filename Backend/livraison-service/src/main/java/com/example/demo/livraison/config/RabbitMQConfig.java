@@ -1,5 +1,7 @@
 package com.example.demo.livraison.config;
 
+import org.springframework.amqp.core.BindingBuilder;
+import org.springframework.amqp.core.Declarables;
 import org.springframework.amqp.core.Queue;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,6 +16,19 @@ public class RabbitMQConfig {
     // Événements métier destinés au service intelligence (I-5)
     public static final String LIVRAISONS_EXCHANGE = "livraisons.events";
     public static final String LIVRAISON_TERMINEE_KEY = "livraison.terminee";
+    public static final String LIVRAISON_COLLECTEE_KEY = "livraison.collectee";
+
+    // Événements de Commandes : une seule file, pour que "payée" soit traitée avant "annulée"
+    public static final String COMMANDES_QUEUE = "livraison.commandes";
+
+    @Bean
+    public Declarables liaisonsCommandes() {
+        TopicExchange commandes = new TopicExchange("commandes.events");
+        Queue file = new Queue(COMMANDES_QUEUE, true);
+        return new Declarables(commandes, file,
+                BindingBuilder.bind(file).to(commandes).with("commande.payee"),
+                BindingBuilder.bind(file).to(commandes).with("commande.annulee"));
+    }
 
     @Bean
     public TopicExchange livraisonsExchange() {

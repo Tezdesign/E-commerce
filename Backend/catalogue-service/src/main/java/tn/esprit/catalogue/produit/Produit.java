@@ -37,6 +37,10 @@ public class Produit {
 	@Column(nullable = false)
 	private String artisanId;
 
+	// où le livreur va chercher le colis ; vide sur les produits créés avant ce champ
+	@Column(length = 255)
+	private String adresseAtelier;
+
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)
 	private Statut statut = Statut.ACTIF;
@@ -67,6 +71,11 @@ public class Produit {
 		dateModification = Instant.now();
 	}
 
+	// absente de la demande : on garde l'adresse connue (le formulaire actuel ne l'envoie pas)
+	public void situer(String adresseAtelier) {
+		if (adresseAtelier != null) this.adresseAtelier = adresseAtelier;
+	}
+
 	public void masquer() {
 		statut = Statut.MASQUE;
 		dateModification = Instant.now();
@@ -79,6 +88,8 @@ public class Produit {
 	public List<String> getImages() { return images; }
 	public Categorie getCategorie() { return categorie; }
 	public String getArtisanId() { return artisanId; }
+	public String getAdresseAtelier() { return adresseAtelier; }
+
 	public Statut getStatut() { return statut; }
 	public Instant getDateCreation() { return dateCreation; }
 	public Instant getDateModification() { return dateModification; }
