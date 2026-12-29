@@ -16,6 +16,9 @@ public enum TypeNotification {
     LIVRAISON_LIVREE,
     LIVRAISON_ECHEC,
     LIVRAISON_ANNULEE,
+    // Publiés par Livraison, destinés au livreur
+    LIVREUR_COLIS_AFFECTE,
+    LIVREUR_COLIS_ANNULE,
     // Publié par le service intelligence (commun-service)
     SUGGESTION_PRETE,
     // Publié par le Catalogue (I-9), destiné à l'artisan

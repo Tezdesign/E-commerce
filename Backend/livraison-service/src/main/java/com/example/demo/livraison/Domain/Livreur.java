@@ -47,7 +47,23 @@ public class Livreur {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private StatutLivreur statut ;
+    // identifiant de connexion (Keycloak) du livreur : lui seul, ou un admin, change sa disponibilité
+    @Size(max = 100)
+    @Column(length = 100)
+    private String compte;
+    // identifiant Keycloak de ce compte (destinataire des notifications), retenu à la première connexion
+    @JsonIgnore
+    @Column(name = "compte_id", length = 64)
+    private String compteId;
     @JsonIgnore
     @OneToMany(mappedBy = "livreur")
     private List<Tournee> tournees = new ArrayList<>();
+
+    public void setCompte(String compte) {
+        String nouveau = compte == null || compte.isBlank() ? null : compte.strip();
+        if (nouveau == null || !nouveau.equalsIgnoreCase(this.compte)) {
+            compteId = null; // autre compte sur cette fiche : on oublie l'ancien
+        }
+        this.compte = nouveau;
+    }
 }

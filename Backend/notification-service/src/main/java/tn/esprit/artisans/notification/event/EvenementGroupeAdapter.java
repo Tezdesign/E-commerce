@@ -19,6 +19,7 @@ public class EvenementGroupeAdapter {
     private static final Map<String, TypeNotification> TYPES = Map.of(
             "commande.payee", TypeNotification.COMMANDE_PAYEE,
             "commande.annulee", TypeNotification.COMMANDE_ANNULEE,
+            "livraison.demarree", TypeNotification.LIVRAISON_EN_COURS,
             "livraison.terminee", TypeNotification.LIVRAISON_LIVREE,
             "suggestion.prete", TypeNotification.SUGGESTION_PRETE,
             "stock.bas", TypeNotification.STOCK_BAS);
@@ -79,7 +80,8 @@ public class EvenementGroupeAdapter {
         }
         if (e.codeSuivi() != null) {
             v.put("codeSuivi", e.codeSuivi());
-        } else if (type == TypeNotification.LIVRAISON_LIVREE && e.commandeId() != null) {
+        } else if ((type == TypeNotification.LIVRAISON_LIVREE || type == TypeNotification.LIVRAISON_EN_COURS)
+                && e.commandeId() != null) {
             // "Votre colis {{codeSuivi}} a été livré" -> "Votre colis de la commande n°154 a été livré"
             v.put("codeSuivi", "de la commande n°" + e.commandeId());
         }

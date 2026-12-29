@@ -73,6 +73,18 @@ class EvenementGroupeTest {
     }
 
     @Test
+    void departDuColisPrevientLeClient() {
+        commandePayee(9003);
+        recevoir("livraison.demarree", """
+                {"eventId":"g-route","occurredAt":"2026-12-25T11:00:00Z","commandeId":9003}
+                """);
+
+        assertThat(recues()).extracting(Notification::getTitre).containsExactly("Paiement confirmé", "Colis en route");
+        assertThat(recues()).extracting(Notification::getContenu)
+                .contains("Votre colis de la commande n°9003 est en cours de livraison.");
+    }
+
+    @Test
     void commandeAnnuleeSansClientIdRetrouveLeClient() {
         commandePayee(9002);
         recevoir("commande.annulee", "{\"eventId\":\"g-annulee\",\"commandeId\":9002,\"lignes\":[]}");

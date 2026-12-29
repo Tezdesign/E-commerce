@@ -1,18 +1,23 @@
 package com.example.demo.livraison;
 
 import com.example.demo.livraison.Domain.Livraison;
+import com.example.demo.livraison.Domain.Livreur;
 import com.example.demo.livraison.Domain.StatutLivraison;
+import com.example.demo.livraison.Domain.StatutTournee;
+import com.example.demo.livraison.Domain.Tournee;
 import com.example.demo.livraison.common.exception.ResourceNotFoundException;
 import com.example.demo.livraison.producer.LivraisonProducer;
 import com.example.demo.livraison.repository.LivraisonRepository;
 import com.example.demo.livraison.service.impl.LivraisonServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 /** Liaison avec Commandes : création, annulation, collecte, code réservé au client. */
@@ -67,6 +72,31 @@ class LivraisonCommandesTest {
         enregistree(StatutLivraison.AFFECTEE);
         service.collecter(1L);
         verify(producer).publierColisCollecte(7L);
+    }
+
+    @Test
+    void leLivreurEstPrevenuDeLAnnulationDeSonColis() {
+        Livreur livreur = new Livreur();
+        livreur.setCompte("livreur");
+        ReflectionTestUtils.setField(livreur, "compteId", "id-livreur");
+        Tournee tournee = new Tournee();
+        tournee.setLivreur(livreur);
+        Livraison colis = enregistree(StatutLivraison.AFFECTEE);
+        colis.setTournee(tournee);
+        service.annulerDepuisCommande(7L);
+        verify(producer).prevenirLivreur(eq("LIVREUR_COLIS_ANNULE"), eq("id-livreur"), eq(7L), any());
+
+        livreur.setCompte("autre"); // la fiche change de compte : l'ancien identifiant est oublié
+        assertNull(livreur.getCompteId());
+    }
+
+    @Test
+    void leDepartDuColisEstAnnonce() {
+        Tournee tournee = new Tournee();
+        tournee.setStatut(StatutTournee.EN_COURS);
+        enregistree(StatutLivraison.COLLECTEE).setTournee(tournee);
+        service.demarrer(1L);
+        verify(producer).publierLivraisonDemarree(7L);
     }
 
     @Test

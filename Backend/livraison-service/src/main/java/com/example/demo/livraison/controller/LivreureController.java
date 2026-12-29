@@ -4,6 +4,7 @@ package com.example.demo.livraison.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.*;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 
 import com.example.demo.livraison.Domain.Livreur;
@@ -40,7 +41,9 @@ public class LivreureController {
     }
 
     @PatchMapping("/{id}/disponibilite")
-    public Livreur changerStatut(@PathVariable Long id, @RequestParam StatutLivreur statut) {
+    public Livreur changerStatut(@PathVariable Long id, @RequestParam StatutLivreur statut,
+                                 JwtAuthenticationToken jeton) {
+        DroitsLivreur.verifier(jeton, service.findById(id));
         return service.changerStatut(id, statut);
     }
 

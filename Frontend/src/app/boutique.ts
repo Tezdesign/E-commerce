@@ -15,8 +15,7 @@ import { PanierService } from './panier';
     <h1>Boutique</h1>
     <div class="filtres">
       <input #saisie type="search" placeholder="Chercher un produit" aria-label="Chercher un produit"
-             (keyup.enter)="chercher(saisie.value)" (search)="chercher(saisie.value)" />
-      <button type="button" (click)="chercher(saisie.value)">Chercher</button>
+             (input)="saisir(saisie.value)" />
     </div>
     <div class="filtres">
       <button type="button" [class.actif]="categorieId() === null" (click)="filtrer(null)">Tout</button>
@@ -122,9 +121,15 @@ export class Boutique {
   private readonly client = !!inject(Keycloak).hasRealmRole('CLIENT');
   protected readonly pourVous = httpResource<ProduitResume[]>(() => (this.client ? '/commun/recommandations/moi' : undefined));
 
-  protected chercher(texte: string) {
-    this.q.set(texte.trim());
-    this.page.set(0);
+  private attente?: ReturnType<typeof setTimeout>;
+
+  // recherche pendant la frappe : une seule requête, 300 ms après la dernière touche
+  protected saisir(texte: string) {
+    clearTimeout(this.attente);
+    this.attente = setTimeout(() => {
+      this.q.set(texte.trim());
+      this.page.set(0);
+    }, 300);
   }
 
   protected filtrer(id: number | null) {

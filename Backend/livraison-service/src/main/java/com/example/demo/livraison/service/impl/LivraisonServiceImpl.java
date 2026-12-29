@@ -76,6 +76,7 @@ public class LivraisonServiceImpl implements interfaceLivreson{
         genererCodes(livraison);
         Livraison saved = repository.save(livraison);
         notifier(saved, "affectée à la tournée " + tourneeId);
+        prevenirLivreur(saved, "LIVREUR_COLIS_AFFECTE");
         return saved;
     }
     @Override
@@ -94,6 +95,7 @@ public class LivraisonServiceImpl implements interfaceLivreson{
         livraison.setStatut(StatutLivraison.AFFECTEE);
         Livraison saved = repository.save(livraison);
         notifier(saved, "affectée à la tournée " + tourneeId);
+        prevenirLivreur(saved, "LIVREUR_COLIS_AFFECTE");
         return saved;
     }
 
@@ -121,6 +123,7 @@ public class LivraisonServiceImpl implements interfaceLivreson{
         livraison.setStatut(StatutLivraison.EN_COURS);
         Livraison saved = repository.save(livraison);
         notifier(saved, "en cours de livraison");
+        producer.publierLivraisonDemarree(saved.getCommandeId());
         return saved;
     }
 
@@ -168,6 +171,7 @@ public class LivraisonServiceImpl implements interfaceLivreson{
         livraison.setStatut(StatutLivraison.ANNULEE);
         Livraison saved = repository.save(livraison);
         notifier(saved, "annulée");
+        prevenirLivreur(saved, "LIVREUR_COLIS_ANNULE");
         return saved;
     }
 
@@ -220,6 +224,15 @@ public class LivraisonServiceImpl implements interfaceLivreson{
 
     private static String ouACompleter(String valeur) {
         return valeur == null || valeur.isBlank() ? A_COMPLETER : valeur;
+    }
+
+    // seulement si le colis est dans la tournée d'un livreur qui s'est déjà connecté
+    private void prevenirLivreur(Livraison livraison, String type) {
+        Tournee tournee = livraison.getTournee();
+        if (tournee != null && tournee.getLivreur() != null && tournee.getLivreur().getCompteId() != null) {
+            producer.prevenirLivreur(type, tournee.getLivreur().getCompteId(),
+                    livraison.getCommandeId(), livraison.getCodeSuivi());
+        }
     }
 
     private void notifier(Livraison livraison, String evenement) {

@@ -7,13 +7,13 @@ import Keycloak from 'keycloak-js';
 import { PageLivraison } from './page';
 
 describe('PageLivraison', () => {
-  it('ne montre au livreur que les gestes de terrain', async () => {
+  it('ne montre au livreur que les gestes de terrain, sur ses livraisons', async () => {
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
         { provide: ActivatedRoute, useValue: { snapshot: { data: { key: 'livraisons' } } } },
-        { provide: Keycloak, useValue: { hasRealmRole: (r: string) => r === 'LIVREUR' } },
+        { provide: Keycloak, useValue: { hasRealmRole: (r: string) => r === 'LIVREUR', tokenParsed: { preferred_username: 'livreur' } } },
       ],
     });
     const fixture = TestBed.createComponent(PageLivraison);
@@ -21,7 +21,8 @@ describe('PageLivraison', () => {
       .expectOne('/api/livraisons')
       .flush([
         { id: 1, statut: 'A_AFFECTER' },
-        { id: 2, statut: 'AFFECTEE' },
+        { id: 2, statut: 'AFFECTEE', tournee: { livreur: { compte: 'Livreur' } } },
+        { id: 3, statut: 'AFFECTEE', tournee: { livreur: { compte: 'autre' } } },
       ]);
     fixture.detectChanges();
 

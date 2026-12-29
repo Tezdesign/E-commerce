@@ -43,6 +43,23 @@ class EvenementContratTest {
         assertThat(evt.dateEvenement()).isNotNull();
     }
 
+    /** Alerte du livreur, telle que Livraison l'écrit (LivraisonProducer.prevenirLivreur). */
+    @Test
+    void lAlerteLivreurDeLivraisonEstLue() {
+        String json = "{\"evenementId\":\"e-1\",\"type\":\"LIVREUR_COLIS_AFFECTE\",\"destinataireIds\":[\"sub-livreur\"],"
+                + "\"commandeId\":33,\"donnees\":{\"codeSuivi\":\"LIV-1\"},\"dateEvenement\":\"2026-12-29T12:00:00.123456Z\"}";
+        MessageProperties props = new MessageProperties();
+        props.setContentType(MessageProperties.CONTENT_TYPE_JSON);
+        props.setInferredArgumentType(EvenementMetier.class);
+
+        EvenementMetier evt = (EvenementMetier) new RabbitMQConfig().jsonMessageConverter()
+                .fromMessage(new Message(json.getBytes(StandardCharsets.UTF_8), props));
+
+        assertThat(evt.type()).isEqualTo(TypeNotification.LIVREUR_COLIS_AFFECTE);
+        assertThat(evt.destinataireIds()).containsExactly("sub-livreur");
+        assertThat(evt.commandeId()).isEqualTo(33L);
+    }
+
     @Test
     void unMessageInvalideNEstPasReessaye() {
         assertThat(RabbitMQConfig.doitReessayer(new RuntimeException("listener",

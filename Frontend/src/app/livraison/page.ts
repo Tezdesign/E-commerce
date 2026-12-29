@@ -26,6 +26,7 @@ export class PageLivraison {
   protected readonly key: string = inject(ActivatedRoute).snapshot.data['key'];
   protected readonly res = RESOURCES[this.key];
   protected readonly admin = inject(Keycloak).hasRealmRole('ADMIN');
+  private readonly compte = String(inject(Keycloak).tokenParsed?.['preferred_username'] ?? '').toLowerCase();
   protected readonly rows = signal<Row[]>([]);
   protected readonly erreur = signal('');
   protected readonly chargement = signal(true);
@@ -56,7 +57,10 @@ export class PageLivraison {
   }
 
   protected actions(r: Row) {
-    return this.res.actions.filter((a) => a.when.includes(r['statut']) && (!a.admin || this.admin));
+    // un livreur n'agit que sur sa fiche, ses tournées et ses livraisons (le service le vérifie aussi)
+    const proprietaire = r['compte'] ?? r['livreur']?.compte ?? r['tournee']?.livreur?.compte;
+    const aMoi = !!proprietaire && String(proprietaire).toLowerCase() === this.compte;
+    return this.res.actions.filter((a) => a.when.includes(r['statut']) && (this.admin || (!a.admin && aMoi)));
   }
 
   protected modifier(row?: Row) {

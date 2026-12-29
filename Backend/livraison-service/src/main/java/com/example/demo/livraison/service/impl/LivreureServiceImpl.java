@@ -9,6 +9,7 @@ import com.example.demo.livraison.Domain.StatutLivreur;
 import com.example.demo.livraison.common.exception.ConflictException;
 import com.example.demo.livraison.common.exception.ResourceNotFoundException;
 import com.example.demo.livraison.repository.LivreurRepository;
+import com.example.demo.livraison.repository.TourneeRepository;
 import com.example.demo.livraison.service.interfaceLivreurService;
 
 import jakarta.transaction.Transactional;
@@ -18,6 +19,7 @@ import lombok.RequiredArgsConstructor;
 public class LivreureServiceImpl implements interfaceLivreurService{
 	
 	 private final LivreurRepository repository ;
+	 private final TourneeRepository tourneeRepository ;
 	 
 	@Override
 	@Transactional
@@ -54,6 +56,7 @@ public class LivreureServiceImpl implements interfaceLivreurService{
         livreur.setTelephone(data.getTelephone());
         livreur.setVehicule(data.getVehicule());
         livreur.setZones(data.getZones());
+        livreur.setCompte(data.getCompte());
         return repository.save(livreur);
     }
 		  
@@ -70,7 +73,11 @@ public class LivreureServiceImpl implements interfaceLivreurService{
 	@Override
 	public void delete(Long id) {
 		// TODO Auto-generated method stub
-	       repository.delete(getOrThrow(id));
+	       Livreur livreur = getOrThrow(id);
+	       if (!tourneeRepository.findByLivreurId(id).isEmpty()) {
+	           throw new ConflictException("Ce livreur a des tournées : mettez-le plutôt hors service");
+	       }
+	       repository.delete(livreur);
 	    }
     private Livreur getOrThrow(Long id) {
         return repository.findById(id)

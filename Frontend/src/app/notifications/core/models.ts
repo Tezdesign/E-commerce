@@ -10,6 +10,8 @@ export type TypeNotification =
   | 'LIVRAISON_LIVREE'
   | 'LIVRAISON_ECHEC'
   | 'LIVRAISON_ANNULEE'
+  | 'LIVREUR_COLIS_AFFECTE'
+  | 'LIVREUR_COLIS_ANNULE'
   | 'SUGGESTION_PRETE'
   | 'STOCK_BAS';
 
@@ -82,6 +84,8 @@ export const TYPES: Record<TypeNotification, { libelle: string; icone: string; f
   LIVRAISON_LIVREE: { libelle: 'Colis livré', icone: '✅', famille: 'livraison' },
   LIVRAISON_ECHEC: { libelle: 'Livraison échouée', icone: '⚠', famille: 'alerte' },
   LIVRAISON_ANNULEE: { libelle: 'Livraison annulée', icone: '✖', famille: 'alerte' },
+  LIVREUR_COLIS_AFFECTE: { libelle: 'Colis à livrer', icone: '📦', famille: 'livraison' },
+  LIVREUR_COLIS_ANNULE: { libelle: 'Colis retiré', icone: '✖', famille: 'alerte' },
   SUGGESTION_PRETE: { libelle: 'Suggestion de produits', icone: '💡', famille: 'suggestion' },
   STOCK_BAS: { libelle: 'Stock bas', icone: '📉', famille: 'alerte' },
 };

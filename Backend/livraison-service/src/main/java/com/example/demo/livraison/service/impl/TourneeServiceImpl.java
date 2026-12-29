@@ -6,12 +6,15 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.example.demo.livraison.Domain.Livraison;
 import com.example.demo.livraison.Domain.Livreur;
+import com.example.demo.livraison.Domain.StatutLivraison;
 import com.example.demo.livraison.Domain.StatutLivreur;
 import com.example.demo.livraison.Domain.StatutTournee;
 import com.example.demo.livraison.Domain.Tournee;
 import com.example.demo.livraison.common.exception.ConflictException;
 import com.example.demo.livraison.common.exception.ResourceNotFoundException;
+import com.example.demo.livraison.repository.LivraisonRepository;
 import com.example.demo.livraison.repository.LivreurRepository;
 import com.example.demo.livraison.repository.TourneeRepository;
 import com.example.demo.livraison.service.InterfaceTourneeService;
@@ -26,6 +29,7 @@ public class TourneeServiceImpl implements InterfaceTourneeService {
 
     private final TourneeRepository repository;
     private final LivreurRepository livreurRepository;
+    private final LivraisonRepository livraisonRepository;
 
     @Override
     public List<Tournee> findAll(Long livreurId, StatutTournee statut) {
@@ -148,6 +152,22 @@ public class TourneeServiceImpl implements InterfaceTourneeService {
             throw new ConflictException(
                 "Seule une tournée planifiée peut être supprimée"
             );
+        }
+
+        if (livraisonRepository.existsByTourneeIdAndStatutIn(id, List.of(StatutLivraison.COLLECTEE,
+                StatutLivraison.EN_COURS, StatutLivraison.LIVREE, StatutLivraison.ECHEC))) {
+            throw new ConflictException(
+                "Des colis de cette tournée sont déjà collectés : elle ne peut pas être supprimée"
+            );
+        }
+
+        // les colis restants quittent la tournée et attendent une nouvelle affectation
+        for (Livraison livraison : livraisonRepository.findByTourneeId(id)) {
+            livraison.setTourneeId(null);
+            livraison.setTournee(null);
+            if (livraison.getStatut() == StatutLivraison.AFFECTEE) {
+                livraison.setStatut(StatutLivraison.A_AFFECTER);
+            }
         }
 
         repository.delete(tournee);

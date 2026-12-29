@@ -2,6 +2,7 @@
 package com.example.demo.livraison.controller;
 
 import org.springframework.security.core.Authentication;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -68,26 +69,36 @@ public class LivraisonController {
     }
 
     @PostMapping("/{id}/collecter")
-    public Livraison collecter(@PathVariable Long id) {
+    public Livraison collecter(@PathVariable Long id, JwtAuthenticationToken jeton) {
+        verifierLivreur(id, jeton);
         return service.collecter(id);
     }
 
     @PostMapping("/{id}/demarrer")
-    public Livraison demarrer(@PathVariable Long id) {
+    public Livraison demarrer(@PathVariable Long id, JwtAuthenticationToken jeton) {
+        verifierLivreur(id, jeton);
         return service.demarrer(id);
     }
 
     @PostMapping("/{id}/confirmer")
     public Livraison confirmer(
             @PathVariable Long id,
-            @RequestParam String code) {
+            @RequestParam String code, JwtAuthenticationToken jeton) {
 
+        verifierLivreur(id, jeton);
         return service.confirmer(id, code);
     }
 
     @PostMapping("/{id}/echec")
-    public Livraison echec(@PathVariable Long id) {
+    public Livraison echec(@PathVariable Long id, JwtAuthenticationToken jeton) {
+        verifierLivreur(id, jeton);
         return service.signalerEchec(id);
+    }
+
+    // une livraison est à un livreur par sa tournée ; sans tournée, elle n'est à personne
+    private void verifierLivreur(Long id, JwtAuthenticationToken jeton) {
+        var tournee = service.findById(id).getTournee();
+        DroitsLivreur.verifier(jeton, tournee == null ? null : tournee.getLivreur());
     }
 
     @PostMapping("/{id}/annuler")

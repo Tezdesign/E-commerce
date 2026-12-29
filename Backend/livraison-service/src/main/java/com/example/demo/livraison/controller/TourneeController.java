@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 
 import com.example.demo.livraison.Domain.StatutTournee;
@@ -63,8 +64,9 @@ public class TourneeController {
 
     @PostMapping("/{id}/demarrer")
     public ResponseEntity<Tournee> demarrer(
-            @PathVariable Long id) {
+            @PathVariable Long id, JwtAuthenticationToken jeton) {
 
+        DroitsLivreur.verifier(jeton, tourneeService.findById(id).getLivreur());
         return ResponseEntity.ok(
                 tourneeService.demarrer(id)
         );
@@ -73,8 +75,9 @@ public class TourneeController {
    
     @PostMapping("/{id}/terminer")
     public ResponseEntity<Tournee> terminer(
-            @PathVariable Long id) {
+            @PathVariable Long id, JwtAuthenticationToken jeton) {
 
+        DroitsLivreur.verifier(jeton, tourneeService.findById(id).getLivreur());
         return ResponseEntity.ok(
                 tourneeService.terminer(id)
         );

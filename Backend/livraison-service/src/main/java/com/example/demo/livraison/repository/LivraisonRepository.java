@@ -20,6 +20,8 @@ public interface LivraisonRepository extends JpaRepository<Livraison, Long> {
 
     boolean existsByTourneeId(Long tourneeId);
 
+    java.util.List<Livraison> findByTourneeId(Long tourneeId);
+
     boolean existsByTourneeIdAndStatutIn(Long tourneeId, Collection<StatutLivraison> statuts);
 
     @Query("""
@@ -32,4 +34,7 @@ public interface LivraisonRepository extends JpaRepository<Livraison, Long> {
     	List<Livraison> rechercher(@Param("statut") StatutLivraison statut,
     	                           @Param("tourneeId") Long tourneeId,
     	                           @Param("livreurId") Long livreurId);
+
+    // colis affectés à ce compte et pas encore collectés
+    List<Livraison> findByStatutAndTourneeLivreurCompteId(StatutLivraison statut, String compteId);
 }

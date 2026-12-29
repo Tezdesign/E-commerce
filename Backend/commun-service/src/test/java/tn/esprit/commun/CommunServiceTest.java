@@ -76,6 +76,12 @@ class CommunServiceTest {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.page.totalElements").value(1))
 				.andExpect(jsonPath("$.content[0].produitId").value(2));
+		// mot incomplet et accent en trop trouvent quand même ; un caractère spécial ne casse rien
+		mvc.perform(get("/recherche/produits").param("q", "CUÎ").param("prixMax", "50"))
+				.andExpect(jsonPath("$.content[0].produitId").value(2));
+		mvc.perform(get("/recherche/produits").param("q", "cuir("))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.page.totalElements").value(0));
 		mvc.perform(get("/recherche/produits").param("size", "3"))
 				.andExpect(jsonPath("$.page.totalElements").value(4))
 				.andExpect(jsonPath("$.content.length()").value(3));

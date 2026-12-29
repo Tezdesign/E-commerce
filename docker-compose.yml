@@ -5,7 +5,7 @@
 # Application : http://localhost:4200      Eureka   : http://localhost:8761
 # Keycloak    : http://localhost:8089      RabbitMQ : http://localhost:15673 (guest / guest)
 #
-# Arrêtez d'abord les services lancés à la main et le Keycloak de Backend/keycloak : mêmes ports.
+# Arrêtez d'abord les services lancés à la main, le Keycloak de Backend/keycloak et le MongoDB de Commun : mêmes ports.
 # Développement seulement : mots de passe en clair.
 name: tunicraft
 
@@ -71,6 +71,16 @@ services:
       # Garde les comptes créés : les commandes sont liées à leur identifiant
       - keycloak-data:/opt/keycloak/data
 
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 30
+
   eureka-server:
     build: ./Backend/eureka-server
     restart: unless-stopped
@@ -134,9 +144,45 @@ services:
       <<: *java-env
       SPRING_PROFILES_ACTIVE: integration
       MYSQL_HOST: mysql
+      MYSQL_PASSWORD: root
       KEYCLOAK_URL: http://keycloak:8080
       KEYCLOAK_ISSUER_URL: http://localhost:8089
     depends_on: *apres-base
+
+  livraison-service:
+    build: ./Backend/livraison-service
+    restart: unless-stopped
+    environment:
+      <<: *java-env
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/livraison_db?createDatabaseIfNotExist=true&serverTimezone=UTC
+    depends_on: *apres-base
+
+  avis-service:
+    build: ./Backend/avis-service
+    restart: unless-stopped
+    environment:
+      <<: *java-env
+      SPRING_PROFILES_ACTIVE: integration
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      # Avis demande un jeton à Keycloak avant d'interroger Commandes
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_ISSUER_URL: http://localhost:8089
+    depends_on: *apres-base
+
+  commun-service:
+    build:
+      context: ./Backend/commun-service
+      # même raison que Catalogue : le .jar est construit dans Docker
+      dockerfile: ../commandes-service/Dockerfile
+    restart: unless-stopped
+    environment:
+      <<: *java-env
+      MONGO_URL: mongodb://mongo:27017/commundb
+    depends_on:
+      mongo: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+      eureka-server: { condition: service_started }
 
   front:
     build: ./Frontend
@@ -150,3 +196,4 @@ volumes:
   mysql-data:
   rabbitmq-data:
   keycloak-data:
+  mongo-data:

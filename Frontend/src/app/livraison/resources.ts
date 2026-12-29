@@ -42,8 +42,8 @@ export const RESOURCES: Record<string, Resource> = {
   },
   livreurs: {
     title: 'Livreurs', one: 'livreur', statuses: ['DISPONIBLE', 'EN_TOURNEE', 'HORS_SERVICE'],
-    columns: [['Nom', nom], ['Téléphone', r => r['telephone']], ['Véhicule', r => r['vehicule'] || '—'], ['Zones', r => r['zones'] || '—']],
-    fields: [{ key: 'prenom', label: 'Prénom' }, { key: 'nom', label: 'Nom' }, { key: 'telephone', label: 'Téléphone' }, { key: 'vehicule', label: 'Véhicule', optional: true }, { key: 'zones', label: 'Zones', optional: true }, { key: 'statut', label: 'Statut', type: 'select', options: ['DISPONIBLE', 'EN_TOURNEE', 'HORS_SERVICE'], createOnly: true }],
+    columns: [['Nom', nom], ['Téléphone', r => r['telephone']], ['Véhicule', r => r['vehicule'] || '—'], ['Zones', r => r['zones'] || '—'], ['Compte', r => r['compte'] || '—']],
+    fields: [{ key: 'prenom', label: 'Prénom' }, { key: 'nom', label: 'Nom' }, { key: 'telephone', label: 'Téléphone' }, { key: 'vehicule', label: 'Véhicule', optional: true }, { key: 'zones', label: 'Zones', optional: true }, { key: 'compte', label: 'Compte de connexion', optional: true }, { key: 'statut', label: 'Statut', type: 'select', options: ['DISPONIBLE', 'EN_TOURNEE', 'HORS_SERVICE'], createOnly: true }],
     actions: [dispo('Rendre disponible', 'DISPONIBLE'), dispo('Mettre hors service', 'HORS_SERVICE')],
     createUrl: () => 'livreurs', updateUrl: id => `livreurs/${id}`, deleteUrl: id => `livreurs/${id}`,
   },

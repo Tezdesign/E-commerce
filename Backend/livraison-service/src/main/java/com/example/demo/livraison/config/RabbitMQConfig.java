@@ -16,7 +16,17 @@ public class RabbitMQConfig {
     // Événements métier destinés au service intelligence (I-5)
     public static final String LIVRAISONS_EXCHANGE = "livraisons.events";
     public static final String LIVRAISON_TERMINEE_KEY = "livraison.terminee";
+    public static final String LIVRAISON_DEMARREE_KEY = "livraison.demarree";
     public static final String LIVRAISON_COLLECTEE_KEY = "livraison.collectee";
+
+    // Notifications : message qui nomme son destinataire (clé livraison.*, déjà écoutée)
+    public static final String NOTIFICATIONS_EXCHANGE = "ecommerce.events";
+    public static final String LIVREUR_KEY = "livraison.livreur";
+
+    @Bean
+    public TopicExchange notificationsExchange() {
+        return new TopicExchange(NOTIFICATIONS_EXCHANGE, true, false);
+    }
 
     // Événements de Commandes : une seule file, pour que "payée" soit traitée avant "annulée"
     public static final String COMMANDES_QUEUE = "livraison.commandes";
