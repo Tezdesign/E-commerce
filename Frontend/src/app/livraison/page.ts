@@ -7,7 +7,7 @@ import Keycloak from 'keycloak-js';
 import { Observable } from 'rxjs';
 
 import { messageErreur } from '../catalogue';
-import { Action, Field, RESOURCES, Row } from './resources';
+import { LIBELLES_STATUT, Action, Field, RESOURCES, Row } from './resources';
 
 interface Modale {
   title: string;
@@ -33,6 +33,7 @@ export class PageLivraison {
   // signaux : l'application est sans zone.js, les réponses doivent rafraîchir l'écran
   protected readonly options = signal<Record<string, { id: unknown; label: string }[]>>({});
   protected readonly modale = signal<Modale | null>(null);
+  protected readonly libelles = LIBELLES_STATUT;
   protected statut = '';
   protected recherche = '';
 
@@ -124,7 +125,7 @@ export class PageLivraison {
   private chargerOptions(fields: Field[]) {
     const poser = (key: string, liste: { id: unknown; label: string }[]) => this.options.update((o) => ({ ...o, [key]: liste }));
     for (const f of fields) {
-      if (f.options) poser(f.key, f.options.map((o) => ({ id: o, label: o })));
+      if (f.options) poser(f.key, f.options.map((o) => ({ id: o, label: LIBELLES_STATUT[o] ?? o })));
       if (f.from) {
         this.http.get<Row[]>(`/api/${f.from}`, { params: f.from === 'tournees' ? { statut: 'PLANIFIEE' } : {} }).subscribe({
           next: (r) =>

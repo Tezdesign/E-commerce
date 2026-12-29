@@ -41,7 +41,7 @@ import { Pagination } from './pagination';
       </div>
       <app-pagination [page]="p" (aller)="charger($event)" />
     } @else {
-      <p class="vide">Chargement…</p>
+      <p class="chargement">Chargement…</p>
     }
   `,
 })

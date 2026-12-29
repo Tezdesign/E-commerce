@@ -116,7 +116,7 @@ export class PanierService {
             </span>
           </div>
         } @empty {
-          <p>Votre panier est vide.</p>
+          <p class="vide">Votre panier est vide.</p>
         }
         @if (panier.message()) { <p class="erreur" role="alert">{{ panier.message() }}</p> }
         @if (panier.lignes().length) {

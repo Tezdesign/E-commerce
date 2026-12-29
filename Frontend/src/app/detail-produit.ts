@@ -43,7 +43,7 @@ import { PanierService } from './panier';
       <app-avis-produit [produitId]="id()" />
       <app-produits-similaires [produitId]="id()" />
     } @else {
-      <p>Chargement…</p>
+      <p class="chargement">Chargement…</p>
     }
   `,
 })

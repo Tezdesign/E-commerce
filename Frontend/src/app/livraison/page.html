@@ -6,7 +6,7 @@
   <input type="search" placeholder="Rechercher" aria-label="Rechercher" [(ngModel)]="recherche">
   <select aria-label="Statut" [(ngModel)]="statut" (change)="charger()">
     <option value="">Tous les statuts</option>
-    @for (s of res.statuses; track s) { <option [value]="s">{{ s }}</option> }
+    @for (s of res.statuses; track s) { <option [value]="s">{{ libelles[s] }}</option> }
   </select>
 </div>
 @if (erreur() && !modale()) { <p class="erreur" role="alert">{{ erreur() }}</p> }
@@ -16,7 +16,7 @@
     @for (r of filtrees(); track r['id']) {
       <tr>
         @for (c of res.columns; track c[0]) { <td>{{ c[1](r) }}</td> }
-        <td><span class="badge" [attr.data-s]="r['statut']">{{ r['statut'] }}</span></td>
+        <td><span class="badge" [attr.data-s]="r['statut']">{{ libelles[r['statut']] || r['statut'] }}</span></td>
         <td>
           @for (a of actions(r); track a.label) { <button type="button" (click)="lancer(a, r)">{{ a.label }}</button> }
           @if (admin) {
@@ -26,7 +26,7 @@
         </td>
       </tr>
     } @empty {
-      <tr><td [attr.colspan]="res.columns.length + 2">{{ chargement() ? 'Chargement…' : 'Aucun résultat.' }}</td></tr>
+      <tr><td [attr.colspan]="res.columns.length + 2" [class.chargement]="chargement()">{{ chargement() ? 'Chargement…' : 'Aucun résultat.' }}</td></tr>
     }
   </tbody>
 </table>

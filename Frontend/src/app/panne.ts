@@ -21,7 +21,7 @@ import { messageErreur } from './catalogue';
           <button type="button" class="principal" [disabled]="envoi()" (click)="basculer('retablir')">Rétablir</button>
         }
       } @else {
-        <p>Chargement…</p>
+        <p class="chargement">Chargement…</p>
       }
       <button type="button" (click)="etat.reload()">Actualiser</button>
     </article>

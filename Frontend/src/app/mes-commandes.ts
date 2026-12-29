@@ -3,6 +3,7 @@ import { DecimalPipe } from '@angular/common';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { Component, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { catchError, of, retry, switchMap } from 'rxjs';
 
 import { messageErreur } from './catalogue';
@@ -44,7 +45,7 @@ export class CodeLivraison {
 
 @Component({
   selector: 'app-mes-commandes',
-  imports: [DecimalPipe, CodeLivraison],
+  imports: [DecimalPipe, CodeLivraison, RouterLink],
   template: `
     <h1>Mes commandes</h1>
     @if (erreur()) { <p class="erreur" role="alert">{{ erreur() }}</p> }
@@ -84,10 +85,10 @@ export class CodeLivraison {
           }
         </article>
       } @empty {
-        <p>Vous n’avez pas encore de commande.</p>
+        <p class="vide">Vous n’avez pas encore de commande. <a routerLink="/boutique">Voir la boutique</a></p>
       }
     } @else {
-      <p>Chargement…</p>
+      <p class="chargement">Chargement…</p>
     }
   `,
 })

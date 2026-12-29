@@ -36,6 +36,7 @@ import { PanierService } from './panier';
         @let r = recherche.value();
         <p>{{ r.page.totalElements }} résultat(s) pour « {{ q() }} »</p>
         <app-cartes-resume [produits]="r.content" />
+        @if (!r.content.length) { <p class="vide">Aucun produit ne correspond. Essayez un autre mot ou effacez le champ.</p> }
         @if (r.page.totalPages > 1) {
           <nav class="pages" aria-label="Pagination">
             <button type="button" [disabled]="page() === 0" (click)="page.set(page() - 1)">Précédent</button>
@@ -44,7 +45,7 @@ import { PanierService } from './panier';
           </nav>
         }
       } @else {
-        <p>Recherche…</p>
+        <p class="chargement">Recherche…</p>
       }
     } @else if (produits.error()) {
       <p class="erreur" role="alert">Catalogue indisponible. Vérifiez la gateway et le service.</p>
@@ -72,7 +73,7 @@ import { PanierService } from './panier';
             @if (admin) { <button type="button" (click)="retirer(p)">Retirer</button> }
           </article>
         } @empty {
-          <p>Aucun produit dans cette catégorie.</p>
+          <p class="vide">Aucun produit dans cette catégorie.</p>
         }
       </div>
 
@@ -85,7 +86,7 @@ import { PanierService } from './panier';
         </nav>
       }
     } @else {
-      <p>Chargement…</p>
+      <p class="chargement">Chargement…</p>
     }
 
     @if (!q() && pourVous.hasValue() && pourVous.value().length) {

@@ -93,7 +93,7 @@ import { Signaler } from './signaler';
         </section>
       </div>
     } @else {
-      <p class="vide">Chargement…</p>
+      <p class="chargement">Chargement…</p>
     }
   `,
 })

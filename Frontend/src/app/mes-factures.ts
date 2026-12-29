@@ -50,10 +50,10 @@ interface Facture {
           </tbody>
         </table>
       } @else {
-        <p>Aucune facture pour le moment.</p>
+        <p class="vide">Aucune facture pour le moment.</p>
       }
     } @else {
-      <p>Chargement…</p>
+      <p class="chargement">Chargement…</p>
     }
   `,
 })

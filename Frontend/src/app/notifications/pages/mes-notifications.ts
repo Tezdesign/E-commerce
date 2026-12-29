@@ -42,7 +42,7 @@ type Filtre = 'toutes' | 'non-lues' | 'lues';
     </div>
 
     @if (chargement()) {
-      <p class="vide">Chargement…</p>
+      <p class="chargement">Chargement…</p>
     } @else if (page(); as p) {
       <div class="liste">
         @for (n of p.content; track n.id) {

@@ -87,10 +87,10 @@ export function resteRemboursable(
           <button type="button" [disabled]="page() + 1 >= liste.value().totalPages" (click)="aller(1)">Suivant</button>
         </div>
       } @else {
-        <p>Aucun paiement.</p>
+        <p class="vide">Aucun paiement.</p>
       }
     } @else {
-      <p>Chargement…</p>
+      <p class="chargement">Chargement…</p>
     }
 
     @if (choisie(); as t) {

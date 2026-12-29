@@ -44,7 +44,7 @@ import { Pagination } from './pagination';
               <ul class="liste-signalements">
                 @for (s of ouvert()!.signalements; track s.id) {
                   <li><b>{{ motifs[s.motif] }}</b>{{ s.precisions ? ' : ' + s.precisions : '' }}
-                    ({{ s.statut.toLowerCase() }}, {{ quand(s.date) }})</li>
+                    ({{ s.statut === 'OUVERT' ? 'ouvert' : s.statut === 'ACCEPTE' ? 'accepté' : 'rejeté' }}, {{ quand(s.date) }})</li>
                 } @empty { <li>Aucun signalement.</li> }
               </ul>
             }

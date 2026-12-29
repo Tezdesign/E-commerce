@@ -28,5 +28,9 @@ describe('PageLivraison', () => {
 
     const boutons = [...fixture.nativeElement.querySelectorAll('button')].map((b: any) => b.textContent.trim());
     expect(boutons).toEqual(['Collecter']);
+
+    const badges = [...fixture.nativeElement.querySelectorAll('.badge')].map((b: any) => [b.dataset.s, b.textContent]);
+    // à l'écran en français ; data-s garde le code, qui donne la couleur
+    expect(badges[0]).toEqual(['A_AFFECTER', 'À affecter']);
   });
 });

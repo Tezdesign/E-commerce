@@ -7,6 +7,13 @@ export interface Resource {
   fields: Field[]; actions: Action[];
   createUrl?: (v: Row) => string; updateUrl: (id: number, v: Row) => string; deleteUrl: (id: number) => string;
 }
+// affichage seulement : les valeurs envoyées au service restent les codes
+export const LIBELLES_STATUT: Record<string, string> = {
+  A_AFFECTER: 'À affecter', AFFECTEE: 'Affectée', COLLECTEE: 'Collectée', EN_COURS: 'En cours', LIVREE: 'Livrée',
+  ECHEC: 'Échec', ANNULEE: 'Annulée', PLANIFIEE: 'Planifiée', TERMINEE: 'Terminée',
+  DISPONIBLE: 'Disponible', EN_TOURNEE: 'En tournée', HORS_SERVICE: 'Hors service',
+};
+
 const nom = (l?: Row) => l ? `${l['prenom']} ${l['nom']}` : '—';
 const tournee: Field = { key: 'tourneeId', label: 'Tournée planifiée', type: 'select', from: 'tournees' };
 const livreur: Field = { key: 'livreurId', label: 'Livreur', type: 'select', from: 'livreurs' };

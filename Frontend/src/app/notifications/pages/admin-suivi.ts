@@ -46,7 +46,7 @@ import { dateRelative } from '../shared/format';
                 <td>{{ n.id }}</td>
                 <td>{{ types[n.type].icone }} {{ types[n.type].libelle }}</td>
                 <td class="mono" [title]="n.destinataireId">{{ n.destinataireId.slice(0, 8) }}…</td>
-                <td><span class="statut" [attr.data-statut]="n.statut">{{ n.statut }}</span></td>
+                <td><span class="statut" [attr.data-statut]="n.statut">{{ n.statut === 'ECHEC' ? 'Échec' : n.statut === 'DISPONIBLE' ? 'Disponible' : 'En attente' }}</span></td>
                 <td>{{ n.statut === 'ECHEC' ? n.motifEchec : n.contenu }}</td>
                 <td>{{ quand(n.dateCreation) }}</td>
                 <td>

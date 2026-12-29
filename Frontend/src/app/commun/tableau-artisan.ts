@@ -50,7 +50,7 @@ interface Tableau {
         </tbody>
       </table>
     } @else {
-      <p>Chargement…</p>
+      <p class="chargement">Chargement…</p>
     }
   `,
 })
