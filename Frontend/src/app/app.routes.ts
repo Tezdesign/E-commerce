@@ -15,7 +15,6 @@ import { MesCommandes } from './mes-commandes';
 import { MesFactures } from './mes-factures';
 import { MesProduits } from './mes-produits';
 import { Panne } from './panne';
-import { TableauPaiements } from './tableau-paiements';
 import { Transactions } from './transactions';
 
 // confort seulement : les droits sont verifies par le microservice
@@ -46,7 +45,8 @@ export const routes: Routes = [
   // pas « /factures » ni « /paiements » : ces chemins sont ceux de l'API
   { path: 'mes-factures', component: MesFactures, canActivate: [role('CLIENT', 'ADMIN')], title: 'Factures · TuniCraft' },
   { path: 'transactions', component: Transactions, canActivate: [role('CLIENT', 'ADMIN')], title: 'Paiements · TuniCraft' },
-  { path: 'admin/paiements', component: TableauPaiements, canActivate: [role('ADMIN')], title: 'Tableau de bord des paiements · TuniCraft' },
+  { path: 'tableau-paiements', canActivate: [role('CLIENT', 'ADMIN')], title: 'Tableau de bord des paiements · TuniCraft',
+    loadComponent: () => import('./tableau-paiements').then((m) => m.TableauPaiements) },
   { path: 'admin/panne', component: Panne, canActivate: [role('ADMIN')], title: 'Simulation de panne · TuniCraft' },
   { path: 'tableau-livraisons', component: TableauLivraisons, canActivate: [role('ADMIN', 'LIVREUR')], title: 'Tableau des livraisons · TuniCraft' },
   { path: 'livraisons', component: PageLivraison, data: { key: 'livraisons' }, canActivate: [role('ADMIN', 'LIVREUR')], title: 'Livraisons · TuniCraft' },

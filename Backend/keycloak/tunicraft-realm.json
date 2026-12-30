@@ -164,6 +164,81 @@
       }
     },
     {
+      "id": "22222222-2222-4222-8222-222222222225",
+      "username": "artisan2",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Salma",
+      "lastName": "Mansour",
+      "email": "artisan2@tunicraft.tn",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "artisan123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ARTISAN"
+      ],
+      "clientRoles": {
+        "account": [
+          "view-profile",
+          "manage-account"
+        ]
+      }
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222226",
+      "username": "artisan3",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Hedi",
+      "lastName": "Bouazizi",
+      "email": "artisan3@tunicraft.tn",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "artisan123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ARTISAN"
+      ],
+      "clientRoles": {
+        "account": [
+          "view-profile",
+          "manage-account"
+        ]
+      }
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222227",
+      "username": "artisan4",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Rim",
+      "lastName": "Ferchichi",
+      "email": "artisan4@tunicraft.tn",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "artisan123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ARTISAN"
+      ],
+      "clientRoles": {
+        "account": [
+          "view-profile",
+          "manage-account"
+        ]
+      }
+    },
+    {
       "id": "33333333-3333-4333-8333-333333333333",
       "username": "client",
       "enabled": true,
@@ -171,6 +246,106 @@
       "firstName": "Client",
       "lastName": "Tunis",
       "email": "client@tunicraft.tn",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "client123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CLIENT"
+      ],
+      "clientRoles": {
+        "account": [
+          "view-profile",
+          "manage-account"
+        ]
+      }
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333302",
+      "username": "client2",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Amira",
+      "lastName": "Ben Salah",
+      "email": "client2@tunicraft.tn",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "client123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CLIENT"
+      ],
+      "clientRoles": {
+        "account": [
+          "view-profile",
+          "manage-account"
+        ]
+      }
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333303",
+      "username": "client3",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Youssef",
+      "lastName": "Trabelsi",
+      "email": "client3@tunicraft.tn",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "client123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CLIENT"
+      ],
+      "clientRoles": {
+        "account": [
+          "view-profile",
+          "manage-account"
+        ]
+      }
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333304",
+      "username": "client4",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Nour",
+      "lastName": "Gharbi",
+      "email": "client4@tunicraft.tn",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "client123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CLIENT"
+      ],
+      "clientRoles": {
+        "account": [
+          "view-profile",
+          "manage-account"
+        ]
+      }
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333305",
+      "username": "client5",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Karim",
+      "lastName": "Jlassi",
+      "email": "client5@tunicraft.tn",
       "credentials": [
         {
           "type": "password",

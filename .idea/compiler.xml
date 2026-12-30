@@ -7,19 +7,37 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="api-gateway" />
+        <module name="ECommerceArtisans" />
         <module name="catalogue-service" />
+        <module name="commun-service" />
+        <module name="api-gateway" />
+        <module name="avis-service" />
+        <module name="commandes-service" />
         <module name="eureka-server" />
         <module name="notification-service" />
+      </profile>
+      <profile name="Annotation profile for paiement" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
+        </processorPath>
+        <module name="paiement" />
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="ECommerceArtisans" options="-parameters" />
       <module name="api-gateway" options="-parameters" />
+      <module name="avis-service" options="-parameters" />
       <module name="catalogue-service" options="-parameters" />
+      <module name="commandes-service" options="-parameters" />
+      <module name="commun-service" options="-parameters" />
       <module name="eureka-server" options="-parameters" />
       <module name="notification-service" options="-parameters" />
+      <module name="paiement" options="-parameters" />
     </option>
   </component>
 </project>

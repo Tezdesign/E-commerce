@@ -1,0 +1,185 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>TuniCraft · Identité v2</title>
+<!-- Planche 1536×960, dans l'esprit du design system ShopScroll. Photos (Creative Claw) et police Inter chargées en ligne. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bleu:#0066ff; --bleu-fonce:#004fc6; --bleu-clair:#d9e8fd; --orange:#ff6b00; --nuit:#222; --encre:#1d2433; --gris:#6b7280; --trait:#e8e8e8;
+  --mains:url(https://cdn.creativeclaw.co/u/0ea326e5/images/95528fc0-2dbc-4d5d-83aa-212289a28820.jpg);
+  --objets:url(https://cdn.creativeclaw.co/u/0ea326e5/images/c19884d2-c40c-4c6b-8703-5fee1793ff55.jpg); }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { width:1536px; height:960px; overflow:hidden; background:#e9edf3; color:var(--encre); font:13px/1.4 Inter,system-ui,sans-serif; padding:24px; -webkit-font-smoothing:antialiased;
+  display:grid; grid-template-columns:1fr 1fr 360px 360px; grid-template-rows:repeat(3,1fr); gap:12px; }
+section { position:relative; overflow:hidden; border-radius:16px; background:#fff; }
+h6 { position:absolute; top:14px; left:18px; z-index:2; font:600 9px/1 Inter,system-ui; letter-spacing:.18em; text-transform:uppercase; opacity:.5; }
+svg.i { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.abs { position:absolute; }
+.rang { display:flex; align-items:center; gap:8px; }
+
+/* couleurs */
+.pastille { height:100%; border-radius:10px; padding:8px 9px; display:flex; flex-direction:column; justify-content:flex-end; font-size:10px; color:#fff; }
+.pastille b { font-size:12px; }
+
+/* boutons et puces */
+.bt { padding:9px 0; width:142px; text-align:center; border-radius:8px; font-weight:600; font-size:13px; border:1px solid transparent; }
+.plein { background:var(--bleu); color:#fff; } .doux { background:var(--bleu-clair); color:var(--bleu-fonce); }
+.contour { border-color:var(--bleu); color:var(--bleu); } .inactif { background:#bfd9ff; color:#fff; }
+.statut { padding:6px 14px; border-radius:8px; font-weight:700; }
+.chip { padding:6px 13px; border-radius:99px; border:1px solid var(--trait); font-size:11px; font-weight:500; white-space:nowrap; }
+.chip.on { background:var(--bleu); border-color:var(--bleu); color:#fff; }
+
+/* écrans */
+.ecran { grid-row:1 / -1; border-radius:30px; display:flex; flex-direction:column; }
+.statusbar { display:flex; justify-content:space-between; padding:12px 26px 8px; font-weight:700; font-size:13px; }
+.tete { background:var(--nuit); color:#fff; padding:0 16px 16px; }
+.cherche { display:flex; align-items:center; gap:8px; background:#fff; color:var(--gris); border-radius:10px; padding:9px 12px; margin-top:12px; }
+.banniere { margin-top:12px; height:132px; border-radius:10px; padding:14px 16px; color:#fff; background:linear-gradient(90deg,#000b 30%,#0001),var(--mains) center/cover; }
+.cartes { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:0 16px; }
+.img { position:relative; height:128px; border-radius:10px; overflow:hidden; background:var(--objets) 27% 3%/1400% auto; }
+.img i { position:absolute; inset:0; background:var(--objets) var(--x) 50%/auto 130%; -webkit-mask-image:linear-gradient(90deg,#0000 var(--a,3%),#000 var(--b,10%),#000 var(--c,88%),#0000 var(--d,93%)); }
+.plus { position:absolute; right:7px; bottom:7px; width:28px; height:28px; border-radius:50%; background:var(--bleu); color:#fff; font:500 20px/26px Inter; text-align:center; }
+.promo { position:absolute; left:7px; top:7px; background:var(--orange); color:#fff; font-weight:700; font-size:10px; padding:2px 7px; border-radius:6px; }
+.av { width:18px; height:18px; border-radius:50%; color:#fff; font-size:9px; font-weight:700; display:grid; place-items:center; background:var(--orange); flex:none; }
+.carte .rang { gap:5px; font-size:11px; margin-top:7px; }
+.carte p { font-weight:600; font-size:12px; margin-top:4px; }
+.carte b { font-size:14px; }
+.carte s { color:#9aa0a6; font-size:11px; }
+.note { margin-left:auto; color:var(--gris); }
+.note i { color:var(--orange); font-style:normal; }
+.onglets { margin-top:auto; display:flex; justify-content:space-around; padding:10px 0 22px; border-top:1px solid var(--trait); color:#8e8e93; font-size:10px; }
+.onglets div { display:flex; flex-direction:column; align-items:center; gap:3px; }
+.onglets .on { color:var(--bleu); font-weight:600; }
+</style>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="logo" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M16.6 94V57.5A36 36 0 1 1 83.4 57.5V94ZM31 30H69V43H56.5V78H43.5V43H31Z"/></symbol>
+  <symbol id="loupe" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="cloche" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"/></symbol>
+  <symbol id="panier" viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h10l2-8H6M9 20h.01M17 20h.01"/></symbol>
+  <symbol id="sac" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 10V6a3 3 0 0 1 6 0v4"/></symbol>
+  <symbol id="recu" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol>
+  <symbol id="profil" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="retour" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+</svg>
+
+<!-- logo -->
+<section style="background:var(--nuit);color:#fff;display:flex;align-items:center;justify-content:center;gap:12px">
+  <h6>Logo</h6>
+  <svg width="70" height="70" style="color:var(--bleu)"><use href="#logo"/></svg>
+  <span style="font-weight:800;font-size:40px;letter-spacing:-.035em">TuniCraft</span>
+</section>
+
+<!-- couleurs -->
+<section>
+  <h6>Couleurs</h6>
+  <div class="abs" style="inset:36px 14px 14px;display:grid;grid-template-rows:1.5fr 1fr;gap:8px">
+    <div style="display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr;gap:8px">
+      <div class="pastille" style="background:var(--bleu)"><b>Action</b>#0066FF</div>
+      <div class="pastille" style="background:var(--orange)"><b>Promo</b>#FF6B00</div>
+      <div class="pastille" style="background:var(--nuit)"><b>Nuit</b>#222222</div>
+      <div class="pastille" style="background:#fff;color:var(--encre);border:1px solid var(--trait)"><b>Blanc</b>#FFFFFF</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px">
+      <div class="pastille" style="background:#d9e8fd;color:var(--encre)">50</div>
+      <div class="pastille" style="background:#bfd9ff;color:var(--encre)">100</div>
+      <div class="pastille" style="background:#80b3ff">200</div>
+      <div class="pastille" style="background:#408cff">300</div>
+      <div class="pastille" style="background:#004fc6">500</div>
+      <div class="pastille" style="background:#00388c">600</div>
+    </div>
+  </div>
+</section>
+
+<!-- écran accueil -->
+<section class="ecran">
+  <div class="tete">
+    <div class="statusbar" style="padding-inline:10px"><span>9:41</span><svg width="44" height="13" fill="currentColor"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><rect x="23" y="1" width="19" height="11" rx="3"/><rect x="42.5" y="4.5" width="1.5" height="4"/></svg></div>
+    <div class="rang" style="margin-top:8px">
+      <svg width="28" height="28" style="color:var(--bleu)"><use href="#logo"/></svg>
+      <b style="font-size:18px;letter-spacing:-.02em;margin-right:auto">TuniCraft</b>
+      <svg class="i"><use href="#cloche"/></svg><svg class="i"><use href="#panier"/></svg>
+    </div>
+    <div class="cherche"><svg class="i"><use href="#loupe"/></svg>Rechercher un produit</div>
+    <div class="banniere"><div style="font-size:9px;font-weight:700;letter-spacing:.1em">1 – 31 OCTOBRE</div><div style="font-weight:800;font-size:19px;margin-top:4px">Fait main<br>en Tunisie</div>
+      <div style="display:inline-block;margin-top:8px;background:#fff;color:var(--bleu);font-weight:700;font-size:10px;padding:4px 11px;border-radius:99px">Découvrir</div></div>
+  </div>
+  <div class="rang" style="padding:14px 16px;gap:6px"><span class="chip on">Tout</span><span class="chip">Poterie</span><span class="chip">Tissage</span><span class="chip">Bois</span><span class="chip">Alfa</span></div>
+  <div class="rang" style="padding:0 16px 10px;justify-content:space-between"><b style="font-size:15px">Nouveautés</b><span style="color:var(--bleu);font-weight:600;font-size:11px">Voir tout ›</span></div>
+  <div class="cartes">
+    <div class="carte"><div class="img" style="--x:-7px"><i></i><span class="promo">−20 %</span><span class="plus">+</span></div>
+      <div class="rang"><span class="av">N</span>Atelier Nabeul<span class="note"><i>★</i> 4,8</span></div><p>Bol en céramique</p><b>38 TND</b> <s>48</s></div>
+    <div class="carte"><div class="img" style="--x:-127px"><i></i><span class="plus">+</span></div>
+      <div class="rang"><span class="av" style="background:#004fc6">K</span>Alfa Kasserine<span class="note"><i>★</i> 4,6</span></div><p>Panier en alfa</p><b>54 TND</b></div>
+    <div class="carte"><div class="img" style="--x:-245px;--a:8%;--b:20%;--c:68%;--d:77%"><i></i><span class="plus">+</span></div>
+      <div class="rang"><span class="av" style="background:var(--nuit)">S</span>Bois de Sfax<span class="note"><i>★</i> 4,9</span></div><p>Cuillère en olivier</p><b>16 TND</b></div>
+    <div class="carte"><div class="img" style="--x:-355px;--a:0%;--b:4%;--c:96%;--d:100%"><i></i><span class="plus">+</span></div>
+      <div class="rang"><span class="av" style="background:#7d00fa">G</span>Tissage Gafsa<span class="note"><i>★</i> 4,7</span></div><p>Fouta tissée</p><b>45 TND</b></div>
+  </div>
+  <div class="onglets">
+    <div class="on"><svg class="i"><use href="#sac"/></svg>Accueil</div><div><svg class="i"><use href="#loupe"/></svg>Découvrir</div>
+    <div><svg class="i"><use href="#recu"/></svg>Commandes</div><div><svg class="i"><use href="#profil"/></svg>Profil</div>
+  </div>
+</section>
+
+<!-- écran produit -->
+<section class="ecran">
+  <div style="height:390px;flex:none;background:var(--objets) 0 50%/auto 100%;background-position:-8px 50%;position:relative">
+    <div class="statusbar"><span>9:41</span><svg width="44" height="13" fill="currentColor"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><rect x="23" y="1" width="19" height="11" rx="3"/><rect x="42.5" y="4.5" width="1.5" height="4"/></svg></div>
+    <div class="abs" style="left:16px;top:46px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center"><svg class="i"><use href="#retour"/></svg></div>
+  </div>
+  <div style="padding:16px">
+    <div class="rang" style="justify-content:space-between"><b style="font-size:28px">38 TND</b><b style="color:#16a34a;font-size:15px">En stock</b></div>
+    <div class="rang" style="margin-top:12px"><span class="av" style="width:26px;height:26px">N</span><b style="font-weight:600">Atelier Nabeul</b><span class="note"><i>★</i> 4,8 · 126 avis</span></div>
+    <div style="color:var(--bleu);font-weight:700;font-size:18px;line-height:1.35;margin-top:12px">Bol en céramique peint à la main</div>
+    <p style="margin-top:8px;font-size:13px;line-height:1.6;color:#3c3c43">Tourné et décoré à Nabeul. Motif bleu traditionnel, émail sans plomb, diamètre 18 cm.</p>
+    <div class="rang" style="justify-content:space-between;margin-top:18px;padding-top:16px;border-top:1px solid var(--trait)"><b style="font-weight:600">Quantité</b><span class="rang" style="gap:18px;font-size:17px;font-weight:700"><span style="color:#aaa">−</span>1<span>+</span></span></div>
+    <div class="rang" style="margin-top:16px;gap:10px"><div class="bt contour" style="width:100%">Ajouter au panier</div><div class="bt plein" style="width:100%">Acheter</div></div>
+  </div>
+  <div class="onglets">
+    <div class="on"><svg class="i"><use href="#sac"/></svg>Accueil</div><div><svg class="i"><use href="#loupe"/></svg>Découvrir</div>
+    <div><svg class="i"><use href="#recu"/></svg>Commandes</div><div><svg class="i"><use href="#profil"/></svg>Profil</div>
+  </div>
+</section>
+
+<!-- typographie -->
+<section>
+  <h6>Typographie</h6>
+  <div class="abs" style="left:28px;top:46px;font-weight:800;font-size:128px;line-height:1.1;letter-spacing:-.05em;color:var(--bleu)">Aa</div>
+  <div class="abs" style="left:218px;top:60px"><b style="font-size:22px">Inter</b>
+    <div style="margin-top:12px;font-weight:800;font-size:18px">Titre 800</div>
+    <div style="font-weight:600;font-size:15px;margin-top:5px">Sous-titre 600</div>
+    <div style="margin-top:5px;color:var(--gris)">Texte courant 400</div>
+    <div style="margin-top:12px;font-variant-numeric:tabular-nums;letter-spacing:.06em">0123456789 TND</div></div>
+</section>
+
+<!-- composants -->
+<section>
+  <h6>Composants</h6>
+  <div class="abs" style="left:20px;right:20px;top:42px;display:grid;grid-template-columns:142px 142px;gap:10px;justify-content:center">
+    <div class="bt plein">Commander</div><div class="bt doux">Ajouter au panier</div>
+    <div class="bt contour">Suivre</div><div class="bt inactif">Indisponible</div>
+  </div>
+  <div class="abs rang" style="left:0;right:0;top:146px;justify-content:center">
+    <span class="statut" style="background:#e6fff2;color:#0a9d52">Livrée</span>
+    <span class="statut" style="background:#ffedbf;color:#a36f00">En cours</span>
+    <span class="statut" style="background:#ffd5d5;color:#c20000">Annulée</span>
+  </div>
+  <div class="abs rang" style="left:0;right:0;top:196px;justify-content:center;gap:6px"><span class="chip on">Tout</span><span class="chip">Poterie</span><span class="chip">Tissage</span><span class="chip">Bois</span></div>
+  <div class="abs rang" style="left:0;right:0;top:240px;justify-content:center;gap:28px">
+    <svg class="i"><use href="#loupe"/></svg><svg class="i"><use href="#cloche"/></svg><svg class="i"><use href="#panier"/></svg><svg class="i"><use href="#sac"/></svg><svg class="i"><use href="#recu"/></svg><svg class="i"><use href="#profil"/></svg>
+  </div>
+</section>
+
+<!-- image -->
+<section style="background:linear-gradient(#0009,#0000 25%),var(--mains) center/cover;color:#fff"><h6 style="opacity:.95">Image · la main, la lumière, la matière</h6></section>
+
+<!-- icône et notification -->
+<section style="background:var(--bleu);color:#fff">
+  <h6 style="opacity:.8">Application</h6>
+  <div class="abs" style="left:50%;top:44px;margin-left:-55px;width:110px;height:110px;border-radius:26px;background:#fff;box-shadow:0 14px 30px #0004;display:grid;place-items:center">
+    <svg width="82" height="82" style="color:var(--bleu)"><use href="#logo"/></svg></div>
+  <div class="abs rang" style="left:24px;right:24px;bottom:28px;gap:12px;padding:14px;border-radius:16px;background:#fff;color:var(--encre);box-shadow:0 12px 26px #0003">
+    <svg width="36" height="36" style="color:var(--bleu);flex:none"><use href="#logo"/></svg>
+    <div><b>Votre commande est en route</b><br><span style="color:var(--gris)">Le livreur arrive aujourd'hui.</span></div>
+  </div>
+</section>

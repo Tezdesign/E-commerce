@@ -13,7 +13,8 @@ export type TypeNotification =
   | 'LIVREUR_COLIS_AFFECTE'
   | 'LIVREUR_COLIS_ANNULE'
   | 'SUGGESTION_PRETE'
-  | 'STOCK_BAS';
+  | 'STOCK_BAS'
+  | 'PRODUIT_RETIRE';
 
 export type StatutNotification = 'EN_ATTENTE' | 'DISPONIBLE' | 'ECHEC';
 
@@ -88,6 +89,7 @@ export const TYPES: Record<TypeNotification, { libelle: string; icone: string; f
   LIVREUR_COLIS_ANNULE: { libelle: 'Colis retiré', icone: '✖', famille: 'alerte' },
   SUGGESTION_PRETE: { libelle: 'Suggestion de produits', icone: '💡', famille: 'suggestion' },
   STOCK_BAS: { libelle: 'Stock bas', icone: '📉', famille: 'alerte' },
+  PRODUIT_RETIRE: { libelle: 'Produit retiré', icone: '🚫', famille: 'alerte' },
 };
 
 export const LISTE_TYPES = Object.keys(TYPES) as TypeNotification[];

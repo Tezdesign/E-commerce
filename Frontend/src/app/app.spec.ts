@@ -27,8 +27,8 @@ describe('App', () => {
     await fixture.whenStable();
     const liens = [...fixture.nativeElement.querySelectorAll('header a')].map((a) => a.getAttribute('href'));
     expect(liens.sort()).toEqual([
-      '/admin/avis', '/admin/modeles', '/admin/paiements', '/admin/panne', '/admin/simulation', '/admin/suivi',
-      '/boutique', '/categories', '/livraisons', '/livreurs', '/mes-factures', '/tableau-livraisons', '/tournees',
+      '/admin/avis', '/admin/modeles', '/admin/panne', '/admin/simulation', '/admin/suivi',
+      '/boutique', '/categories', '/livraisons', '/livreurs', '/mes-factures', '/tableau-livraisons', '/tableau-paiements', '/tournees',
       '/transactions',
     ]);
   });

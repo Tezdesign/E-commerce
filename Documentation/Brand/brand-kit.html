@@ -1,0 +1,161 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>TuniCraft · Identité visuelle</title>
+<!-- Planche 1536×960. Les deux photos sont chargées depuis le CDN Creative Claw. -->
+<style>
+:root { --terre:#b4512f; --fonce:#933f22; --sable:#faf6f0; --encre:#2d2622; --bleu:#1f5a8a; --olive:#6b7a3a; --trait:#e8ddcf;
+  --serif:"Iowan Old Style",Palatino,Georgia,serif;
+  --mains:url(https://cdn.creativeclaw.co/u/0ea326e5/images/95528fc0-2dbc-4d5d-83aa-212289a28820.jpg);
+  --objets:url(https://cdn.creativeclaw.co/u/0ea326e5/images/c19884d2-c40c-4c6b-8703-5fee1793ff55.jpg); }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { width:1536px; height:960px; overflow:hidden; background:#1d1917; color:var(--encre); font:13px/1.4 system-ui,sans-serif; padding:24px;
+  display:grid; grid-template:repeat(3,1fr)/repeat(3,1fr); gap:12px; -webkit-font-smoothing:antialiased; }
+section { position:relative; overflow:hidden; border-radius:10px; background:var(--sable); }
+h6 { position:absolute; top:14px; left:16px; z-index:2; font:600 9px/1 system-ui; letter-spacing:.18em; text-transform:uppercase; opacity:.55; }
+.clair { color:var(--sable); }
+.centre { display:flex; align-items:center; justify-content:center; }
+.mot { font:600 52px/1 var(--serif); letter-spacing:-.02em; }
+.abs { position:absolute; }
+.photo { background:linear-gradient(#0009,#0000 22%),var(--mains) center/cover; }
+.photo h6 { opacity:.9; text-shadow:0 0 6px #000; }
+
+/* boutique */
+.fenetre { position:absolute; inset:38px 18px 0; background:#fff; border:1px solid var(--trait); border-radius:10px 10px 0 0; }
+.barre { height:22px; display:flex; gap:5px; align-items:center; padding:0 10px; border-bottom:1px solid var(--trait); background:#fcf9f5; }
+.barre i { width:7px; height:7px; border-radius:50%; background:#ddd0c0; }
+.tete { display:flex; align-items:center; gap:8px; padding:10px 12px; }
+.tete b { font:600 15px var(--serif); margin-right:4px; }
+.cherche { flex:1; padding:6px 12px; border:1px solid var(--trait); border-radius:99px; color:#8a7f76; font-size:11px; }
+.pilule { padding:6px 14px; border-radius:99px; background:var(--terre); color:#fff; font-weight:600; font-size:11px; }
+.produits { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; padding:0 12px; }
+.p div { height:112px; border-radius:7px; background:var(--objets) 0 50%/auto 130%; }
+.p span { display:block; margin-top:5px; font-size:10px; color:#6f655d; white-space:nowrap; }
+.p b { font-size:13px; }
+
+/* couleurs */
+.nuancier { display:flex; gap:8px; position:absolute; inset:38px 16px 16px; }
+.nuancier div { flex:1; border-radius:7px; padding:10px 8px; display:flex; flex-direction:column; justify-content:flex-end; color:#fff; font-size:10px; }
+.nuancier b { font:600 14px var(--serif); }
+
+/* emballage */
+.kraft { background:linear-gradient(160deg,#eadbc7,#d9c4a8); }
+.boite { position:absolute; left:52px; top:70px; width:210px; height:180px; background:linear-gradient(175deg,#c9a276,#b58c5f); box-shadow:0 22px 34px #4a2e1555; border-radius:3px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; }
+.boite::before { content:''; position:absolute; top:0; left:0; right:0; height:26px; background:#a97f52; }
+.etiquette { position:absolute; left:298px; top:46px; width:112px; height:190px; background:var(--sable); transform:rotate(8deg); box-shadow:0 14px 24px #4a2e1540; border-radius:8px; padding:36px 12px; text-align:center; font:600 15px/1.25 var(--serif); }
+.etiquette::before { content:''; position:absolute; top:12px; left:50%; width:12px; height:12px; margin-left:-6px; border-radius:50%; background:#d9c4a8; }
+.sceau { position:absolute; right:26px; bottom:22px; width:92px; height:92px; }
+
+/* interface */
+.puce { padding:6px 13px; border-radius:6px; font-weight:600; font-size:12px; }
+</style>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="logo" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M16.6 94V57.5A36 36 0 1 1 83.4 57.5V94ZM31 30H69V43H56.5V78H43.5V43H31Z"/></symbol>
+</svg>
+
+<!-- 1. Logo -->
+<section class="centre" style="gap:14px">
+  <h6>Logo</h6>
+  <svg width="104" height="104" style="color:var(--terre)"><use href="#logo"/></svg>
+  <span class="mot">TuniCraft</span>
+</section>
+
+<!-- 2. Construction -->
+<section>
+  <h6>Construction · l'arche, la vitrine de l'artisan</h6>
+  <svg width="100%" height="100%" viewBox="-119 -12 338 130" fill="none">
+    <g stroke="#2d2622" stroke-opacity=".14" stroke-width=".3">
+      <path d="M-119 8H219M-119 30H219M-119 43H219M-119 57.5H219M-119 78H219M-119 94H219M16.6-12V118M31-12V118M43.5-12V118M56.5-12V118M69-12V118M83.4-12V118"/>
+    </g>
+    <path stroke="#1f5a8a" stroke-width=".35" stroke-dasharray="1.5 1.5" d="M50-12V118M50 44L83.4 57.5M50 44L16.6 57.5"/>
+    <circle cx="50" cy="44" r="36" stroke="#1f5a8a" stroke-width=".45"/>
+    <circle cx="50" cy="44" r="1.4" fill="#1f5a8a"/>
+    <path stroke="#b4512f" stroke-width="1.1" d="M16.6 94V57.5A36 36 0 1 1 83.4 57.5V94ZM31 30H69V43H56.5V78H43.5V43H31Z"/>
+    <g fill="#1f5a8a" font-size="5" font-family="system-ui"><text x="92" y="26">R 36</text><text x="92" y="60">22° sous l'axe</text><text x="-34" y="39">barre 38 × 13</text></g>
+  </svg>
+</section>
+
+<!-- 3. Boutique -->
+<section style="background:#efe6da">
+  <h6>Boutique</h6>
+  <div class="fenetre">
+    <div class="barre"><i></i><i></i><i></i></div>
+    <div class="tete">
+      <svg width="24" height="24" style="color:var(--terre)"><use href="#logo"/></svg><b>TuniCraft</b>
+      <div class="cherche">Rechercher un produit</div><div class="pilule">Panier · 2</div>
+    </div>
+    <div class="produits">
+      <div class="p"><div style="background-position:-25px 50%"></div><span>Bol en céramique</span><b>38 DT</b></div>
+      <div class="p"><div style="background-position:-129px 50%"></div><span>Panier en alfa</span><b>54 DT</b></div>
+      <div class="p"><div style="background-size:auto 150%;background-position:-275px 25%"></div><span>Cuillère en olivier</span><b>16 DT</b></div>
+      <div class="p"><div style="background-position:-326px 50%"></div><span>Fouta tissée</span><b>45 DT</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Essence -->
+<section class="centre clair" style="background:var(--terre)">
+  <h6>Essence</h6>
+  <svg class="abs" width="300" height="300" style="right:-60px;bottom:-70px;color:#fff;opacity:.09"><use href="#logo"/></svg>
+  <p style="font:600 50px/1.08 var(--serif);letter-spacing:-.02em;position:relative">Fait main<br>en Tunisie.</p>
+</section>
+
+<!-- 5. Couleurs -->
+<section>
+  <h6>Couleurs</h6>
+  <div class="nuancier">
+    <div style="background:var(--terre);flex:1.7"><b>Terre</b>#B4512F</div>
+    <div style="background:#fff;color:var(--encre);border:1px solid var(--trait)"><b>Sable</b>#FAF6F0</div>
+    <div style="background:var(--encre)"><b>Encre</b>#2D2622</div>
+    <div style="background:var(--bleu)"><b>Sidi Bou</b>#1F5A8A</div>
+    <div style="background:var(--olive)"><b>Olive</b>#6B7A3A</div>
+  </div>
+</section>
+
+<!-- 6. Typographie -->
+<section>
+  <h6>Typographie</h6>
+  <div class="abs" style="left:34px;top:54px"><div style="font:600 134px/1 var(--serif);color:var(--terre)">Aa</div><b style="font:600 17px var(--serif)">Iowan Old Style</b><br>Titres et logo</div>
+  <div class="abs" style="left:270px;top:100px"><div style="font:400 78px/1 system-ui">Aa</div><b style="font-size:15px">System UI</b><br>Texte et interface<br><span style="font-variant-numeric:tabular-nums;letter-spacing:.06em">0123456789 DT</span></div>
+</section>
+
+<!-- 7. Emballage -->
+<section class="kraft">
+  <h6>Emballage</h6>
+  <div class="boite">
+    <svg width="66" height="66" style="color:var(--fonce);margin-top:18px"><use href="#logo"/></svg>
+    <span style="font:600 24px var(--serif);color:var(--fonce)">TuniCraft</span>
+  </div>
+  <div class="etiquette">Façonné à la main<p style="font:11px system-ui;margin-top:12px;color:#6f655d">Atelier · Nabeul</p>
+    <svg width="42" height="42" style="color:var(--terre);margin-top:24px"><use href="#logo"/></svg></div>
+  <svg class="sceau" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="49" fill="#933f22"/>
+    <circle cx="50" cy="50" r="44" fill="none" stroke="#faf6f0" stroke-width=".8"/>
+    <path id="c" d="M50 50m-34 0a34 34 0 1 1 68 0a34 34 0 1 1-68 0" fill="none"/>
+    <text font-family="system-ui" font-size="8" font-weight="600" letter-spacing="1.6" fill="#faf6f0"><textPath href="#c" textLength="209">ARTISANAT TUNISIEN · FAIT MAIN ·</textPath></text>
+    <use href="#logo" x="28" y="28" width="44" height="44" style="color:#faf6f0"/>
+  </svg>
+</section>
+
+<!-- 8. Image -->
+<section class="photo clair"><h6>Image · la main, la lumière, la matière</h6></section>
+
+<!-- 9. Interface -->
+<section>
+  <h6>Interface</h6>
+  <div class="abs" style="left:30px;top:48px;width:96px;height:96px;border-radius:22px;background:var(--terre);box-shadow:0 10px 22px #933f2240" >
+    <svg width="72" height="72" style="color:var(--sable);margin:11px 12px"><use href="#logo"/></svg>
+  </div>
+  <div class="abs puce" style="left:156px;top:60px;background:var(--terre);color:#fff;padding:11px 22px;font-size:14px">Ajouter au panier</div>
+  <div class="abs puce" style="left:338px;top:60px;border:1px solid var(--trait);background:#fff;padding:10px 18px;font-size:14px">Suivre</div>
+  <div class="abs" style="left:156px;top:118px;display:flex;gap:8px">
+    <span class="puce" style="background:#e8efe2;color:#465224">Payée</span>
+    <span class="puce" style="background:#e1ecf5;color:var(--bleu)">En livraison</span>
+    <span class="puce" style="background:#f6e3d8;color:var(--fonce)">Livrée</span>
+  </div>
+  <div class="abs" style="left:30px;right:30px;bottom:30px;display:flex;gap:14px;align-items:center;padding:16px;background:#fff;border:1px solid var(--trait);border-radius:14px;box-shadow:0 12px 26px #5a341e1a">
+    <svg width="38" height="38" style="color:var(--terre)"><use href="#logo"/></svg>
+    <div><b style="font-size:14px">Votre commande est en route</b><br><span style="color:#6f655d">Le livreur arrive aujourd'hui.</span></div>
+    <span style="margin-left:auto;font-size:11px;color:#8a7f76">à l'instant</span>
+  </div>
+</section>

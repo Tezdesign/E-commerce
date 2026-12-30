@@ -1,0 +1,475 @@
+{
+  "info": {
+    "name": "TuniCraft",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "http://localhost:8085"
+    },
+    {
+      "key": "keycloak",
+      "value": "http://localhost:8089"
+    },
+    {
+      "key": "clientSecret",
+      "value": ""
+    },
+    {
+      "key": "adminPassword",
+      "value": ""
+    },
+    {
+      "key": "artisanPassword",
+      "value": ""
+    },
+    {
+      "key": "clientPassword",
+      "value": ""
+    },
+    {
+      "key": "produitId",
+      "value": "4"
+    },
+    {
+      "key": "commandeId",
+      "value": "1"
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "artisanToken",
+      "value": ""
+    },
+    {
+      "key": "clientToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Sign in (run first)",
+      "auth": {
+        "type": "noauth"
+      },
+      "item": [
+        {
+          "name": "Sign in as admin",
+          "request": {
+            "method": "POST",
+            "url": "{{keycloak}}/realms/tunicraft/protocol/openid-connect/token",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password"
+                },
+                {
+                  "key": "client_id",
+                  "value": "gateway"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{clientSecret}}"
+                },
+                {
+                  "key": "username",
+                  "value": "admin"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) pm.collectionVariables.set('adminToken', pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign in as artisan",
+          "request": {
+            "method": "POST",
+            "url": "{{keycloak}}/realms/tunicraft/protocol/openid-connect/token",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password"
+                },
+                {
+                  "key": "client_id",
+                  "value": "gateway"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{clientSecret}}"
+                },
+                {
+                  "key": "username",
+                  "value": "artisan"
+                },
+                {
+                  "key": "password",
+                  "value": "{{artisanPassword}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) pm.collectionVariables.set('artisanToken', pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign in as client",
+          "request": {
+            "method": "POST",
+            "url": "{{keycloak}}/realms/tunicraft/protocol/openid-connect/token",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password"
+                },
+                {
+                  "key": "client_id",
+                  "value": "gateway"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{clientSecret}}"
+                },
+                {
+                  "key": "username",
+                  "value": "client"
+                },
+                {
+                  "key": "password",
+                  "value": "{{clientPassword}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) pm.collectionVariables.set('clientToken', pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Public",
+      "auth": {
+        "type": "noauth"
+      },
+      "item": [
+        {
+          "name": "Catalogue - products",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/catalogue/produits"
+          }
+        },
+        {
+          "name": "Catalogue - categories",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/catalogue/categories"
+          }
+        },
+        {
+          "name": "Commun - search",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/commun/recherche/produits?q=tajine"
+          }
+        },
+        {
+          "name": "Commun - similar products",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/commun/recommandations/produits/{{produitId}}"
+          }
+        },
+        {
+          "name": "Avis - product rating",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/api/produits/{{produitId}}/note"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Client",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{clientToken}}"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "Commandes - add to cart",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway}}/paniers/me/lignes",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"produitId\": {{produitId}}, \"quantite\": 1}"
+            }
+          }
+        },
+        {
+          "name": "Commandes - my cart",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/paniers/me"
+          }
+        },
+        {
+          "name": "Commandes - order and pay (creates a real order)",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway}}/commandes",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"adresseLivraison\": \"12 rue de la Kasbah, Tunis\", \"methodePaiement\": \"CARTE_BANCAIRE\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) pm.collectionVariables.set('commandeId', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Commandes - my orders",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/commandes"
+          }
+        },
+        {
+          "name": "Paiement - my payments",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/paiements"
+          }
+        },
+        {
+          "name": "Paiement - my invoices",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/factures"
+          }
+        },
+        {
+          "name": "Livraison - code of my order",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/api/livraisons/commande/{{commandeId}}/code"
+          }
+        },
+        {
+          "name": "Notification - mine",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/api/notifications/me"
+          }
+        },
+        {
+          "name": "Avis - mine",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/api/avis/me"
+          }
+        },
+        {
+          "name": "Commun - for you",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/commun/recommandations/moi"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Artisan",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{artisanToken}}"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "Catalogue - my products",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/catalogue/produits/mes-produits"
+          }
+        },
+        {
+          "name": "Commun - my sales",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/commun/tableau-de-bord/artisan"
+          }
+        },
+        {
+          "name": "Notification - mine",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/api/notifications/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Admin",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{adminToken}}"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "Paiement - all payments",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/paiements"
+          }
+        },
+        {
+          "name": "Livraison - deliveries",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/api/livraisons"
+          }
+        },
+        {
+          "name": "Livraison - tours",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/api/tournees"
+          }
+        },
+        {
+          "name": "Livraison - drivers",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/api/livreurs"
+          }
+        },
+        {
+          "name": "Notification - follow-up",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/api/notifications"
+          }
+        },
+        {
+          "name": "Avis - moderation",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/api/avis/moderation"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Bank outage (run by hand)",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{adminToken}}"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "State",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/simulation/passerelle"
+          }
+        },
+        {
+          "name": "Break the bank",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway}}/simulation/passerelle/panne"
+          }
+        },
+        {
+          "name": "Restore the bank",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway}}/simulation/passerelle/retablir"
+          }
+        }
+      ]
+    }
+  ]
+}

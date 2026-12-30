@@ -8,6 +8,11 @@
         <option value="$PROJECT_DIR$/Backend/eureka-server/pom.xml" />
         <option value="$PROJECT_DIR$/Backend/api-gateway/pom.xml" />
         <option value="$PROJECT_DIR$/Backend/notification-service/pom.xml" />
+        <option value="$PROJECT_DIR$/Backend/livraison-service/pom.xml" />
+        <option value="$PROJECT_DIR$/Backend/commandes-service/pom.xml" />
+        <option value="$PROJECT_DIR$/Backend/paiement-service/pom.xml" />
+        <option value="$PROJECT_DIR$/Backend/commun-service/pom.xml" />
+        <option value="$PROJECT_DIR$/Backend/avis-service/pom.xml" />
       </list>
     </option>
   </component>

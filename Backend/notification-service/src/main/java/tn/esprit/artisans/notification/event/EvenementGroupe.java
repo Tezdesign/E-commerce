@@ -19,7 +19,9 @@ public record EvenementGroupe(
         // stock.bas (Catalogue) ; types objets car absents des autres événements
         Long produitId,
         String artisanId,
-        Integer quantiteDisponible) {
+        Integer quantiteDisponible,
+        // retrait.produit (Catalogue)
+        String nom) {
 
     public record Produit(String produitId, String nom) {
     }

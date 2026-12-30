@@ -35,6 +35,16 @@ public final class Evenements {
 		}
 	}
 
+	// L'admin retire le produit d'un artisan : Notifications le previent. La cle n'est pas en « produit.* » :
+	// Commun et Avis ne la recoivent pas, ils ont deja produit.supprime
+	public record ProduitRetire(String eventId, Instant occurredAt, Long produitId, String artisanId, String nom)
+			implements EvenementCatalogue {
+		@Override
+		public String cle() {
+			return "retrait.produit";
+		}
+	}
+
 	// I-9
 	public record StockBas(String eventId, Instant occurredAt, Long produitId, String artisanId,
 			int quantiteDisponible, int seuilAlerte) implements EvenementCatalogue {

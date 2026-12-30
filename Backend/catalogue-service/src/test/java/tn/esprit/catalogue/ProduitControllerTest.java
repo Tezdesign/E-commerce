@@ -135,7 +135,11 @@ class ProduitControllerTest {
 
 		mvc.perform(delete(url).with(avec("artisan-2", "ARTISAN"))).andExpect(status().isForbidden());
 		mvc.perform(delete(url).with(avec("artisan-1", "ARTISAN"))).andExpect(status().isNoContent());
-		publie("produit.supprime");
+		// il retire son propre produit : aucune alerte pour lui
+		publication.envoyer();
+		verify(rabbit, never()).send(eq("catalogue.events"), eq("retrait.produit"), any(Message.class));
+		verify(rabbit).send(eq("catalogue.events"), eq("produit.supprime"), any(Message.class));
+		clearInvocations(rabbit);
 		mvc.perform(get(url)).andExpect(status().isNotFound()).andExpect(jsonPath("$.message").value("Produit introuvable"));
 		mvc.perform(get("/produits").param("categorieId", categorieId.toString()))
 				.andExpect(jsonPath("$.page.totalElements").value(0));
@@ -147,6 +151,15 @@ class ProduitControllerTest {
 		mvc.perform(get("/produits/mes-produits").with(avec("artisan-2", "ARTISAN"))).andExpect(jsonPath("$").isEmpty());
 		mvc.perform(get("/produits/mes-produits").with(avec("c1", "CLIENT"))).andExpect(status().isForbidden());
 		mvc.perform(get("/produits/mes-produits")).andExpect(status().is4xxClientError());
+
+		// retire par l'admin : l'artisan est prevenu
+		mvc.perform(put(url).with(avec("artisan-1", "ARTISAN")).contentType(MediaType.APPLICATION_JSON).content(modification))
+				.andExpect(status().isOk());
+		publie("produit.modifie");
+		mvc.perform(delete(url).with(avec("a", "ADMIN"))).andExpect(status().isNoContent());
+		publication.envoyer();
+		verify(rabbit).send(eq("catalogue.events"), eq("produit.supprime"), any(Message.class));
+		verify(rabbit).send(eq("catalogue.events"), eq("retrait.produit"), any(Message.class));
 	}
 
 	@Test

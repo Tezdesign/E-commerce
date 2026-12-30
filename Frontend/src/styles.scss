@@ -74,7 +74,9 @@ form { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)
 form h2, .large { grid-column: 1 / -1; }
 label { display: flex; flex-direction: column; gap: .3rem; font-weight: 500; }
 table { display: block; overflow-x: auto; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; padding: .7rem .85rem; border-bottom: 1px solid var(--trait); white-space: nowrap; }
+th, td { text-align: left; padding: .7rem .65rem; border-bottom: 1px solid var(--trait); white-space: nowrap; }
+tr > :last-child { width: 100%; } /* le tableau remplit son cadre */
+.filtres input[type=search] { width: 17rem; max-width: 100%; }
 th { font-size: .85rem; font-weight: 600; color: #6f655d; background: #fcf9f5; }
 tbody tr:hover { background: #fcf7f1; }
 tbody tr:last-child td { border-bottom: 0; }
@@ -97,6 +99,28 @@ p.chargement::after, td.chargement::after {
 /* écrans vides (le reste de la page seulement : la cloche garde son style) */
 main p.vide { padding: 2.5rem 1rem; text-align: center; color: #6f655d; border: 1px dashed #d8c6b0; border-radius: var(--rayon); }
 tbody td[colspan] { padding: 2rem 1rem; text-align: center; color: #6f655d; }
+/* paiements : cases chiffrées, pastilles, fiche, facture imprimée */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem; margin-bottom: 1.25rem; }
+.case { display: flex; flex-direction: column; gap: .2rem; padding: .8rem 1rem; text-align: left; background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); box-shadow: var(--ombre); }
+.case strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.case.choisie { border-color: var(--terre); box-shadow: 0 0 0 1px var(--terre); }
+.point { display: inline-block; width: .6rem; height: .6rem; margin-right: .4rem; border-radius: 50%; }
+.detail-paiement { margin-top: 1.25rem; align-items: stretch; }
+.detail-paiement > button { align-self: flex-start; }
+.frise { list-style: none; margin: .5rem 0; padding: 0 0 0 1rem; border-left: 2px solid var(--trait); }
+.frise li { position: relative; padding: .25rem 0; }
+.frise li::before { content: ''; position: absolute; left: calc(-1rem - 5px); top: .75rem; width: 8px; height: 8px; border-radius: 50%; background: var(--terre); }
+progress { width: 100%; accent-color: var(--terre); }
+.imprimer { display: none; }
+@media print {
+  app-root:has(.imprimer) > :not(main), app-mes-factures:has(.imprimer) > :not(.imprimer) { display: none !important; }
+  .imprimer { display: block; }
+  .imprimer > header { display: flex; justify-content: space-between; border-bottom: 2px solid var(--terre); margin-bottom: 1.5rem; }
+  .imprimer table { display: table; width: 100%; margin: 1.5rem 0; box-shadow: none; }
+  .imprimer td { text-align: right; }
+  body:has(.imprimer) { background: #fff; }
+  body:has(.imprimer) main { max-width: none; padding: 0; }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 /* panier coulissant et suivi des commandes */
 .voile { position: fixed; inset: 0; background: rgb(0 0 0 / .35); z-index: 10; }

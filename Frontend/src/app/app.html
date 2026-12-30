@@ -21,7 +21,6 @@
         <summary>Paiements</summary>
         <div>
           <ng-container [ngTemplateOutlet]="paiements" />
-          <a routerLink="/admin/paiements" routerLinkActive="actif">Tableau de bord</a>
           <a routerLink="/admin/panne" routerLinkActive="actif">Panne banque</a>
         </div>
       </details>
@@ -39,7 +38,12 @@
         </div>
       </details>
     } @else {
-      @if (keycloak.hasRealmRole('CLIENT')) { <ng-container [ngTemplateOutlet]="paiements" /> }
+      @if (keycloak.hasRealmRole('CLIENT')) {
+        <details class="menu" name="menu">
+          <summary>Paiements</summary>
+          <div><ng-container [ngTemplateOutlet]="paiements" /></div>
+        </details>
+      }
       @if (keycloak.hasRealmRole('LIVREUR')) { <ng-container [ngTemplateOutlet]="livraison" /> }
       @if (keycloak.authenticated) { <ng-container [ngTemplateOutlet]="mesNotifications" /> }
     }
@@ -63,6 +67,7 @@
 </header>
 
 <ng-template #paiements>
+  <a routerLink="/tableau-paiements" routerLinkActive="actif">{{ keycloak.hasRealmRole('ADMIN') ? 'Tableau de bord' : 'Mes dépenses' }}</a>
   <a routerLink="/transactions" routerLinkActive="actif">{{ keycloak.hasRealmRole('ADMIN') ? 'Transactions' : 'Mes paiements' }}</a>
   <a routerLink="/mes-factures" routerLinkActive="actif">{{ keycloak.hasRealmRole('ADMIN') ? 'Factures' : 'Mes factures' }}</a>
 </ng-template>

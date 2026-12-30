@@ -123,6 +123,11 @@ public class ProduitService {
 		if (!a(appelant, "ROLE_ADMIN")) exigerProprietaire(produit, appelant);
 		produit.masquer();
 		evenements.publishEvent(new ProduitSupprime(Evenements.nouvelId(), Instant.now(), id));
+		// l'artisan n'est prevenu que si ce n'est pas lui qui retire
+		if (!appelant.getName().equals(produit.getArtisanId())) {
+			evenements.publishEvent(new ProduitRetire(Evenements.nouvelId(), Instant.now(), id,
+					produit.getArtisanId(), produit.getNom()));
+		}
 	}
 
 	// RESERVER : service Commandes (I-1). AJUSTER : artisan proprietaire du produit.

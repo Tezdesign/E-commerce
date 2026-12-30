@@ -57,7 +57,10 @@ public class DataInitializer implements SmartInitializingSingleton {
                 new ModeleMessage(TypeNotification.SUGGESTION_PRETE, "Des idées pour vous",
                         "Ces produits pourraient vous plaire : {{produits}}."),
                 new ModeleMessage(TypeNotification.STOCK_BAS, "Stock bas",
-                        "Il ne reste que {{quantiteDisponible}} unité(s) du produit n°{{produitId}}."));
+                        "Il ne reste que {{quantiteDisponible}} unité(s) du produit n°{{produitId}}."),
+                new ModeleMessage(TypeNotification.PRODUIT_RETIRE, "Produit retiré",
+                        "L'administrateur a retiré votre produit « {{produit}} » de la boutique. "
+                                + "Vous pouvez le remettre en vente depuis « Mes produits »."));
 
         int crees = 0;
         for (ModeleMessage modele : defauts) {

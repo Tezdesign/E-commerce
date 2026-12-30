@@ -151,6 +151,17 @@ class EvenementGroupeTest {
     }
 
     @Test
+    void produitRetireParLAdminPrevientLArtisan() {
+        recevoir("retrait.produit", """
+                {"eventId":"g-retrait","occurredAt":"2026-12-29T14:00:00Z","produitId":2,"artisanId":"%s","nom":"Tapis"}
+                """.formatted(CLIENT));
+
+        assertThat(recues()).extracting(Notification::getContenu).containsExactly(
+                "L'administrateur a retiré votre produit « Tapis » de la boutique. "
+                        + "Vous pouvez le remettre en vente depuis « Mes produits ».");
+    }
+
+    @Test
     void leRoleAdminDuRealmDonneLAdministration() {
         Jwt jwt = Jwt.withTokenValue("t").header("alg", "none").subject("s")
                 .claim("realm_access", java.util.Map.of("roles", List.of("ADMIN"))).build();

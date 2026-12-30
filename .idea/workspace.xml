@@ -5,16 +5,33 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7174d1cd-c07f-401e-b83d-92511acfe3d3" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Backend/api-gateway/src/main/java/tn/esprit/gateway/FallbackController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/api-gateway/src/main/java/tn/esprit/gateway/FallbackController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/api-gateway/src/main/java/tn/esprit/gateway/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/api-gateway/src/main/java/tn/esprit/gateway/SecurityConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/api-gateway/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/api-gateway/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/messaging/Evenements.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/messaging/Evenements.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/main/java/tn/esprit/catalogue/produit/ProduitService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/catalogue-service/src/test/java/tn/esprit/catalogue/ProduitControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/catalogue-service/src/test/java/tn/esprit/catalogue/ProduitControllerTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Backend/keycloak/tunicraft-realm.json" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/keycloak/tunicraft-realm.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/config/DataInitializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/config/DataInitializer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/controller/SimulationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/controller/SimulationController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/entity/TypeNotification.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/entity/TypeNotification.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/event/EvenementGroupe.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/event/EvenementGroupe.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/event/EvenementGroupeAdapter.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/java/tn/esprit/artisans/notification/event/EvenementGroupeAdapter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/notification-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/notification-service/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/notification-service/src/test/java/tn/esprit/artisans/notification/event/EvenementGroupeTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/notification-service/src/test/java/tn/esprit/artisans/notification/event/EvenementGroupeTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Frontend/nginx.conf" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/nginx.conf" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Frontend/proxy.conf.json" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/proxy.conf.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.config.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.html" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.routes.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/src/app/detail-produit.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/detail-produit.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/app/app.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/app.spec.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/app/mes-factures.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/mes-factures.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/app/notifications/core/models.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/notifications/core/models.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/app/notifications/notifications.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/notifications/notifications.spec.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/app/notifications/pages/admin-simulation.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/notifications/pages/admin-simulation.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/app/tableau-paiements.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/tableau-paiements.spec.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/app/tableau-paiements.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/tableau-paiements.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/src/app/transactions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/app/transactions.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Frontend/src/styles.scss" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/src/styles.scss" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -23,7 +40,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="645" />
+    <option name="cachedIndexableFilesCount" value="617" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -51,43 +68,48 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RequestMappingsPanelOrder0": "0",
-    "RequestMappingsPanelOrder1": "1",
-    "RequestMappingsPanelWidth0": "75",
-    "RequestMappingsPanelWidth1": "75",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "Spring Boot.ApiGatewayApplication.executor": "Run",
-    "Spring Boot.CatalogueServiceApplication.executor": "Run",
-    "Spring Boot.EurekaServerApplication.executor": "Run",
-    "Spring Boot.NotificationServiceApplication (1).executor": "Run",
-    "Spring Boot.NotificationServiceApplication.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "integration-avis",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.0",
-    "run.configurations.included.in.services": "true",
-    "settings.editor.selected.configurable": "reference.projectsettings.compiler.annotationProcessors",
-    "show.migrate.to.gradle.popup": "false",
-    "ts.external.directory.path": "/Users/moetezbenattia/Desktop/Ecom-AWD/Frontend/node_modules/typescript/lib",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;Spring Boot.ApiGatewayApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.AvisServiceApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.CatalogueServiceApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.CommandesApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.CommunServiceApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.ECommerceArtisansApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.EurekaServerApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.NotificationServiceApplication (1).executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.NotificationServiceApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.PaiementApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;integration-commun&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;run.configurations.included.in.services&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.projectsettings.compiler.annotationProcessors&quot;,
+    &quot;show.migrate.to.gradle.popup&quot;: &quot;false&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/Users/moetezbenattia/Desktop/Ecom-AWD/Frontend/node_modules/typescript/lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunDashboard">
     <option name="configurationTypes">
       <set>
@@ -103,20 +125,36 @@
           <value>
             <map>
               <entry key="ApiGatewayApplication" value="STOPPED" />
+              <entry key="AvisServiceApplication" value="STOPPED" />
               <entry key="CatalogueServiceApplication" value="STOPPED" />
+              <entry key="CommandesApplication" value="STOPPED" />
+              <entry key="CommunServiceApplication" value="STOPPED" />
+              <entry key="ECommerceArtisansApplication" value="STOPPED" />
               <entry key="EurekaServerApplication" value="STOPPED" />
-              <entry key="NotificationServiceApplication" value="FAILED" />
-              <entry key="NotificationServiceApplication (1)" value="STOPPED" />
+              <entry key="NotificationServiceApplication" value="STOPPED" />
+              <entry key="PaiementApplication" value="STOPPED" />
             </map>
           </value>
         </entry>
       </map>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.ApiGatewayApplication">
+  <component name="RunManager" selected="Spring Boot.AvisServiceApplication">
     <configuration name="ApiGatewayApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="api-gateway" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="tn.esprit.gateway.ApiGatewayApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="AvisServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="ACTIVE_PROFILES" value="integration" />
+      <envs>
+        <env name="MYSQL_PORT" value="8889" />
+        <env name="MYSQL_PASSWORD" value="root" />
+      </envs>
+      <module name="avis-service" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="tn.esprit.artisans.avis.AvisServiceApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -128,6 +166,28 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="CommandesApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="commandes-service" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="tn.artisans.commandes.CommandesApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="CommunServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="commun-service" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="tn.esprit.commun.CommunServiceApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ECommerceArtisansApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="ECommerceArtisans" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.demo.livraison.ECommerceArtisansApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="EurekaServerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="eureka-server" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="tn.esprit.eureka.EurekaServerApplication" />
@@ -135,26 +195,35 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="NotificationServiceApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+    <configuration name="NotificationServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="ACTIVE_PROFILES" value="integration" />
+      <envs>
+        <env name="MYSQL_PORT" value="8889" />
+        <env name="MYSQL_PASSWORD" value="root" />
+      </envs>
       <module name="notification-service" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="tn.esprit.artisans.notification.NotificationServiceApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="NotificationServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
-      <module name="notification-service" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="tn.esprit.notification.NotificationServiceApplication" />
+    <configuration name="PaiementApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="paiement" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.ecommerce.paiement.PaiementApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
     <list>
-      <item itemvalue="Spring Boot.NotificationServiceApplication (1)" />
+      <item itemvalue="Spring Boot.AvisServiceApplication" />
+      <item itemvalue="Spring Boot.CommandesApplication" />
+      <item itemvalue="Spring Boot.CommunServiceApplication" />
+      <item itemvalue="Spring Boot.PaiementApplication" />
+      <item itemvalue="Spring Boot.ECommerceArtisansApplication" />
+      <item itemvalue="Spring Boot.NotificationServiceApplication" />
       <item itemvalue="Spring Boot.ApiGatewayApplication" />
       <item itemvalue="Spring Boot.CatalogueServiceApplication" />
       <item itemvalue="Spring Boot.EurekaServerApplication" />
-      <item itemvalue="Spring Boot.NotificationServiceApplication" />
     </list>
   </component>
   <component name="TaskManager">
@@ -178,7 +247,11 @@
       <workItem from="1798462238736" duration="7000" />
       <workItem from="1798465368272" duration="501000" />
       <workItem from="1798470185694" duration="944000" />
-      <workItem from="1798499112164" duration="1828000" />
+      <workItem from="1798499112164" duration="2843000" />
+      <workItem from="1798533114068" duration="3470000" />
+      <workItem from="1798539109428" duration="11240000" />
+      <workItem from="1798582182228" duration="600000" />
+      <workItem from="1798619260796" duration="27000" />
     </task>
     <servers />
   </component>

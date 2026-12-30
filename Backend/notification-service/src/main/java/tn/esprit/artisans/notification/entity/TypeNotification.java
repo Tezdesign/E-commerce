@@ -22,5 +22,7 @@ public enum TypeNotification {
     // Publié par le service intelligence (commun-service)
     SUGGESTION_PRETE,
     // Publié par le Catalogue (I-9), destiné à l'artisan
-    STOCK_BAS
+    STOCK_BAS,
+    // Publié par le Catalogue quand l'admin retire un produit, destiné à l'artisan
+    PRODUIT_RETIRE
 }
