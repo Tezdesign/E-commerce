@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, ElementRef, inject } from '@angular/core';
+import { Component, ElementRef, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import Keycloak from 'keycloak-js';
 
@@ -20,6 +20,8 @@ export class App {
 
   protected readonly panier = inject(PanierService);
 
+  protected readonly tiroir = signal(false);
+
   private readonly racine = inject<ElementRef<HTMLElement>>(ElementRef);
 
   constructor() {
@@ -32,8 +34,10 @@ export class App {
     this.toast.succes('Identifiant copié');
   }
 
-  // un menu se ferme au clic ailleurs, après un choix, ou avec Échap
+  // un menu (ou le tiroir) se ferme au clic ailleurs, après un choix, ou avec Échap
   protected fermerMenus(cible?: EventTarget | null) {
+    const dansLeTiroir = cible instanceof Element && cible.closest('.bascule, .lateral') && !cible.closest('a');
+    if (!dansLeTiroir) this.tiroir.set(false);
     this.racine.nativeElement.querySelectorAll('header details[open]').forEach((menu) => {
       const choix = cible instanceof Element && menu.contains(cible) && !cible.closest('a, button');
       if (!choix) menu.removeAttribute('open');

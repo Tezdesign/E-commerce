@@ -9,7 +9,7 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([]), provideHttpClient(), { provide: Keycloak, useValue: { hasRealmRole: () => false } }],
+      providers: [provideRouter([{ path: '**', children: [] }]), provideHttpClient(), { provide: Keycloak, useValue: { hasRealmRole: () => false } }],
     }).compileComponents();
   });
 
@@ -31,5 +31,18 @@ describe('App', () => {
       '/boutique', '/categories', '/livraisons', '/livreurs', '/mes-factures', '/tableau-livraisons', '/tableau-paiements', '/tournees',
       '/transactions',
     ]);
+  });
+
+  it('ouvre le tiroir avec ☰ et le referme après un choix', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const racine: HTMLElement = fixture.nativeElement;
+    const tiroir = racine.querySelector('.lateral')!;
+    racine.querySelector<HTMLButtonElement>('.bascule')!.click();
+    await fixture.whenStable();
+    expect(tiroir.classList).toContain('ouvert');
+    tiroir.querySelector('a')!.click();
+    await fixture.whenStable();
+    expect(tiroir.classList).not.toContain('ouvert');
   });
 });

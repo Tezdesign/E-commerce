@@ -7,6 +7,7 @@ import { firstValueFrom } from 'rxjs';
 import Keycloak from 'keycloak-js';
 
 import { messageErreur } from './catalogue';
+import { lireNoms } from './noms';
 
 export interface Transaction {
   id: number;
@@ -107,11 +108,10 @@ export function resteRemboursable(
       <input type="search" inputmode="numeric" placeholder="Numéro de commande" aria-label="Numéro de commande"
         [value]="commande()" (input)="chercher(commande, $any($event.target).value)" />
       @if (admin) {
-        <input type="search" list="clients" placeholder="Identifiant du client" aria-label="Identifiant du client"
-          [value]="client()" (input)="chercher(client, $any($event.target).value)" />
-        <datalist id="clients">
-          @for (c of clients(); track c) { <option [value]="c"></option> }
-        </datalist>
+        <select aria-label="Client" (change)="chercher(client, $any($event.target).value)">
+          <option value="" [selected]="!client()">Tous les clients</option>
+          @for (c of clients(); track c) { <option [value]="c" [selected]="client() === c">{{ noms.client(c) }}</option> }
+        </select>
       }
       @if (commande() || client() || statut()) { <button type="button" (click)="effacer()">Effacer</button> }
       <button type="button" (click)="actualiser()">Actualiser</button>
@@ -131,8 +131,8 @@ export function resteRemboursable(
           <tbody>
             @for (t of liste.value().content; track t.id) {
               <tr>
-                <td>n° {{ t.commandeId }}</td>
-                @if (admin) { <td [title]="t.clientId">{{ t.clientId.slice(0, 8) }}</td> }
+                <td>{{ noms.commande(t.commandeId) }} <small>n° {{ t.commandeId }}</small></td>
+                @if (admin) { <td>{{ noms.client(t.clientId) }}</td> }
                 <td>{{ t.dateCreation | date: 'dd/MM/yyyy HH:mm' }}</td>
                 <td>{{ t.montant | number: '1.3-3' }} DT</td>
                 <td>{{ methodes[t.methode] }}</td>
@@ -156,7 +156,8 @@ export function resteRemboursable(
 
     @if (choisie(); as t) {
       <article class="carte commande detail-paiement" #fiche>
-        <h2>Paiement n° {{ t.id }} — commande n° {{ t.commandeId }}</h2>
+        <h2>{{ noms.commande(t.commandeId) }}</h2>
+        <p>Paiement n° {{ t.id }}, commande n° {{ t.commandeId }}@if (admin) {, {{ noms.client(t.clientId) }}}</p>
         <p>{{ t.montant | number: '1.3-3' }} DT, {{ methodes[t.methode] }}, {{ libelles[t.statut] }}</p>
         @if (admin) { <p>Référence banque : {{ t.referenceExterne }}</p> }
         @if (rembourse() > 0) {
@@ -205,6 +206,7 @@ export class Transactions {
   protected readonly admin = inject(Keycloak).hasRealmRole('ADMIN');
   protected readonly methodes = METHODES;
   protected readonly libelles = STATUTS;
+  protected readonly noms = lireNoms();
   protected readonly couleurs = COULEURS;
   protected readonly erreur = signal('');
   protected readonly envoi = signal(false);
@@ -269,6 +271,7 @@ export class Transactions {
   }
 
   protected actualiser() {
+    this.noms.recharger();
     this.liste.reload();
     this.detail.reload();
     this.compter();

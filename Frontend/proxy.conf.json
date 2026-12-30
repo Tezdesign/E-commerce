@@ -11,7 +11,5 @@
   "/commandes": { "target": "http://localhost:8085" },
   "/paiements": { "target": "http://localhost:8085" },
   "/factures": { "target": "http://localhost:8085" },
-  "/simulation": { "target": "http://localhost:8085" },
-  "/sante/gateway": { "target": "http://localhost:8085", "pathRewrite": { "^/sante/gateway": "/actuator/health" } },
-  "/sante/paiement": { "target": "http://localhost:8084", "pathRewrite": { "^/sante/paiement": "/actuator/health" } }
+  "/simulation": { "target": "http://localhost:8085" }
 }

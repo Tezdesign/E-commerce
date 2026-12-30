@@ -1,4 +1,4 @@
-import { activite, meilleurs, resumer } from './tableau-paiements';
+import { activite, courbe, meilleurs, plafond, resumer, variation } from './tableau-paiements';
 
 describe('resumer', () => {
   const paiement = (montant: number, statut: any, dateCreation = '2026-12-26T10:00:00') => ({
@@ -48,5 +48,13 @@ describe('resumer', () => {
       { nom: 'b', valeur: 13 },
       { nom: 'a', valeur: 10 },
     ]);
+  });
+
+  it('compare deux périodes et garde la courbe au-dessus de zéro', () => {
+    expect(variation(150, 100)).toBe(50);
+    expect(variation(10, 0)).toBeNull();
+    expect(plafond(1270)).toBe(2000);
+    expect(plafond(0)).toBe(1);
+    expect(courbe([0, 10], 10)).toBe('M0 100 C50 100 50 10 100 10');
   });
 });

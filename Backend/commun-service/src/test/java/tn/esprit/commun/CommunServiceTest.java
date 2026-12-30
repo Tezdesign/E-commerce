@@ -46,7 +46,7 @@ class CommunServiceTest {
 
 	@BeforeEach
 	void donnees() {
-		for (Class<?> c : List.of(ProduitIndexe.class, Consultation.class, Vente.class, Suggestion.class)) {
+		for (Class<?> c : List.of(ProduitIndexe.class, Consultation.class, Vente.class, Suggestion.class, NomClient.class)) {
 			mongo.remove(new Query(), c);
 		}
 		when(rabbit.invoke(any())).thenAnswer(a -> a.<OperationsCallback<?>>getArgument(0).doInRabbit(rabbit));
@@ -153,5 +153,21 @@ class CommunServiceTest {
 		mvc.perform(get("/tableau-de-bord/artisan").with(avec("c1", "CLIENT"))).andExpect(status().isForbidden());
 		mvc.perform(post("/consultations").with(avec("c1", "CLIENT")).contentType("application/json")
 				.content("{\"produitId\":999}")).andExpect(status().isNotFound());
+	}
+
+	@Test
+	void nomsAuLieuDesIdentifiants() throws Exception {
+		payee(7, "c1", 1, 2);
+		payee(8, "c2", 3);
+		var client = jwt().jwt(j -> j.subject("c1").claim("given_name", "Amira").claim("family_name", "Ben Salah"))
+				.authorities(new SimpleGrantedAuthority("ROLE_CLIENT"));
+		// un client ne reçoit que ses commandes et son nom
+		mvc.perform(get("/noms").with(client)).andExpect(status().isOk())
+				.andExpect(jsonPath("$.commandes.7").value("Sac en cuir + 1"))
+				.andExpect(jsonPath("$.commandes.8").doesNotExist());
+		mvc.perform(get("/noms").with(avec("adm", "ADMIN"))).andExpect(status().isOk())
+				.andExpect(jsonPath("$.clients.c1").value("Amira Ben Salah"))
+				.andExpect(jsonPath("$.commandes.8").value("Tapis de Kairouan"));
+		mvc.perform(get("/noms")).andExpect(status().isUnauthorized());
 	}
 }

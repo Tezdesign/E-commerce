@@ -1,6 +1,15 @@
 <header>
-  <strong class="marque">TuniCraft</strong>
-  <nav>
+  <button type="button" class="bascule" aria-label="Menu" aria-controls="menu-lateral" [attr.aria-expanded]="tiroir()" (click)="tiroir.set(!tiroir())">☰</button>
+  <div class="logo">
+    <strong class="marque">TuniCraft</strong>
+    @if (keycloak.authenticated) {
+      <!-- la cloche interroge le service toutes les 10 s : jamais pour un visiteur -->
+      <app-cloche />
+    }
+  </div>
+  <!-- barre latérale ; sur petit écran, un tiroir ouvert par le bouton ☰ -->
+  <aside id="menu-lateral" class="lateral" [class.ouvert]="tiroir()">
+  <nav aria-label="Menu principal">
     <a routerLink="/boutique" routerLinkActive="actif">Boutique</a>
     @if (keycloak.hasRealmRole('ARTISAN')) { <a routerLink="/mes-produits" routerLinkActive="actif">Mes produits</a> }
     @if (panier.client) { <a routerLink="/mes-commandes" routerLinkActive="actif">Mes commandes</a> }
@@ -8,61 +17,49 @@
     @if (keycloak.hasRealmRole('ARTISAN')) { <a routerLink="/ma-reputation" routerLinkActive="actif">Ma réputation</a> }
     @if (keycloak.hasRealmRole('ARTISAN')) { <a routerLink="/mes-ventes" routerLinkActive="actif">Mes ventes</a> }
 
-    <!-- l'admin a une quinzaine d'écrans : ils sont rangés dans des menus -->
+    <!-- l'admin a une quinzaine d'écrans : ils sont rangés par rubrique -->
     @if (keycloak.hasRealmRole('ADMIN')) {
-      <details class="menu" name="menu">
-        <summary>Catalogue</summary>
-        <div>
-          <a routerLink="/categories" routerLinkActive="actif">Catégories</a>
-          <a routerLink="/admin/avis" routerLinkActive="actif">Modération avis</a>
-        </div>
-      </details>
-      <details class="menu" name="menu">
-        <summary>Paiements</summary>
-        <div>
-          <ng-container [ngTemplateOutlet]="paiements" />
-          <a routerLink="/admin/panne" routerLinkActive="actif">Panne banque</a>
-        </div>
-      </details>
-      <details class="menu" name="menu">
-        <summary>Livraison</summary>
-        <div><ng-container [ngTemplateOutlet]="livraison" /></div>
-      </details>
-      <details class="menu" name="menu">
-        <summary>Notifications</summary>
-        <div>
-          @if (keycloak.authenticated) { <ng-container [ngTemplateOutlet]="mesNotifications" /> }
-          <a routerLink="/admin/suivi" routerLinkActive="actif">Suivi</a>
-          <a routerLink="/admin/modeles" routerLinkActive="actif">Modèles</a>
-          <a routerLink="/admin/simulation" routerLinkActive="actif">Simulation</a>
-        </div>
-      </details>
-    } @else {
-      @if (keycloak.hasRealmRole('CLIENT')) {
-        <details class="menu" name="menu">
-          <summary>Paiements</summary>
-          <div><ng-container [ngTemplateOutlet]="paiements" /></div>
-        </details>
-      }
-      @if (keycloak.hasRealmRole('LIVREUR')) { <ng-container [ngTemplateOutlet]="livraison" /> }
+      <span class="titre">Catalogue</span>
+      <a routerLink="/categories" routerLinkActive="actif">Catégories</a>
+      <a routerLink="/admin/avis" routerLinkActive="actif">Modération avis</a>
+      <span class="titre">Paiements</span>
+      <ng-container [ngTemplateOutlet]="paiements" />
+      <a routerLink="/admin/panne" routerLinkActive="actif">Panne banque</a>
+      <span class="titre">Livraison</span>
+      <ng-container [ngTemplateOutlet]="livraison" />
+      <span class="titre">Notifications</span>
       @if (keycloak.authenticated) { <ng-container [ngTemplateOutlet]="mesNotifications" /> }
+      <a routerLink="/admin/suivi" routerLinkActive="actif">Suivi</a>
+      <a routerLink="/admin/modeles" routerLinkActive="actif">Modèles</a>
+      <a routerLink="/admin/simulation" routerLinkActive="actif">Simulation</a>
+    } @else {
+      @if (keycloak.authenticated) { <ng-container [ngTemplateOutlet]="mesNotifications" /> }
+      @if (keycloak.hasRealmRole('CLIENT')) {
+        <span class="titre">Paiements</span>
+        <ng-container [ngTemplateOutlet]="paiements" />
+      }
+      @if (keycloak.hasRealmRole('LIVREUR')) {
+        <span class="titre">Livraison</span>
+        <ng-container [ngTemplateOutlet]="livraison" />
+      }
     }
   </nav>
+    <div class="pied">
+      @if (keycloak.authenticated) {
+        <details class="menu compte" name="menu">
+          <summary>{{ keycloak.tokenParsed?.['preferred_username'] }}</summary>
+          <div>
+            <button type="button" (click)="copierIdentifiant()">Copier mon identifiant</button>
+            <button type="button" (click)="logout()">Se déconnecter</button>
+          </div>
+        </details>
+      } @else {
+        <button type="button" class="principal" (click)="login()">Se connecter</button>
+      }
+    </div>
+  </aside>
   @if (panier.client) {
-    <button type="button" (click)="panier.ouvrir()">🛒 Panier <strong>{{ panier.nombre() }}</strong></button>
-  }
-  @if (keycloak.authenticated) {
-    <!-- la cloche interroge le service toutes les 10 s : jamais pour un visiteur -->
-    <app-cloche />
-    <details class="menu compte" name="menu">
-      <summary>{{ keycloak.tokenParsed?.['preferred_username'] }}</summary>
-      <div>
-        <button type="button" (click)="copierIdentifiant()">Copier mon identifiant</button>
-        <button type="button" (click)="logout()">Se déconnecter</button>
-      </div>
-    </details>
-  } @else {
-    <button type="button" class="principal" (click)="login()">Se connecter</button>
+    <button type="button" class="bouton-panier" (click)="panier.ouvrir()">🛒 Panier <strong>{{ panier.nombre() }}</strong></button>
   }
 </header>
 

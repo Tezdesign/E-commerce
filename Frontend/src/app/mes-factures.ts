@@ -7,6 +7,7 @@ import { firstValueFrom } from 'rxjs';
 import Keycloak from 'keycloak-js';
 
 import { messageErreur } from './catalogue';
+import { lireNoms } from './noms';
 import { Facture, METHODES, Transaction, telechargerPdf } from './transactions';
 
 @Component({
@@ -20,11 +21,10 @@ import { Facture, METHODES, Transaction, telechargerPdf } from './transactions';
     } @else if (factures.hasValue()) {
       @if (admin) {
         <div class="filtres">
-          <input type="search" list="clients-factures" placeholder="Identifiant du client" aria-label="Identifiant du client"
-            (input)="client.set($any($event.target).value)" />
-          <datalist id="clients-factures">
-            @for (c of clients(); track c) { <option [value]="c"></option> }
-          </datalist>
+          <select aria-label="Client" (change)="client.set($any($event.target).value)">
+            <option value="">Tous les clients</option>
+            @for (c of clients(); track c) { <option [value]="c">{{ noms.client(c) }}</option> }
+          </select>
         </div>
       }
       @if (liste().length) {
@@ -44,8 +44,8 @@ import { Facture, METHODES, Transaction, telechargerPdf } from './transactions';
             @for (f of liste(); track f.id) {
               <tr>
                 <td>{{ f.numero }}</td>
-                <td><a routerLink="/transactions" [queryParams]="{ paiement: f.transactionId }" title="Voir le paiement">n° {{ f.commandeId }}</a></td>
-                @if (admin) { <td [title]="f.clientId">{{ f.clientId.slice(0, 8) }}</td> }
+                <td><a routerLink="/transactions" [queryParams]="{ paiement: f.transactionId }" title="Voir le paiement">{{ noms.commande(f.commandeId) }}</a>&ngsp;<small>n° {{ f.commandeId }}</small></td>
+                @if (admin) { <td>{{ noms.client(f.clientId) }}</td> }
                 <td>{{ f.dateEmission | date: 'dd/MM/yyyy' }}</td>
                 <td>{{ f.montantHT | number: '1.3-3' }}</td>
                 <td>{{ f.tva | number: '1.3-3' }}</td>
@@ -71,7 +71,7 @@ import { Facture, METHODES, Transaction, telechargerPdf } from './transactions';
           <div><strong class="marque">TuniCraft</strong><p>L’artisanat tunisien en ligne</p></div>
           <div><h1>Facture {{ i.facture.numero }}</h1><p>Émise le {{ i.facture.dateEmission | date: 'dd/MM/yyyy' }}</p></div>
         </header>
-        <p>Client : {{ i.facture.clientId }}<br />Commande n° {{ i.facture.commandeId }}</p>
+        <p>Client : {{ noms.client(i.facture.clientId) }}<br />Commande n° {{ i.facture.commandeId }} : {{ noms.commande(i.facture.commandeId) }}</p>
         @if (i.paiement; as p) {
           <p>
             Paiement n° {{ p.id }} par {{ methodes[p.methode] }}, le {{ p.dateCreation | date: 'dd/MM/yyyy HH:mm' }}<br />
@@ -97,6 +97,7 @@ export class MesFactures {
   protected readonly factures = httpResource<Facture[]>(() => '/factures');
 
   protected readonly methodes = METHODES;
+  protected readonly noms = lireNoms();
   protected readonly client = signal('');
   private readonly ecran = inject(ChangeDetectorRef);
   protected readonly aImprimer = signal<{ facture: Facture; paiement: Transaction | null } | null>(null);

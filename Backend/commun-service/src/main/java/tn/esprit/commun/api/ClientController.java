@@ -54,6 +54,7 @@ public class ClientController {
 	@PreAuthorize("hasRole('CLIENT')")
 	@GetMapping("/recommandations/moi")
 	public List<ProduitResume> pourMoi(Authentication appelant) {
+		NomsController.retenir(mongo, appelant); // la boutique appelle cette route à chaque visite d'un client
 		return recommandations.pour(appelant.getName()).stream().map(ProduitResume::de).toList();
 	}
 

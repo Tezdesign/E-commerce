@@ -15,28 +15,44 @@ p { text-wrap: pretty; }
 a { color: var(--terre-fonce); text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--terre); outline-offset: 2px; }
 
-/* en-tête et menu */
-app-root > header { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .65rem 1.5rem; background: var(--surface); border-bottom: 1px solid var(--trait); }
-app-root > header nav { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem; margin-right: auto; }
-app-root > header nav > a, app-root > header summary { padding: .35rem .75rem; border-radius: var(--rayon-petit); }
-app-root > header a { color: var(--texte); text-decoration: none; transition: background-color .15s; }
-app-root > header a:hover, app-root > header summary:hover { background: var(--survol); }
-app-root > header a.actif { background: #f6e3d8; color: var(--terre-fonce); font-weight: 600; }
-.marque { font-family: var(--serif); color: var(--terre); font-size: 1.5rem; letter-spacing: -.01em; margin-right: .5rem; }
+/* en-tête : sur téléphone, une barre avec ☰, le logo, la cloche et le panier */
+app-root { display: block; }
+app-root > header { display: flex; align-items: center; gap: .5rem 1rem; padding: .65rem 1.5rem; background: var(--surface); border-bottom: 1px solid var(--trait); }
+.logo { display: flex; align-items: center; gap: .75rem; margin-right: auto; }
+.marque { font-family: var(--serif); color: var(--terre); font-size: 1.5rem; letter-spacing: -.01em; }
+app-root .logo .cloche { width: 36px; height: 36px; }
+app-root .logo .menu-cloche { position: fixed; top: 3.75rem; left: 1rem; right: auto; }
+/* menu latéral : toujours visible sur grand écran, en tiroir sinon ; le compte est en bas */
+.lateral { position: fixed; inset: 0 auto 0 0; z-index: 9; width: 15rem; display: none; flex-direction: column; gap: .75rem; padding: 4.25rem .75rem .75rem; background: var(--texte); }
+.lateral.ouvert { display: flex; }
+.lateral nav { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .15rem; overflow-y: auto; }
+.lateral nav > * { flex: none; }
+.lateral a, .lateral summary { padding: .4rem .75rem; border-radius: var(--rayon-petit); color: #eee4da; text-decoration: none; }
+.lateral a:hover, .lateral summary:hover { background: rgb(255 255 255 / .09); }
+.lateral a.actif { background: var(--terre); color: #fff; font-weight: 600; }
+.lateral a:focus-visible, .lateral summary:focus-visible { outline-color: #f0a585; }
+.lateral .titre { padding: .9rem .75rem .2rem; font-size: .75rem; font-weight: 600; color: #b3a396; }
+.pied { display: flex; flex-direction: column; padding-top: .75rem; border-top: 1px solid rgb(255 255 255 / .15); }
+.bascule { position: relative; z-index: 10; }
+@media screen and (min-width: 900px) {
+  app-root { padding-left: 15rem; }
+  app-root > header { padding: 0; border: 0; background: none; }
+  /* la barre du haut ne reste que pour le panier du client */
+  app-root > header:has(> .bouton-panier) { position: sticky; top: 0; z-index: 5; justify-content: flex-end; padding: .65rem 1.5rem; background: var(--surface); border-bottom: 1px solid var(--trait); }
+  .lateral { display: flex; }
+  .logo { position: fixed; z-index: 10; top: .9rem; left: 1.5rem; width: 12.75rem; justify-content: space-between; }
+  .logo .marque { color: #fff; }
+  app-root .logo .cloche { background: none; border-color: rgb(255 255 255 / .2); color: #eee4da; }
+  .bascule { display: none; }
+}
 .menu { position: relative; }
 .menu > summary { cursor: pointer; list-style: none; user-select: none; }
 .menu > summary::-webkit-details-marker { display: none; }
 .menu > summary::after { content: '▾'; margin-left: .35rem; font-size: .75em; opacity: .6; }
-.menu:has(a.actif) > summary { color: var(--terre-fonce); font-weight: 600; }
 .menu > div { position: absolute; top: calc(100% + .35rem); left: 0; z-index: 9; min-width: 13rem; display: flex; flex-direction: column; gap: .15rem; padding: .4rem; background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon-petit); box-shadow: var(--ombre-haute); }
-.menu.compte > div { left: auto; right: 0; }
-.menu > div a, .menu > div button { padding: .45rem .7rem; border: 0; border-radius: 6px; text-align: left; white-space: nowrap; }
-@media (min-width: 900px) { app-root > header { position: sticky; top: 0; z-index: 5; } }
-/* sur téléphone, un menu ouvert prend la largeur de l'écran pour ne pas dépasser */
-@media (max-width: 600px) {
-  .menu { position: static; }
-  .menu > div, .menu.compte > div { top: auto; left: 1.5rem; right: 1.5rem; }
-}
+.menu.compte > summary::after { content: '▴'; }
+.menu.compte > div { top: auto; bottom: calc(100% + .35rem); right: 0; }
+.menu > div button { padding: .45rem .7rem; border: 0; border-radius: 6px; text-align: left; white-space: nowrap; }
 
 main { max-width: 72rem; margin: 0 auto; padding: 1.75rem 1.5rem 3rem; }
 
